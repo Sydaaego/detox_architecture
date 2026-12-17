@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+/* design-input/2026-12-16/app.css and landing.css */
+@font-face{font-family:Onest;src:url('/onest.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{margin:0;color:#0f1f1a;font-family:Onest,system-ui,sans-serif;background:
+radial-gradient(ellipse 75% 65% at 0 0,#a3e8c7,transparent),
+radial-gradient(ellipse 72% 60% at 100% 0,#ffdcbd,transparent),
+radial-gradient(ellipse 55% 40% at 0 100%,#d4ecdd,transparent),#fff6ea}
+.brand{font-size:1.55rem;font-weight:900;letter-spacing:-.06em;display:flex;gap:.45em;justify-content:center;align-items:center}
+.brand::before{content:'';background:center/contain no-repeat url(/icon-192.png);width:2.1em;height:2.1em}
+h1{font-size:clamp(2rem,5vw,4.2rem);font-weight:850;line-height:1.06;letter-spacing:-.055em;max-width:16em;text-wrap:balance;margin:2.25rem auto 1rem}
+p{font-size:clamp(1rem,2vw,1.25rem);color:#44554e;text-wrap:balance}
+button{color:white;background:#006740;min-height:48px;justify-self:center;padding:.85rem 1.65rem;cursor:pointer;margin-top:2rem;font-weight:750;border-radius:99px}
+button:disabled{background:#465b51;cursor:progress}
+button:focus-visible{outline:3px solid #006740;outline-offset:4px}
+button:hover:enabled{background:#004e30}

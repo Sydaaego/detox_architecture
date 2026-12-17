@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин · DetoxMind</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./img/logo-mark.png">
+<script src="../vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="../vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../vendor/fonts-1.css" rel="stylesheet">
+<link href="../vendor/fonts-2.css" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+.sh-ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' var(--fill, 0), 'wght' var(--msw, 400), 'GRAD' 0, 'opsz' 24; }
+.sh-rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 8px 2px 18px; margin: 0 -2px; scrollbar-width: none; }
+.sh-rail::-webkit-scrollbar { display: none; }
+.sh-rail > * { scroll-snap-align: start; flex: 0 0 calc((100% - 60px) / 4); }
+.sh-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+.sh-brands { display: flex; align-items: flex-start; gap: 26px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.sh-brands::-webkit-scrollbar { display: none; }
+@keyframes sh-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.sh-card { animation: sh-in .6s cubic-bezier(.16,1,.3,1) both; }
+.sh-card:nth-child(2) { animation-delay: .05s } .sh-card:nth-child(3) { animation-delay: .1s } .sh-card:nth-child(4) { animation-delay: .15s }
+.sh-card:nth-child(5) { animation-delay: .2s } .sh-card:nth-child(6) { animation-delay: .25s } .sh-card:nth-child(7) { animation-delay: .3s } .sh-card:nth-child(8) { animation-delay: .35s }
+.sh-card .sh-buy { transition: background .2s, transform .3s cubic-bezier(.22,1,.3,1), box-shadow .3s; }
+.sh-card:hover .sh-buy, .sh-card:focus-within .sh-buy { transform: translateY(-2px); box-shadow: 0 16px 32px -18px rgba(0,155,90,.9); }
+.sh-photo-note { margin: 6px 0 0; color: #5e6b64; font-size: 13px; }
+.sh-shot { position: absolute; inset: 0; background: #f7f6f1; }
+.sh-packshot { display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 28px 20px; object-fit: contain; mix-blend-mode: multiply; }
+.sh-packshot--scene { padding: 0; object-fit: cover; mix-blend-mode: normal; }
+.sh-detail-shot .sh-packshot:not(.sh-packshot--scene) { padding: clamp(24px, 5vw, 56px); }
+.sh-card .sh-shot { transition: transform .6s cubic-bezier(.22,1,.3,1); }
+.sh-card:hover .sh-shot { transform: scale(1.06); }
+@media (max-width: 1080px) { .sh-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } .sh-rail > * { flex: 0 0 calc((100% - 40px) / 3); } }
+@media (max-width: 820px) { .sh-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .sh-rail > * { flex: 0 0 calc((100% - 20px) / 2); } }
+@media (max-width: 900px) { .sh-grid-2 { grid-template-columns: 1fr !important; gap: 30px !important; } }
+@media (max-width: 620px) { .sh-grid { grid-template-columns: 1fr; } .sh-rail > * { flex: 0 0 100%; } .sh-arrows { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; } }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #0F1F1A; position: relative;">
+
+  <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ true }}">
+  <!-- HERO BANNER (личный кабинет) -->
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+  <div style="position: relative; border-radius: 36px; overflow: hidden; height: clamp(380px, 46vw, 520px); margin-bottom: 54px; background: #0F1F1A;">
+    <sc-for list="{{ slides }}" as="s" hint-placeholder-count="3">
+      <div style="{{ s.style }}">
+        <div style="position: absolute; inset: 0; background: {{ s.mesh }};"></div>
+        <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; overflow: hidden;"><image-slot id="{{ s.slotId }}" shape="rounded" fit="cover" placeholder="{{ s.shot }}" src="{{ s.img }}"></image-slot></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, {{ s.wash }} 0%, {{ s.wash }} 56%, transparent 82%);"></div>
+        <div style="position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(40px, 4vw, 60px) 0 clamp(96px, 9vw, 132px); max-width: 56%;">
+          <span style="{{ s.badgeStyle }}">{{ s.badge }}</span>
+          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 62px); letter-spacing: -2.2px; line-height: .98; margin: 18px 0 0; color: #0F1F1A;">{{ s.title }}</h3>
+          <p style="font-size: clamp(15px, 1.6vw, 19px); line-height: 1.45; color: #2B382F; margin: 14px 0 0; max-width: 460px;">{{ s.sub }}</p>
+          <button onClick="{{ s.go }}" style="align-self: flex-start; margin-top: 28px; border: 0; cursor: pointer; font-family: inherit; background: #0F1F1A; color: #fff; font-weight: 700; font-size: 15px; padding: 16px 30px; border-radius: 999px; transition: background .2s, transform .2s;" style-hover="background: #00C26B; transform: translateY(-2px);">{{ s.cta }}</button>
+        </div>
+      </div>
+    </sc-for>
+    <button onClick="{{ heroPrev }}" aria-label="Предыдущий баннер" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); z-index: 6; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.9); color: #0F1F1A; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px -18px rgba(15,31,26,.7); transition: background .2s;" style-hover="background: #fff; color: #00C26B;"><span class="sh-ms" style="font-size: 26px;">arrow_back</span></button>
+    <button onClick="{{ heroNext }}" aria-label="Следующий баннер" style="position: absolute; right: 22px; top: 50%; transform: translateY(-50%); z-index: 6; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.9); color: #0F1F1A; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px -18px rgba(15,31,26,.7); transition: background .2s;" style-hover="background: #fff; color: #00C26B;"><span class="sh-ms" style="font-size: 26px;">arrow_forward</span></button>
+    <div style="position: absolute; left: 0; right: 0; bottom: 22px; z-index: 6; display: flex; justify-content: center; gap: 9px;">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+        <button onClick="{{ d.go }}" aria-label="{{ d.aria }}" style="{{ d.style }}"></button>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <div>
+    <!-- shop header -->
+    <div style="position: relative; text-align: center; max-width: 820px; margin: 0 auto;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #E6F7EF; color: #009B5A; font-weight: 700; font-size: 12.5px; letter-spacing: .3px; padding: 7px 14px; border-radius: 999px;"><span class="sh-ms" style="font-size: 16px;">verified</span>Только проверенные производители</div>
+      <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 6vw, 78px); letter-spacing: -2.8px; line-height: .95; margin: 20px 0 0; text-wrap: balance;">Магазин, который<br><span style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.14em; letter-spacing: 0; color: #00A85E;">знает ваши анализы</span></h2>
+      <div style="display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; margin-top: 28px;">
+        <sc-for list="{{ pillars }}" as="f" hint-placeholder-count="3">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #3B4A43;"><span class="sh-ms" style="font-size: 19px; color: #00A85E;">{{ f.icon }}</span>{{ f.label }}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 26px; margin: 46px 0 6px;">
+      <div class="sh-brands" style="justify-content: center;">
+        <sc-for list="{{ brands }}" as="b" hint-placeholder-count="5">
+          <button onClick="{{ b.pick }}" style="{{ b.btnStyle }}">
+            <span style="{{ b.ringStyle }}">
+              <span style="position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; background: #fff;"><image-slot id="{{ b.slotId }}" shape="circle" fit="cover" placeholder="{{ b.name }}" src="{{ b.img }}"></image-slot></span>
+            </span>
+            <span style="{{ b.labelStyle }}">{{ b.name }}</span>
+            <span style="{{ b.noteStyle }}">{{ b.note }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button onClick="{{ showAll }}" style="{{ allBtnStyle }}"><span class="sh-ms" style="font-size: 19px;">grid_view</span>Все товары</button>
+    </div>
+  </div>
+
+  <!-- CHOICE CAROUSEL -->
+  <section style="margin-top: 54px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 6px;">
+      <div>
+    <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(26px, 3.6vw, 42px); letter-spacing: -1.4px; margin: 0;">Выбор покупателей</h3>
+      <p class="sh-photo-note">Фото для макета. Часть упаковок — примеры аналогов.</p>
+    </div>
+      <div class="sh-arrows" style="display: flex; gap: 12px; flex-shrink: 0;">
+        <button onClick="{{ railPrev }}" aria-label="Назад" style="width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: #E6F7EF; color: #009B5A; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s;" style-hover="background: #00C26B; color: #fff; transform: translateX(-3px);"><span class="sh-ms" style="font-size: 26px;">arrow_back</span></button>
+        <button onClick="{{ railNext }}" aria-label="Вперёд" style="width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: #E6F7EF; color: #009B5A; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s;" style-hover="background: #00C26B; color: #fff; transform: translateX(3px);"><span class="sh-ms" style="font-size: 26px;">arrow_forward</span></button>
+      </div>
+    </div>
+    <div class="sh-rail" ref="{{ railRef }}">
+      <sc-for list="{{ topPicks }}" as="p" hint-placeholder-count="4">
+        <article class="sh-card" style="position: relative; display: flex; flex-direction: column;">
+          <button onClick="{{ p.fav }}" aria-label="В избранное" style="{{ p.favStyle }}"><span class="sh-ms" style="{{ p.favIconStyle }}">favorite</span></button>
+          <div style="position: relative; height: 300px; border-radius: 26px; overflow: hidden; background: #fff; border: 1px solid #EEF1ED;">
+            <div class="sh-shot"><img class="{{ p.photo.className }}" src="{{ p.photo.src }}" alt="" loading="lazy" decoding="async"></div>
+            <sc-if value="{{ p.hasFlag }}" hint-placeholder-val="{{ true }}">
+              <span style="{{ p.flagStyle }}">{{ p.flag }}</span>
+            </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 18px;">
+            <span class="sh-ms" style="font-size: 17px; color: #FFC43D; --fill: 1;">star</span>
+            <span style="font-weight: 700; font-size: 14px;">{{ p.rating }}</span>
+            <span style="font-size: 13px; color: #8A948E;">{{ p.reviews }}</span>
+          </div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -.3px; text-transform: uppercase; margin-top: 10px;">{{ p.brand }}</div>
+          <div style="font-size: 15.5px; line-height: 1.35; color: #2B382F; margin-top: 5px; min-height: 42px;">{{ p.name }}</div>
+          <sc-if value="{{ p.hasPrice }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 11px;">
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.8px;">{{ p.price }}</span>
+              <span style="font-size: 14px; color: #A8B2AC; text-decoration: line-through;">{{ p.oldPrice }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ p.recommended }}" hint-placeholder-val="{{ true }}">
+            <div style="display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; background: #E6F7EF; color: #009B5A; font-weight: 700; font-size: 12px; padding: 6px 11px; border-radius: 999px; margin-top: 11px;"><span class="sh-ms" style="font-size: 15px;">science</span>Подобрано по анализам</div>
+          </sc-if>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+            <sc-for list="{{ p.doses }}" as="d" hint-placeholder-count="2">
+              <span style="border: 1px solid #DFE5E0; color: #5E6B64; font-size: 12.5px; padding: 6px 12px; border-radius: 999px;">{{ d.label }}</span>
+            </sc-for>
+          </div>
+          <div style="margin-top: auto; padding-top: 18px;">
+            <button class="sh-buy" onClick="{{ p.open }}" style="width: 100%; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 16px 18px; border-radius: 999px; transition: background .2s;" style-hover="background: #009B5A;">Где купить</button>
+            <a href="#shop-top" onClick="{{ p.details }}" style="display: block; text-align: center; margin-top: 11px; font-size: 14px; font-weight: 600; color: #46554E; text-decoration: underline; text-underline-offset: 4px;" style-hover="color: #00C26B;">Подробнее</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FULL LIST -->
+  <section style="margin-top: 44px;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px;">
+      <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 34px); letter-spacing: -1.1px; margin: 0;">{{ listTitle }}</h3>
+      <span style="font-size: 14px; color: #8A948E;">{{ listCount }}</span>
+    </div>
+    <div class="sh-grid">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+        <article class="sh-card" style="position: relative; display: flex; flex-direction: column;">
+          <button onClick="{{ p.fav }}" aria-label="В избранное" style="{{ p.favStyle }}"><span class="sh-ms" style="{{ p.favIconStyle }}">favorite</span></button>
+          <div style="position: relative; height: 280px; border-radius: 26px; overflow: hidden; background: #fff; border: 1px solid #EEF1ED;">
+            <div class="sh-shot"><img class="{{ p.photo.className }}" src="{{ p.photo.src }}" alt="" loading="lazy" decoding="async"></div>
+            <sc-if value="{{ p.hasFlag }}" hint-placeholder-val="{{ true }}">
+              <span style="{{ p.flagStyle }}">{{ p.flag }}</span>
+            </sc-if>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 18px;">
+            <span class="sh-ms" style="font-size: 17px; color: #FFC43D; --fill: 1;">star</span>
+            <span style="font-weight: 700; font-size: 14px;">{{ p.rating }}</span>
+            <span style="font-size: 13px; color: #8A948E;">{{ p.reviews }}</span>
+          </div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -.3px; text-transform: uppercase; margin-top: 10px;">{{ p.brand }}</div>
+          <div style="font-size: 15.5px; line-height: 1.35; color: #2B382F; margin-top: 5px; min-height: 42px;">{{ p.name }}</div>
+          <sc-if value="{{ p.hasPrice }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 11px;">
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.8px;">{{ p.price }}</span>
+              <span style="font-size: 14px; color: #A8B2AC; text-decoration: line-through;">{{ p.oldPrice }}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ p.recommended }}" hint-placeholder-val="{{ false }}">
+            <div style="display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; background: #E6F7EF; color: #009B5A; font-weight: 700; font-size: 12px; padding: 6px 11px; border-radius: 999px; margin-top: 11px;"><span class="sh-ms" style="font-size: 15px;">science</span>Подобрано по анализам</div>
+          </sc-if>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">
+            <sc-for list="{{ p.doses }}" as="d" hint-placeholder-count="2">
+              <span style="border: 1px solid #DFE5E0; color: #5E6B64; font-size: 12.5px; padding: 6px 12px; border-radius: 999px;">{{ d.label }}</span>
+            </sc-for>
+          </div>
+          <div style="margin-top: auto; padding-top: 18px;">
+            <button class="sh-buy" onClick="{{ p.open }}" style="width: 100%; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 16px 18px; border-radius: 999px; transition: background .2s;" style-hover="background: #009B5A;">Где купить</button>
+            <a href="#shop-top" onClick="{{ p.details }}" style="display: block; text-align: center; margin-top: 11px; font-size: 14px; font-weight: 600; color: #46554E; text-decoration: underline; text-underline-offset: 4px;" style-hover="color: #00C26B;">Подробнее</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p style="font-size: 12.5px; color: #9AA6A0; margin: 34px 0 0; max-width: 700px;">Биологически активные добавки не являются лекарственным средством. Перед приёмом проконсультируйтесь со специалистом.</p>
+  </section>
+  </sc-if>
+
+  <!-- ===== FAVOURITES ===== -->
+  <sc-if value="{{ isFavView }}" hint-placeholder-val="{{ false }}">
+  <div style="animation: sh-in .5s cubic-bezier(.16,1,.3,1) both;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 46px;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #FFE9E5; color: #E5533E; font-weight: 700; font-size: 12.5px; letter-spacing: .3px; padding: 7px 14px; border-radius: 999px;"><span class="sh-ms" style="font-size: 16px; --fill: 1;">favorite</span>Ваш список</div>
+      <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 5.6vw, 68px); letter-spacing: -2.4px; line-height: .96; margin: 20px 0 0;">Избранное</h2>
+    </div>
+    <sc-if value="{{ favEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; background: #fff; border: 1px dashed #D8E0DA; border-radius: 32px; padding: 70px 30px;">
+        <span class="sh-ms" style="font-size: 46px; color: #C8D2CB;">favorite</span>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -.9px; margin-top: 14px;">Пока пусто</div>
+        <p style="font-size: 15px; color: #8A948E; margin: 10px 0 24px;">Нажмите сердечко на карточке — товар появится здесь.</p>
+        <button onClick="{{ goCatalog }}" style="border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 999px; transition: background .2s;" style-hover="background: #009B5A;">В магазин</button>
+      </div>
+    </sc-if>
+    <div class="sh-grid">
+      <sc-for list="{{ favProducts }}" as="p" hint-placeholder-count="2">
+        <article class="sh-card" style="position: relative; display: flex; flex-direction: column;">
+          <button onClick="{{ p.fav }}" aria-label="Убрать из избранного" style="{{ p.favStyle }}"><span class="sh-ms" style="{{ p.favIconStyle }}">favorite</span></button>
+          <div style="position: relative; height: 280px; border-radius: 26px; overflow: hidden; background: #fff; border: 1px solid #EEF1ED;">
+            <div class="sh-shot"><img class="{{ p.photo.className }}" src="{{ p.photo.src }}" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -.3px; text-transform: uppercase; margin-top: 18px;">{{ p.brand }}</div>
+          <div style="font-size: 15.5px; line-height: 1.35; color: #2B382F; margin-top: 5px; min-height: 42px;">{{ p.name }}</div>
+          <sc-if value="{{ p.hasPrice }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 11px;">
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.8px;">{{ p.price }}</span>
+              <span style="font-size: 14px; color: #A8B2AC; text-decoration: line-through;">{{ p.oldPrice }}</span>
+            </div>
+          </sc-if>
+          <div style="margin-top: auto; padding-top: 18px;">
+            <button class="sh-buy" onClick="{{ p.open }}" style="width: 100%; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 16px 18px; border-radius: 999px;" style-hover="background: #009B5A;">Где купить</button>
+            <a href="#shop-top" onClick="{{ p.details }}" style="display: block; text-align: center; margin-top: 11px; font-size: 14px; font-weight: 600; color: #46554E; text-decoration: underline; text-underline-offset: 4px;" style-hover="color: #00C26B;">Подробнее</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== PRODUCT PAGE ===== -->
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+  <div style="animation: sh-in .5s cubic-bezier(.16,1,.3,1) both;">
+    <button onClick="{{ backToCatalog }}" style="display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: inherit; background: transparent; color: #46554E; font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 24px;" style-hover="color: #00C26B;"><span class="sh-ms" style="font-size: 20px;">arrow_back</span>Все товары</button>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start;" class="sh-grid-2">
+      <div style="position: relative; border-radius: 34px; overflow: hidden; background: #fff; border: 1px solid #EEF1ED; aspect-ratio: 1 / 1;">
+        <div class="sh-shot sh-detail-shot"><img class="{{ detailPhoto.className }}" src="{{ detailPhoto.src }}" alt="" decoding="async"></div>
+      </div>
+      <div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: .4px; text-transform: uppercase; color: #009B5A;">{{ detailBrand }}</div>
+        <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); letter-spacing: -1.8px; line-height: 1.04; margin: 12px 0 0;">{{ detailName }}</h2>
+        <div style="display: flex; align-items: center; gap: 9px; margin-top: 16px;">
+          <span class="sh-ms" style="font-size: 19px; color: #FFC43D; --fill: 1;">star</span>
+          <span style="font-weight: 700; font-size: 15px;">{{ detailRating }}</span>
+          <span style="font-size: 14px; color: #8A948E;">{{ detailReviews }}</span>
+        </div>
+        <sc-if value="{{ detailHasPrice }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: baseline; gap: 14px; margin-top: 20px;">
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -1.4px;">{{ detailPrice }}</span>
+            <span style="font-size: 18px; color: #A8B2AC; text-decoration: line-through;">{{ detailOldPrice }}</span>
+          </div>
+        </sc-if>
+        <p style="font-size: 17px; line-height: 1.6; color: #46554E; margin: 20px 0 0;">{{ detailDesc }}</p>
+        <sc-if value="{{ detailRecommended }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: flex-start; gap: 12px; background: #E6F7EF; border-radius: 22px; padding: 16px 18px; margin-top: 24px;">
+            <span class="sh-ms" style="font-size: 22px; color: #009B5A; flex-shrink: 0;">science</span>
+            <div><div style="font-weight: 700; font-size: 15px; color: #009B5A;">Подобрано по вашим анализам</div><div style="font-size: 14px; line-height: 1.5; color: #3D5A4C; margin-top: 3px;">{{ detailReason }}</div></div>
+          </div>
+        </sc-if>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;">
+          <sc-for list="{{ detailDoses }}" as="d" hint-placeholder-count="3">
+            <span style="border: 1px solid #DFE5E0; color: #2B382F; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 999px;">{{ d.label }}</span>
+          </sc-for>
+        </div>
+        <button onClick="{{ openDetailDrawer }}" style="width: 100%; max-width: 420px; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 16px; padding: 19px 22px; border-radius: 999px; margin-top: 30px; transition: background .2s, transform .2s;" style-hover="background: #009B5A; transform: translateY(-2px);">Где купить</button>
+        <div style="margin-top: 34px; border-top: 1px solid #EEF1ED;">
+          <sc-for list="{{ detailFacts }}" as="f" hint-placeholder-count="4">
+            <div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid #EEF1ED;">
+              <span style="font-size: 14.5px; color: #8A948E;">{{ f.k }}</span>
+              <span style="font-size: 14.5px; font-weight: 600; text-align: right;">{{ f.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size: 12.5px; color: #9AA6A0; margin: 24px 0 0;">Не является лекарственным средством. Информация носит справочный характер и не заменяет консультацию врача.</p>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== WHERE TO BUY DRAWER ===== -->
+  <div onClick="{{ closeDrawer }}" style="{{ backdropStyle }}"></div>
+  <aside aria-label="Где купить" style="{{ drawerStyle }}">
+    <button onClick="{{ closeDrawer }}" aria-label="Закрыть" style="position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: transparent; color: #0F1F1A; display: inline-flex; align-items: center; justify-content: center; transition: background .2s;" style-hover="background: #F1F4F1;"><span class="sh-ms" style="font-size: 26px;">close</span></button>
+    <div style="padding: 64px 34px 40px;">
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .6px; text-transform: uppercase; color: #009B5A;">{{ drawerBrand }}</div>
+      <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1.1px; line-height: 1.1; margin: 10px 0 0;">{{ drawerName }}</h3>
+      <p style="font-size: 15px; line-height: 1.55; color: #5E6B64; margin: 14px 0 0;">Покупайте оригинальную продукцию у официальных партнёров DetoxMind.</p>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: .4px; text-transform: uppercase; margin: 34px 0 16px;">Магазины</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <sc-for list="{{ shops }}" as="s" hint-placeholder-count="3">
+          <a href="#shop-top" onClick="{{ closeDrawer }}" style="{{ s.style }}">
+            <span style="{{ s.markStyle }}">{{ s.short }}</span>
+            <span style="font-size: 14px; font-weight: 700; color: #0F1F1A; text-align: center;">{{ s.name }}</span>
+            <span style="font-size: 12.5px; color: #8A948E;">{{ s.note }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 11px; background: #FFF3D6; border-radius: 20px; padding: 15px 17px; margin-top: 26px;">
+        <span class="sh-ms" style="font-size: 20px; color: #C9930A; flex-shrink: 0;">info</span>
+        <span style="font-size: 13.5px; line-height: 1.5; color: #6B5714;">DetoxMind не продаёт препараты напрямую — заказ оформляется на стороне партнёра.</span>
+      </div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1600},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;landing&quot;,&quot;app&quot;],&quot;default&quot;:&quot;landing&quot;,&quot;tsType&quot;:&quot;'landing' | 'app'&quot;},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;catalog&quot;,&quot;favorites&quot;],&quot;default&quot;:&quot;catalog&quot;,&quot;tsType&quot;:&quot;'catalog' | 'favorites'&quot;},&quot;onGoCatalog&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { brand: "all", fav: { p1: true, p5: true }, drawer: null, detail: null, hero: 0 };
+
+  slideDefs = [
+    { badge: "Наш бренд", badgeBg: "#0F1F1A", badgeColor: "#fff", title: "Линейка DetoxMind", sub: "Формулы, собранные под маркеры из вашей карты здоровья. Хелатные формы, чистый состав.", cta: "Смотреть линейку", shot: "Фото: линейка DetoxMind", brandKey: "dm",
+      mesh: "radial-gradient(120% 100% at 12% 18%, #B9F0D2 0, transparent 62%), radial-gradient(90% 90% at 62% 8%, #FFE39A 0, transparent 58%), linear-gradient(120deg, #EAF9F0, #FFF6E9)", wash: "rgba(238,250,243,.96)" },
+    { badge: "Новинка", badgeBg: "#FF6B57", badgeColor: "#fff", title: "Вечерний ритуал", sub: "Магний, глицин и L-теанин. Мягкое расслабление за час до сна — без сонливости утром.", cta: "Собрать вечер", shot: "Фото: вечерний комплекс", brandKey: "dm",
+      mesh: "radial-gradient(120% 100% at 10% 20%, #BEE7FF 0, transparent 60%), radial-gradient(95% 95% at 58% 10%, #FFB9AC 0, transparent 58%), linear-gradient(120deg, #EDF6FF, #FFF1EC)", wash: "rgba(240,247,255,.96)" },
+    { badge: "По анализам", badgeBg: "#00C26B", badgeColor: "#fff", title: "Железо и витамин D", sub: "Два маркера из вашего последнего анализа ниже нормы. Мы подобрали формы, которые усваиваются.", cta: "Что подобрано мне", shot: "Фото: железо и витамин D", brandKey: "all",
+      mesh: "radial-gradient(120% 100% at 14% 22%, #FFE39A 0, transparent 60%), radial-gradient(95% 95% at 60% 6%, #B9F0D2 0, transparent 58%), linear-gradient(120deg, #FFF8E7, #EFFAF2)", wash: "rgba(255,250,238,.96)" }
+  ];
+
+  pillarDefs = [
+    { icon: "science", label: "Формы, которые усваиваются" },
+    { icon: "storefront", label: "Цена у партнёров" },
+    { icon: "event_repeat", label: "Связано с календарём приёма" }
+  ];
+
+  setHero(i) { this.setState({ hero: (i + this.slideDefs.length) % this.slideDefs.length }); }
+  componentDidMount() { this._hero = setInterval(() => this.setHero(this.state.hero + 1), 7000); }
+  componentWillUnmount() { clearInterval(this._hero); }
+
+  brandDefs = [
+    { key: "dm", name: "DetoxMind", note: "наш бренд" },
+    { key: "ipsum", name: "Ipsum", note: "формулы" },
+    { key: "now", name: "NOW", note: "классика" },
+    { key: "nordica", name: "Nordica", note: "омега" },
+    { key: "verba", name: "Verba", note: "травы" }
+  ];
+
+  shopDefs = [
+    { key: "wb", name: "Wildberries", short: "WB", note: "доставка 1–2 дня", bg: "#F3E8FF", color: "#7A3FB5" },
+    { key: "ozon", name: "OZON", short: "OZ", note: "доставка 1–3 дня", bg: "#E3F0FF", color: "#1B5FD0" },
+    { key: "planeta", name: "Аптека «Наша Планета»", short: "НП", note: "самовывоз сегодня", bg: "#E6F7EF", color: "#009B5A" }
+  ];
+
+  items = [
+    { id: "p1", brand: "DetoxMind", bk: "dm", name: "Железо хелат с витамином C", shot: "Фото: железо", rating: "4.9", reviews: "(2 082)", doses: ["30 капс.", "60 капс."], rec: true, reason: "Ферритин 8 нг/мл — запасы железа ниже нормы.", desc: "Бисглицинат железа в мягкой хелатной форме с витамином C для лучшего усвоения. Не раздражает желудок при ежедневном приёме.", facts: [["Форма", "Бисглицинат"], ["В порции", "25 мг железа"], ["Приём", "1 капсула утром"], ["Курс", "2–3 месяца"], ["Страна", "Россия"]], top: true },
+    { id: "p2", brand: "DetoxMind", bk: "dm", name: "Витамин D3 2000 МЕ на масле", shot: "Фото: витамин D3", rating: "4.8", reviews: "(1 937)", doses: ["60 капс.", "120 капс."], rec: true, reason: "25-OH витамин D — 24 нг/мл, чуть ниже нормы.", desc: "Холекальциферол на МСТ-масле. Поддерживает иммунитет, настроение и плотность костей в тёмный сезон.", facts: [["Форма", "Холекальциферол"], ["В порции", "2000 МЕ"], ["Приём", "1 капсула с едой"], ["Курс", "3 месяца"], ["Страна", "Россия"]], top: true },
+    { id: "p3", brand: "Nordica", bk: "nordica", name: "Омега-3 1000 мг, рыбий жир", shot: "Фото: омега-3", rating: "4.9", reviews: "(7 389)", doses: ["60 капс.", "120 капс."], rec: false, reason: "", desc: "Концентрат из мелкой северной рыбы, 700 мг ЭПК и ДГК в порции. Без рыбного послевкусия.", facts: [["Источник", "Анчоус, сардина"], ["ЭПК/ДГК", "700 мг"], ["Приём", "2 капсулы с едой"], ["Курс", "3 месяца"], ["Страна", "Норвегия"]], top: true },
+    { id: "p4", brand: "Verba", bk: "verba", name: "Ашваганда KSM-66, экстракт корня", shot: "Фото: ашваганда", rating: "4.7", reviews: "(1 204)", doses: ["60 капс."], rec: false, reason: "", desc: "Стандартизированный экстракт корня ашваганды. Адаптоген для мягкой поддержки при стрессовых периодах.", facts: [["Экстракт", "KSM-66, 5%"], ["В порции", "600 мг"], ["Приём", "1 капсула вечером"], ["Курс", "8 недель"], ["Страна", "Индия"]], top: true },
+    { id: "p5", brand: "DetoxMind", bk: "dm", name: "Магний бисглицинат + B6", shot: "Фото: магний", rating: "4.9", reviews: "(3 410)", doses: ["90 капс.", "180 капс."], rec: true, reason: "Вечерние судороги и трудное засыпание в дневнике.", desc: "Хорошо переносимая форма магния с витамином B6. Помогает мышцам расслабиться и поддерживает спокойный сон.", facts: [["Форма", "Бисглицинат"], ["В порции", "200 мг магния"], ["Приём", "2 капсулы вечером"], ["Курс", "2 месяца"], ["Страна", "Россия"]], top: true },
+    { id: "p6", brand: "Ipsum", bk: "ipsum", name: "Цинк пиколинат 25 мг", shot: "Фото: цинк", rating: "4.6", reviews: "(842)", doses: ["60 капс."], rec: false, reason: "", desc: "Пиколинат цинка для иммунитета, кожи и гормонального баланса. Одна капсула закрывает суточную норму.", facts: [["Форма", "Пиколинат"], ["В порции", "25 мг"], ["Приём", "1 капсула с едой"], ["Курс", "1–2 месяца"], ["Страна", "США"]], top: true },
+    { id: "p7", brand: "NOW", bk: "now", name: "Витамин B-комплекс 100", shot: "Фото: B-комплекс", rating: "4.8", reviews: "(5 117)", doses: ["100 капс."], rec: false, reason: "", desc: "Полный набор витаминов группы B в активных формах. Поддержка энергообмена и нервной системы.", facts: [["Формы", "Активные (P-5-P, метил)"], ["В порции", "8 витаминов B"], ["Приём", "1 капсула утром"], ["Курс", "2 месяца"], ["Страна", "США"]], top: true },
+    { id: "p8", brand: "Verba", bk: "verba", name: "Мелисса и пассифлора, ночной сбор", shot: "Фото: травяной сбор", rating: "4.5", reviews: "(613)", doses: ["50 г", "100 г"], rec: false, reason: "", desc: "Травяной сбор для вечернего ритуала: мелисса, пассифлора и цветки липы. Без кофеина и снотворных компонентов.", facts: [["Состав", "Мелисса, пассифлора, липа"], ["Форма", "Рассыпной сбор"], ["Приём", "1 ч. л. на чашку"], ["Курс", "без ограничений"], ["Страна", "Россия"]], top: false },
+    { id: "p9", brand: "Nordica", bk: "nordica", name: "Омега-3 для вегетарианцев, водоросли", shot: "Фото: омега из водорослей", rating: "4.6", reviews: "(388)", doses: ["60 капс."], rec: false, reason: "", desc: "ДГК из микроводорослей Schizochytrium — растительная альтернатива рыбьему жиру.", facts: [["Источник", "Микроводоросли"], ["ДГК", "300 мг"], ["Приём", "1 капсула с едой"], ["Курс", "3 месяца"], ["Страна", "Норвегия"]], top: false },
+    { id: "p10", brand: "Ipsum", bk: "ipsum", name: "Родиола розовая, экстракт", shot: "Фото: родиола", rating: "4.4", reviews: "(497)", doses: ["30 капс.", "60 капс."], rec: false, reason: "", desc: "Адаптоген для дневной ясности и устойчивости к нагрузкам. Принимается в первой половине дня.", facts: [["Экстракт", "3% розавинов"], ["В порции", "400 мг"], ["Приём", "1 капсула утром"], ["Курс", "6 недель"], ["Страна", "США"]], top: false },
+    { id: "p11", brand: "NOW", bk: "now", name: "Кальций, магний и D3", shot: "Фото: кальций", rating: "4.7", reviews: "(2 764)", doses: ["120 табл."], rec: false, reason: "", desc: "Сбалансированная минеральная связка для костей и мышц с витамином D3 для усвоения кальция.", facts: [["Кальций", "1000 мг"], ["Магний", "500 мг"], ["Приём", "2 таблетки с едой"], ["Курс", "3 месяца"], ["Страна", "США"]], top: false },
+    { id: "p12", brand: "DetoxMind", bk: "dm", name: "Спокойный вечер: магний, глицин, L-теанин", shot: "Фото: вечерний комплекс", rating: "4.8", reviews: "(921)", doses: ["60 капс."], rec: true, reason: "Высокий уровень стресса по дневнику настроения.", desc: "Вечерний комплекс DetoxMind: магний, глицин и L-теанин. Мягко снижает напряжение перед сном, не вызывает сонливости днём.", facts: [["Состав", "Mg, глицин, L-теанин"], ["В порции", "150 мг магния"], ["Приём", "2 капсулы за час до сна"], ["Курс", "2 месяца"], ["Страна", "Россия"]], top: false }
+  ];
+
+  priceMap = { p1: ["1 290 ₽", "1 590 ₽"], p2: ["890 ₽", "1 090 ₽"], p5: ["1 190 ₽", "1 490 ₽"], p12: ["1 590 ₽", "1 890 ₽"] };
+  flagMap = { p1: ["Хит", "#0F1F1A"], p2: ["Хит", "#0F1F1A"], p3: ["Выбор покупателей", "#00C26B"], p12: ["Новинка", "#FF6B57"] };
+
+  pick(k) { this.setState({ brand: k }); }
+  toggleFav(id) { this.setState(s => ({ fav: { ...s.fav, [id]: !s.fav[id] } })); }
+  openDrawer(id) { this.setState({ drawer: id }); }
+  closeDrawer() { this.setState({ drawer: null }); }
+  openDetail(id) { this.setState({ detail: id, drawer: null }); requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" })); }
+  back() { this.setState({ detail: null }); }
+  scrollRail(dir) {
+    const el = this._rail; if (!el) return;
+    const step = el.querySelector("article");
+    const w = step ? step.getBoundingClientRect().width + 20 : 320;
+    el.scrollBy({ left: dir * w, behavior: "smooth" });
+  }
+
+  productPhoto(id) {
+    const scene = ["p1", "p2", "p8", "p12"].includes(id);
+    return {
+      src: "./img/preview-products/" + id + ".webp",
+      className: scene ? "sh-packshot sh-packshot--scene" : "sh-packshot"
+    };
+  }
+
+  card(p) {
+    const on = !!this.state.fav[p.id];
+    const pr = this.priceMap[p.id];
+    const fl = this.flagMap[p.id];
+    return {
+      hasPrice: !!pr, price: pr ? pr[0] : "", oldPrice: pr ? pr[1] : "",
+      hasFlag: !!fl, flag: fl ? fl[0] : "",
+      flagStyle: fl ? { position: "absolute", top: "16px", left: "16px", zIndex: 4, background: fl[1], color: "#fff", fontWeight: 700, fontSize: "11.5px", letterSpacing: ".4px", textTransform: "uppercase", padding: "7px 13px", borderRadius: "999px", boxShadow: "0 8px 20px -12px rgba(15,31,26,.7)" } : {},
+      id: p.id, brand: p.brand, name: p.name, rating: p.rating, reviews: p.reviews,
+      photo: this.productPhoto(p.id), recommended: p.rec,
+      doses: p.doses.map(d => ({ label: d })),
+      fav: () => this.toggleFav(p.id),
+      open: () => this.openDrawer(p.id),
+      details: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openDetail(p.id); },
+      favStyle: { position: "absolute", top: "16px", right: "16px", zIndex: 4, width: "46px", height: "46px", borderRadius: "50%", border: "0", cursor: "pointer", background: on ? "#FFE9E5" : "rgba(255,255,255,.9)", backdropFilter: "blur(6px)", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px -12px rgba(15,31,26,.5)", transition: "transform .25s cubic-bezier(.34,1.56,.64,1), background .2s" },
+      favIconStyle: { fontSize: "24px", color: on ? "#FF6B57" : "#8A948E", "--fill": on ? 1 : 0 }
+    };
+  }
+
+  renderVals() {
+    const bk = this.state.brand;
+    const filtered = this.items.filter(p => bk === "all" || p.bk === bk);
+    const det = this.items.find(p => p.id === this.state.detail);
+    const dr = this.items.find(p => p.id === this.state.drawer);
+    const open = !!dr;
+    const brandLabel = (this.brandDefs.find(b => b.key === bk) || {}).name;
+    const hero = this.state.hero;
+    const detPrice = det ? this.priceMap[det.id] : null;
+    const favView = this.props.view === "favorites";
+    const favItems = this.items.filter(p => this.state.fav[p.id]);
+    return {
+      isCatalog: !det && !favView,
+      isFavView: !det && favView,
+      favProducts: favItems.map(p => this.card(p)),
+      favEmpty: favItems.length === 0,
+      goCatalog: () => { if (this.props.onGoCatalog) this.props.onGoCatalog(); },
+      isDetail: !!det,
+      isApp: this.props.variant === "app",
+      pillars: this.pillarDefs.map(p => ({ icon: p.icon, label: p.label })),
+      slides: this.slideDefs.map((s, i) => ({
+        badge: s.badge, title: s.title, sub: s.sub, cta: s.cta, shot: s.shot, mesh: s.mesh, wash: s.wash,
+        slotId: "hero-" + i, img: "img/hero-" + i + ".png",
+        go: () => this.pick(s.brandKey),
+        style: { position: "absolute", inset: 0, opacity: i === hero ? 1 : 0, pointerEvents: i === hero ? "auto" : "none", transition: "opacity .7s cubic-bezier(.22,1,.3,1)" },
+        badgeStyle: { alignSelf: "flex-start", background: s.badgeBg, color: s.badgeColor, fontWeight: 700, fontSize: "12px", letterSpacing: ".8px", textTransform: "uppercase", padding: "9px 18px", borderRadius: "999px" }
+      })),
+      dots: this.slideDefs.map((s, i) => ({
+        aria: "Баннер " + (i + 1),
+        go: () => this.setHero(i),
+        style: { border: "0", cursor: "pointer", padding: 0, height: "8px", width: i === hero ? "30px" : "8px", borderRadius: "999px", background: i === hero ? "#0F1F1A" : "rgba(15,31,26,.28)", transition: "all .35s cubic-bezier(.22,1,.3,1)" }
+      })),
+      heroPrev: () => this.setHero(hero - 1),
+      heroNext: () => this.setHero(hero + 1),
+      detailHasPrice: !!detPrice,
+      detailPrice: detPrice ? detPrice[0] : "",
+      detailOldPrice: detPrice ? detPrice[1] : "",
+      brands: this.brandDefs.map(b => {
+        const on = bk === b.key;
+        return {
+          name: b.name, note: b.note, slotId: "brand-" + b.key, img: "img/brand-" + b.key + ".png",
+          pick: () => this.pick(b.key),
+          btnStyle: { border: "0", background: "transparent", cursor: "pointer", fontFamily: "inherit", padding: "4px 2px", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px", flexShrink: 0, width: "124px", transition: "transform .3s cubic-bezier(.34,1.56,.64,1)", transform: on ? "translateY(-4px)" : "none" },
+          ringStyle: { position: "relative", display: "block", width: "108px", height: "108px", borderRadius: "50%", background: on ? "linear-gradient(160deg,#00C26B,#9CF0C4)" : "#E9F2EC", boxShadow: on ? "0 20px 40px -20px rgba(0,155,90,.75)" : "0 14px 30px -22px rgba(15,31,26,.5)", transition: "all .35s cubic-bezier(.22,1,.3,1)" },
+          labelStyle: { fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: "15px", letterSpacing: "-.3px", color: on ? "#009B5A" : "#0F1F1A", textAlign: "center" },
+          noteStyle: { fontSize: "12px", color: "#8A948E", marginTop: "-6px" }
+        };
+      }),
+      showAll: () => this.pick("all"),
+      allBtnStyle: { display: "inline-flex", alignItems: "center", gap: "9px", border: bk === "all" ? "0" : "1px solid rgba(15,31,26,.14)", cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: "15px", padding: "15px 24px", borderRadius: "999px", background: bk === "all" ? "#0F1F1A" : "#fff", color: bk === "all" ? "#fff" : "#0F1F1A", transition: "all .2s" },
+      topPicks: this.items.filter(p => p.top).map(p => this.card(p)),
+      products: filtered.map(p => this.card(p)),
+      listTitle: bk === "all" ? "Все товары" : brandLabel,
+      listCount: filtered.length + (filtered.length === 1 ? " товар" : filtered.length < 5 ? " товара" : " товаров"),
+      railRef: (el) => { this._rail = el; },
+      railPrev: () => this.scrollRail(-1),
+      railNext: () => this.scrollRail(1),
+      detailPhoto: det ? this.productPhoto(det.id) : null,
+      detailBrand: det ? det.brand : "",
+      detailName: det ? det.name : "",
+      detailRating: det ? det.rating : "",
+      detailReviews: det ? det.reviews : "",
+      detailDesc: det ? det.desc : "",
+      detailRecommended: det ? det.rec : false,
+      detailReason: det ? det.reason : "",
+      detailDoses: det ? det.doses.map(d => ({ label: d })) : [],
+      detailFacts: det ? det.facts.map(f => ({ k: f[0], v: f[1] })) : [],
+      openDetailDrawer: () => { if (det) this.openDrawer(det.id); },
+      backToCatalog: () => this.back(),
+      closeDrawer: () => this.closeDrawer(),
+      drawerBrand: dr ? dr.brand : "",
+      drawerName: dr ? dr.name : "",
+      backdropStyle: { position: "fixed", inset: 0, zIndex: 300, background: "rgba(15,31,26,.42)", opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none", transition: "opacity .35s ease" },
+      drawerStyle: { position: "fixed", top: 0, right: 0, bottom: 0, zIndex: 301, width: "min(480px, 92vw)", background: "#fff", boxShadow: "-30px 0 80px -40px rgba(15,31,26,.6)", overflowY: "auto", transform: open ? "translateX(0)" : "translateX(102%)", transition: "transform .45s cubic-bezier(.22,1,.3,1)" },
+      shops: this.shopDefs.map(s => ({
+        name: s.name, short: s.short, note: s.note,
+        style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px", minHeight: "148px", padding: "18px 14px", border: "1px solid #E4E9E4", borderRadius: "22px", color: "#0F1F1A", textDecoration: "none", transition: "all .22s" },
+        markStyle: { width: "52px", height: "52px", borderRadius: "16px", background: s.bg, color: s.color, display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: "18px", letterSpacing: "-.5px" }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

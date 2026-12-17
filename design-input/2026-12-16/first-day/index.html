@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Первый день · Хилинг</title>
+  <link rel="icon" href="../../img/logo-mark.webp">
+  <link rel="stylesheet" href="first-day.css">
+  <link rel="stylesheet" href="daily.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="../botanical-margins.css">
+  <script type="module" src="flow.js"></script>
+</head>
+<body data-demo>
+  <a class="skip-link" href="#content">К содержанию</a>
+  <header class="top">
+    <a class="brand" href="../landing.html?flow=first-day&v=4"><img src="../../img/logo-mark.webp" alt="" width="40" height="19">Хилинг</a>
+    <nav id="dock" class="dock" aria-label="Разделы Хилинга" hidden></nav>
+    <span class="demo-mode">Демо</span>
+    <a id="profile-link" class="profile-link" href="#profile" hidden>Профиль</a>
+  </header>
+  <main id="content" tabindex="-1" data-botanical-margins>
+    <div id="step-progress" hidden></div>
+    <div id="view"><noscript>Для интерактивного просмотра включите JavaScript.</noscript></div>
+  </main>
+  <footer class="foot" id="demo-footer">
+    <button class="text-action" type="button" data-action="flow:signout" hidden>Выйти из демо</button>
+    <button class="text-action" type="button" data-action="flow:restart" hidden>Начать демо заново</button>
+    <a href="../">Все макеты</a>
+  </footer>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <h2 id="restart-title">Начать демо заново?</h2>
+    <p>Анкета, согласие, отметки, настройки, записи сна и связь с тренером в этом демо будут очищены.</p>
+    <p class="notice" role="status" hidden>Не удалось сбросить данные. Попробуйте ещё раз.</p>
+    <div class="actions">
+      <button class="button primary" type="button" data-action="flow:confirm-restart">Сбросить демо</button>
+      <button class="button secondary" type="button" data-action="flow:cancel-restart" autofocus>Отмена</button>
+    </div>
+  </dialog>
+</body>
+</html>

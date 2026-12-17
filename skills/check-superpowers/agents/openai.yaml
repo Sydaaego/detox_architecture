@@ -1,0 +1,4 @@
+interface:
+  display_name: "Superpowers"
+  short_description: "План, тест до правки и проверка результата"
+  default_prompt: "$check-superpowers проведи исправление через воспроизводимый тест."

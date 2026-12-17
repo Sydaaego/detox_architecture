@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes ps-ring { from { stroke-dashoffset: 289; } to { stroke-dashoffset: 52; } }
+@keyframes ps-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; width: 356px; max-width: 100%; position: relative; border-radius: 46px; padding: 11px; background: linear-gradient(160deg, #16241d, #0f1f1a); box-shadow: 0 40px 90px -30px rgba(15,31,26,.55), 0 8px 24px -12px rgba(15,31,26,.4); box-sizing: border-box;">
+  <div style="position: relative; border-radius: 37px; overflow: hidden; background: #F7FAF6; height: 728px;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 14px 26px 6px; font-size: 15px; font-weight: 600; color: #0F1F1A;">
+      <span>9:41</span>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="4" width="3" height="8" rx="1" fill="currentColor"/><rect x="10" y="1.5" width="3" height="10.5" rx="1" fill="currentColor"/><rect x="15" y="1.5" width="3" height="10.5" rx="1" fill="currentColor" opacity=".4"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M8.5 2.5c2.6 0 5 1 6.8 2.7M8.5 6.2c1.5 0 2.9.6 4 1.6M2 5.2C3.8 3.4 6 2.5 8.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3.2" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.6" y="2.6" width="16" height="7.8" rx="1.8" fill="currentColor"/><rect x="23.5" y="4.2" width="1.8" height="4.6" rx="1" fill="currentColor" fill-opacity=".5"/></svg>
+      </div>
+    </div>
+
+    <!-- SPLASH -->
+    <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFDF6;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 62%; background: radial-gradient(at 22% 24%, #B9F0D2 0, transparent 55%), radial-gradient(at 82% 16%, #FFE39A 0, transparent 52%), radial-gradient(at 78% 74%, #FFB9AC 0, transparent 55%), radial-gradient(at 14% 82%, #BEE7FF 0, transparent 55%);"></div>
+        <div style="position: relative; z-index: 2; padding: 78px 30px 0; text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="margin-bottom: 4px;"><path d="M11 20c0-5 2.5-9 9-11-1 6-4 9-9 11z" fill="#00C26B"/><path d="M11 20C7 18 4 15 4 10c4 1 6 4 7 10z" fill="#009B5A"/><path d="M11 20v-6" stroke="#0F1F1A" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 800; font-size: 42px; color: #0F1F1A; letter-spacing: -.5px; line-height: 1;">DetoxMind</div>
+          <div style="font-size: 11px; letter-spacing: 4px; color: #5E6B64; font-weight: 600; margin-top: 10px;">ТЕЛО · РАЗУМ · БАЛАНС</div>
+          <div style="margin: 30px 0 4px; width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #7DE0AE, #00C26B 70%); box-shadow: 0 18px 34px -12px rgba(0,194,107,.6); animation: ps-float 4s ease-in-out infinite;"></div>
+        </div>
+        <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 30px 40px;">
+          <h1 style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 32px; line-height: 1.12; color: #0F1F1A; margin: 0 0 14px;">Ваша ежедневная перезагрузка для лучшей версии себя.</h1>
+          <p style="font-size: 14.5px; line-height: 1.5; color: #5E6B64; margin: 0 0 26px;">Анализы, умные рутины, поддержка и питание — в одной красивой экосистеме.</p>
+          <button style="width: 100%; border: 0; cursor: pointer; background: #FF6B57; color: #fff; font-family: inherit; font-weight: 600; font-size: 16px; padding: 17px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 16px 30px -12px rgba(255,107,87,.7);" style-hover="background: #F0563F;">Начать <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div style="text-align: center; font-size: 13.5px; color: #5E6B64; margin-top: 18px;">Уже есть аккаунт? <span style="color: #009B5A; font-weight: 600;">Войти</span></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- HOME -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="position: absolute; inset: 0; overflow-y: auto; padding: 58px 20px 96px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+          <div>
+            <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 25px; color: #0F1F1A;">Доброе утро, Алекс 👋</div>
+            <div style="font-size: 13.5px; color: #5E6B64; margin-top: 2px;">Здесь ваш обзор здоровья</div>
+          </div>
+          <div style="position: relative; width: 42px; height: 42px; border-radius: 14px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px -12px rgba(15,31,26,.25);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 106 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" stroke="#0F1F1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #FF6B57; border: 1.5px solid #fff;"></span>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; background: #fff; border-radius: 26px; padding: 20px; box-shadow: 0 18px 40px -24px rgba(15,31,26,.28); display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; color: #0F1F1A;">Показатель здоровья
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#5E6B64" stroke-width="1.6"/><path d="M12 11v5M12 8h.01" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div style="margin-top: 8px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 46px; line-height: 1; color: #0F1F1A;">82<span style="font-size: 19px; color: #5E6B64; font-weight: 600; font-family: 'DM Sans';"> /100</span></div>
+            <div style="margin-top: 6px; color: #009B5A; font-weight: 600; font-size: 14px;">Отлично!</div>
+          </div>
+          <div style="position: relative; width: 108px; height: 108px;">
+            <svg width="108" height="108" viewBox="0 0 108 108" style="transform: rotate(-90deg);">
+              <circle cx="54" cy="54" r="46" fill="none" stroke="#E6F7EF" stroke-width="11"/>
+              <circle cx="54" cy="54" r="46" fill="none" stroke="#00C26B" stroke-width="11" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="52" style="animation: ps-ring 1.6s cubic-bezier(.22,1,.36,1) .2s both;"/>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M11 20c0-5 2.5-9 9-11-1 6-4 9-9 11z" fill="#00C26B"/><path d="M11 20C7 18 4 15 4 10c4 1 6 4 7 10z" fill="#009B5A"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="background: #fff; border-radius: 20px; padding: 14px 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 12px 28px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-2px);">
+            <div style="width: 44px; height: 44px; border-radius: 14px; background: #FFE9E5; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #F0563F;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-weight: 600; font-size: 15px; color: #0F1F1A;">Сердце</span><span style="font-size: 11.5px; font-weight: 600; color: #F0563F; background: #FFE9E5; padding: 4px 9px; border-radius: 999px; white-space: nowrap;">Требует внимания</span></div>
+              <div style="font-size: 12.5px; color: #5E6B64; margin-top: 3px;">2 маркера вне нормы</div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div style="background: #fff; border-radius: 20px; padding: 14px 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 12px 28px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-2px);">
+            <div style="width: 44px; height: 44px; border-radius: 14px; background: #FFF3D6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #C9930A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4l9 16H3L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-weight: 600; font-size: 15px; color: #0F1F1A;">Витамин D</span><span style="font-size: 11.5px; font-weight: 600; color: #C9930A; background: #FFF3D6; padding: 4px 9px; border-radius: 999px; white-space: nowrap;">Наблюдать</span></div>
+              <div style="font-size: 12.5px; color: #5E6B64; margin-top: 3px;">Немного ниже оптимума</div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div style="background: #fff; border-radius: 20px; padding: 14px 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 12px 28px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-2px);">
+            <div style="width: 44px; height: 44px; border-radius: 14px; background: #E6F7EF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #009B5A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-weight: 600; font-size: 15px; color: #0F1F1A;">Метаболизм</span><span style="font-size: 11.5px; font-weight: 600; color: #009B5A; background: #E6F7EF; padding: 4px 9px; border-radius: 999px; white-space: nowrap;">В норме</span></div>
+              <div style="font-size: 12.5px; color: #5E6B64; margin-top: 3px;">Все маркеры в норме</div>
+            </div>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0;"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-weight: 700; font-size: 16px; color: #0F1F1A;">Быстрые действия</span>
+          <span style="font-size: 13px; color: #009B5A; font-weight: 600; cursor: pointer;">Все</span>
+        </div>
+        <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+          <div style="background: #fff; border-radius: 18px; padding: 13px 8px; text-align: center; box-shadow: 0 12px 26px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-3px);"><div style="width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 13px; background: #E6F7EF; display: flex; align-items: center; justify-content: center; color: #009B5A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v6l-5 8a2 2 0 002 3h10a2 2 0 002-3l-5-8V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div style="font-size: 11px; font-weight: 600; color: #0F1F1A; line-height: 1.2;">Анализы</div></div>
+          <div style="background: #fff; border-radius: 18px; padding: 13px 8px; text-align: center; box-shadow: 0 12px 26px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-3px);"><div style="width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 13px; background: #FFF3D6; display: flex; align-items: center; justify-content: center; color: #C9930A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div style="font-size: 11px; font-weight: 600; color: #0F1F1A; line-height: 1.2;">Календарь</div></div>
+          <div style="background: #fff; border-radius: 18px; padding: 13px 8px; text-align: center; box-shadow: 0 12px 26px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-3px);"><div style="width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 13px; background: #E3F3FF; display: flex; align-items: center; justify-content: center; color: #2B93DB;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.7 7L4 20l1.5-5.2A8 8 0 1121 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div style="font-size: 11px; font-weight: 600; color: #0F1F1A; line-height: 1.2;">ИИ-психолог</div></div>
+          <div style="background: #fff; border-radius: 18px; padding: 13px 8px; text-align: center; box-shadow: 0 12px 26px -22px rgba(15,31,26,.3); cursor: pointer;" style-hover="transform: translateY(-3px);"><div style="width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 13px; background: #E6F7EF; display: flex; align-items: center; justify-content: center; color: #009B5A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 13h16a8 8 0 01-16 0z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 13V9m0 0c0-2 1.5-3.5 3.5-3.5M12 9c0-2-1.5-3.5-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div style="font-size: 11px; font-weight: 600; color: #0F1F1A; line-height: 1.2;">Питание</div></div>
+        </div>
+      </div>
+      <div style="position: absolute; bottom: 0; left: 0; right: 0; z-index: 20; height: 78px; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); border-top: 1px solid #ECEFEA; display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 18px 0;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: #00C26B;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size: 10.5px; font-weight: 700;">Главная</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: #9AA6A0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span style="font-size: 10.5px; font-weight: 500;">Инсайты</span></div>
+        <div style="width: 54px; height: 54px; border-radius: 50%; background: #00C26B; display: flex; align-items: center; justify-content: center; margin-top: -22px; box-shadow: 0 14px 26px -8px rgba(0,194,107,.7); cursor: pointer;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: #9AA6A0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 11-3-6.7M21 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size: 10.5px; font-weight: 500;">Рутины</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: #9AA6A0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span style="font-size: 10.5px; font-weight: 500;">Профиль</span></div>
+      </div>
+    </sc-if>
+
+    <!-- MEDS -->
+    <sc-if value="{{ isMeds }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 40px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 0 4px;">
+          <div style="width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div style="font-weight: 700; font-size: 17px; color: #0F1F1A;">Календарь приёма</div>
+          <div style="width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round"/></svg></div>
+        </div>
+        <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Пн</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">12</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Вт</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">13</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Ср</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">14</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px; background: #00C26B;"><div style="font-size: 11px; color: rgba(255,255,255,.85); font-weight: 500;">Чт</div><div style="font-size: 15px; font-weight: 700; color: #fff; margin-top: 5px;">15</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Пт</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">16</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Сб</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">17</div></div>
+          <div style="text-align: center; padding: 8px 0; border-radius: 16px;"><div style="font-size: 11px; color: #9AA6A0; font-weight: 500;">Вс</div><div style="font-size: 15px; font-weight: 700; color: #0F1F1A; margin-top: 5px;">18</div></div>
+        </div>
+        <div style="margin-top: 20px; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-weight: 700; font-size: 16px; color: #0F1F1A;">Сегодня, 15 мая</span>
+          <span style="font-size: 13px; color: #009B5A; font-weight: 600;">осталось {{ remaining }}</span>
+        </div>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 11px;">
+          <div style="background: #fff; border-radius: 20px; padding: 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.32);">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; width: 52px;"><div style="width: 32px; height: 32px; border-radius: 10px; background: #FFF3D6; display: flex; align-items: center; justify-content: center; color: #C9930A;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><span style="font-size: 11px; font-weight: 600; color: #5E6B64;">08:00</span></div>
+            <div style="flex: 1;"><div style="font-weight: 600; font-size: 16px; color: #0F1F1A;">Омега-3</div><div style="font-size: 13px; color: #5E6B64; margin-top: 2px;">1000 мг</div></div>
+            <sc-if value="{{ omegaTaken }}" hint-placeholder-val="{{ true }}"><div onClick="{{ toggleOmega }}" style="display: flex; align-items: center; gap: 6px; background: #E6F7EF; color: #009B5A; font-weight: 600; font-size: 13.5px; padding: 9px 14px; border-radius: 999px; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#009B5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Принято</div></sc-if>
+            <sc-if value="{{ omegaNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleOmega }}" style="border: 0; cursor: pointer; font-family: inherit; background: #FF6B57; color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 20px -10px rgba(255,107,87,.7);" style-hover="background: #F0563F;">Принять</button></sc-if>
+          </div>
+          <div style="background: #fff; border-radius: 20px; padding: 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.32);">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; width: 52px;"><div style="width: 32px; height: 32px; border-radius: 10px; background: #FFF3D6; display: flex; align-items: center; justify-content: center; color: #C9930A;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><span style="font-size: 11px; font-weight: 600; color: #5E6B64;">12:30</span></div>
+            <div style="flex: 1;"><div style="font-weight: 600; font-size: 16px; color: #0F1F1A;">Витамин D3</div><div style="font-size: 13px; color: #5E6B64; margin-top: 2px;">2000 МЕ</div></div>
+            <sc-if value="{{ vitdTaken }}" hint-placeholder-val="{{ false }}"><div onClick="{{ toggleVitd }}" style="display: flex; align-items: center; gap: 6px; background: #E6F7EF; color: #009B5A; font-weight: 600; font-size: 13.5px; padding: 9px 14px; border-radius: 999px; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#009B5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Принято</div></sc-if>
+            <sc-if value="{{ vitdNot }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleVitd }}" style="border: 0; cursor: pointer; font-family: inherit; background: #FF6B57; color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 20px -10px rgba(255,107,87,.7);" style-hover="background: #F0563F;">Принять</button></sc-if>
+          </div>
+          <div style="background: #fff; border-radius: 20px; padding: 15px; display: flex; align-items: center; gap: 13px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.32);">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; width: 52px;"><div style="width: 32px; height: 32px; border-radius: 10px; background: #E3F3FF; display: flex; align-items: center; justify-content: center; color: #2B93DB;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 15A8 8 0 019 4a8 8 0 1011 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><span style="font-size: 11px; font-weight: 600; color: #5E6B64;">20:00</span></div>
+            <div style="flex: 1;"><div style="font-weight: 600; font-size: 16px; color: #0F1F1A;">Магний</div><div style="font-size: 13px; color: #5E6B64; margin-top: 2px;">250 мг</div></div>
+            <sc-if value="{{ magTaken }}" hint-placeholder-val="{{ false }}"><div onClick="{{ toggleMag }}" style="display: flex; align-items: center; gap: 6px; background: #E6F7EF; color: #009B5A; font-weight: 600; font-size: 13.5px; padding: 9px 14px; border-radius: 999px; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#009B5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Принято</div></sc-if>
+            <sc-if value="{{ magNot }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleMag }}" style="border: 0; cursor: pointer; font-family: inherit; background: #FF6B57; color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 20px -10px rgba(255,107,87,.7);" style-hover="background: #F0563F;">Принять</button></sc-if>
+          </div>
+        </div>
+        <div style="margin-top: 18px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.3);">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+            <div><div style="font-size: 13.5px; color: #5E6B64; font-weight: 500;">Приверженность за неделю</div><div style="font-family: 'Playfair Display', serif; font-weight: 800; font-size: 34px; color: #0F1F1A; line-height: 1.1;">87%</div></div>
+            <div style="display: flex; align-items: flex-end; gap: 4px; height: 42px;">
+              <div style="width: 7px; border-radius: 4px; background: #CFE9DA; height: 40%;"></div><div style="width: 7px; border-radius: 4px; background: #CFE9DA; height: 62%;"></div><div style="width: 7px; border-radius: 4px; background: #CFE9DA; height: 50%;"></div><div style="width: 7px; border-radius: 4px; background: #00C26B; height: 78%;"></div><div style="width: 7px; border-radius: 4px; background: #00C26B; height: 66%;"></div><div style="width: 7px; border-radius: 4px; background: #00C26B; height: 88%;"></div><div style="width: 7px; border-radius: 4px; background: #00C26B; height: 72%;"></div>
+            </div>
+          </div>
+          <div style="margin-top: 12px; height: 8px; border-radius: 999px; background: #E6F7EF; overflow: hidden;"><div style="height: 100%; width: 87%; border-radius: 999px; background: linear-gradient(90deg, #00C26B, #009B5A);"></div></div>
+          <div style="margin-top: 8px; font-size: 12.5px; color: #5E6B64;">Отличная стабильность! Так держать.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- CHAT -->
+    <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #F4FBF7 0%, #FFFDF6 40%);">
+        <div style="padding: 52px 18px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #ECEFEA; background: rgba(255,255,255,.7); backdrop-filter: blur(8px);">
+          <div style="width: 36px; height: 36px; border-radius: 12px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div style="width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #7DE0AE, #00C26B 72%); display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M11 20c0-5 2.5-9 9-11-1 6-4 9-9 11z" fill="#fff"/><circle cx="9" cy="13" r="1" fill="#0F1F1A"/><circle cx="13" cy="12" r="1" fill="#0F1F1A"/></svg></div>
+          <div style="flex: 1;"><div style="font-weight: 700; font-size: 15.5px; color: #0F1F1A;">ИИ-психолог</div><div style="font-size: 12px; color: #009B5A;">Всегда рядом</div></div>
+          <div style="width: 36px; height: 36px; border-radius: 12px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#0F1F1A" stroke-width="1.6"/><path d="M19.4 13a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1v.3a2 2 0 11-4 0v-.2A1.6 1.6 0 007 18.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H1a2 2 0 110-4h.2A1.6 1.6 0 002.7 7a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 009 2.7a1.6 1.6 0 001-1.5V1a2 2 0 114 0v.2a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7h.3a2 2 0 110 4h-.2a1.6 1.6 0 00-1.4 1z" stroke="#0F1F1A" stroke-width="1.2" transform="scale(.75) translate(4 4)"/></svg></div>
+        </div>
+        <div style="padding: 8px 16px; font-size: 11px; color: #5E6B64; text-align: center; background: #FFF6E9;">Ассистент не ставит диагнозы. При кризисе обратитесь к специалисту.</div>
+        <div ref="{{ chatScroll }}" style="flex: 1; overflow-y: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ messages }}" as="msg" hint-placeholder-count="3">
+            <sc-if value="{{ msg.isBot }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 8px; align-items: flex-end; max-width: 84%;">
+                <div style="width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #7DE0AE, #00C26B 72%); flex-shrink: 0; display: flex; align-items: center; justify-content: center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M11 20c0-5 2.5-9 9-11-1 6-4 9-9 11z" fill="#fff"/></svg></div>
+                <div style="background: #fff; border-radius: 20px 20px 20px 6px; padding: 12px 15px; font-size: 14.5px; line-height: 1.45; color: #0F1F1A; box-shadow: 0 10px 24px -20px rgba(15,31,26,.4);">{{ msg.text }}</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ msg.isUser }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-end; max-width: 82%; background: linear-gradient(135deg, #00C26B, #009B5A); color: #fff; border-radius: 20px 20px 6px 20px; padding: 12px 15px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 12px 26px -16px rgba(0,155,90,.7);">{{ msg.text }}<div style="text-align: right; font-size: 10.5px; opacity: .8; margin-top: 3px;">9:41 ✓✓</div></div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div style="padding: 0 14px 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button onClick="{{ chip1 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 13px; padding: 9px 14px; border-radius: 999px;" style-hover="background: #E6F7EF; border-color: #00C26B;">Давай попробуем</button>
+          <button onClick="{{ chip2 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 13px; padding: 9px 14px; border-radius: 999px;" style-hover="background: #E6F7EF; border-color: #00C26B;">Не сейчас</button>
+          <button onClick="{{ chip3 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 13px; padding: 9px 14px; border-radius: 999px;" style-hover="background: #E6F7EF; border-color: #00C26B;">Советы для сна</button>
+        </div>
+        <div style="padding: 8px 14px 22px; display: flex; align-items: center; gap: 9px;">
+          <div style="width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#5E6B64" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <input value="{{ input }}" onInput="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Сообщение для DetoxMind…" style="flex: 1; border: 1px solid #ECEFEA; background: #fff; border-radius: 999px; padding: 13px 18px; font-family: inherit; font-size: 14px; color: #0F1F1A; outline: none;"/>
+          <button onClick="{{ sendInput }}" style="width: 46px; height: 46px; border: 0; cursor: pointer; border-radius: 50%; background: #00C26B; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 12px 22px -10px rgba(0,194,107,.7);" style-hover="background: #009B5A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2-6-7-3z" fill="#fff"/></svg></button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- LABS -->
+    <sc-if value="{{ isLabs }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 40px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 0;">
+          <div style="width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1px solid #ECEFEA; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#0F1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div style="font-weight: 700; font-size: 16px; color: #0F1F1A;">Расшифровка анализа</div>
+          <div style="width: 38px;"></div>
+        </div>
+        <div style="margin-top: 12px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.3);">
+          <div style="font-weight: 600; font-size: 14px; color: #0F1F1A; margin-bottom: 12px;">Готовим ваш отчёт</div>
+          <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><div style="width: 26px; height: 26px; border-radius: 50%; background: #00C26B; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size: 14px; color: #0F1F1A; font-weight: 600;">Распознаём символы</span></div>
+          <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><div style="width: 26px; height: 26px; border-radius: 50%; background: #00C26B; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size: 14px; color: #0F1F1A; font-weight: 600;">Сверяем с нормами</span></div>
+          <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><div style="width: 26px; height: 26px; border-radius: 50%; background: #E6F7EF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="animation: ps-float 1.4s linear infinite;"><path d="M12 3a9 9 0 019 9" stroke="#00C26B" stroke-width="2.4" stroke-linecap="round"/></svg></div><span style="font-size: 14px; color: #009B5A; font-weight: 600;">Готовим отчёт</span></div>
+        </div>
+        <div style="margin-top: 14px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.3);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 46px; height: 46px; border-radius: 14px; background: #FFE9E5; display: flex; align-items: center; justify-content: center; color: #FF6B57;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" stroke="#FF6B57" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div style="flex: 1;"><div style="font-weight: 700; font-size: 16px; color: #0F1F1A;">Ферритин</div><div style="font-size: 13px; color: #5E6B64;">Критически низкий · 8 нг/мл</div></div>
+            <span style="font-size: 11.5px; font-weight: 600; color: #FF6B57; background: #FFE9E5; padding: 5px 10px; border-radius: 999px;">Внимание</span>
+          </div>
+          <div style="margin-top: 14px; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #FF6B57, #FFC43D 45%, #00C26B); position: relative;"><div style="position: absolute; top: -3px; left: 12%; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #FF6B57; box-shadow: 0 4px 8px rgba(0,0,0,.15);"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5E6B64; margin-top: 6px;"><span>Низкий</span><span>Норма</span><span>Высокий</span></div>
+        </div>
+        <div style="margin-top: 14px; background: #E6F7EF; border-radius: 22px; padding: 18px;">
+          <div style="font-weight: 700; font-size: 14.5px; color: #0F1F1A; margin-bottom: 10px;">Продукты, богатые железом</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="background: #fff; color: #009B5A; font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;">Говяжья печень</span><span style="background: #fff; color: #009B5A; font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;">Чечевица</span><span style="background: #fff; color: #009B5A; font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;">Шпинат</span><span style="background: #fff; color: #009B5A; font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;">Гранат</span><span style="background: #fff; color: #009B5A; font-weight: 600; font-size: 13px; padding: 8px 13px; border-radius: 999px;">Тыквенные семечки</span></div>
+        </div>
+        <button style="margin-top: 16px; width: 100%; border: 0; cursor: pointer; background: #00C26B; color: #fff; font-family: inherit; font-weight: 600; font-size: 15px; padding: 15px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 14px 28px -12px rgba(0,194,107,.6);" style-hover="background: #009B5A;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8 8 0 01-11.7 7L4 20l1.5-5.2A8 8 0 1121 11.5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>Спросить ИИ-психолога</button>
+      </div>
+    </sc-if>
+
+    <!-- PROGRESS -->
+    <sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; overflow-y: auto; padding: 54px 20px 40px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 0;">
+          <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; color: #0F1F1A;">Ваша динамика</div>
+          <div style="font-size: 12.5px; color: #009B5A; font-weight: 600; background: #E6F7EF; padding: 6px 12px; border-radius: 999px;">3 недели</div>
+        </div>
+        <div style="margin-top: 14px; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px -24px rgba(15,31,26,.3);">
+          <div style="display: flex; gap: 14px; font-size: 12px; margin-bottom: 12px;"><span style="display: flex; align-items: center; gap: 5px; color: #5E6B64;"><span style="width: 9px; height: 9px; border-radius: 3px; background: #00C26B;"></span>Приём</span><span style="display: flex; align-items: center; gap: 5px; color: #5E6B64;"><span style="width: 9px; height: 9px; border-radius: 3px; background: #FFC43D;"></span>Настроение</span><span style="display: flex; align-items: center; gap: 5px; color: #5E6B64;"><span style="width: 9px; height: 9px; border-radius: 3px; background: #4DB8FF;"></span>Активность</span></div>
+          <svg viewBox="0 0 300 130" style="width: 100%; height: auto;"><path d="M0 95 C40 90 60 70 100 66 C140 62 160 48 200 40 C240 32 270 26 300 22" fill="none" stroke="#00C26B" stroke-width="3" stroke-linecap="round"/><path d="M0 108 C40 104 60 96 100 88 C140 80 160 74 200 60 C240 48 270 46 300 40" fill="none" stroke="#FFC43D" stroke-width="3" stroke-linecap="round"/><path d="M0 116 C40 112 60 108 100 100 C140 92 160 84 200 78 C240 72 270 64 300 58" fill="none" stroke="#4DB8FF" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div style="margin-top: 14px; background: linear-gradient(135deg, #00C26B, #009B5A); border-radius: 22px; padding: 20px; color: #fff; box-shadow: 0 18px 36px -18px rgba(0,155,90,.6);">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .9;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z" fill="#fff"/></svg>Инсайт недели</div>
+          <div style="margin-top: 10px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 23px; line-height: 1.2;">За 3 недели энергия выросла на 40%</div>
+          <div style="margin-top: 8px; font-size: 13.5px; opacity: .9; line-height: 1.5;">Стабильный приём магния и сон дольше 7 часов дают результат.</div>
+        </div>
+        <button style="margin-top: 16px; width: 100%; border: 0; cursor: pointer; background: #FF6B57; color: #fff; font-family: inherit; font-weight: 600; font-size: 15px; padding: 15px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 14px 28px -12px rgba(255,107,87,.6);" style-hover="background: #F0563F;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3h2l2.4 12.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 7H6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="#fff"/><circle cx="19" cy="21" r="1.4" fill="#fff"/></svg>Повторить заказ</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 380, &quot;height&quot;: 760}, &quot;screen&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;home&quot;, &quot;options&quot;: [&quot;splash&quot;, &quot;home&quot;, &quot;meds&quot;, &quot;chat&quot;, &quot;labs&quot;, &quot;progress&quot;], &quot;tsType&quot;: &quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    meds: { omega: true, vitd: false, mag: false },
+    input: "",
+    messages: [
+      { isBot: true, text: "Привет, Алекс 🌱 Как вы себя чувствуете сегодня? Я рядом, чтобы выслушать и поддержать." },
+      { isUser: true, text: "Стресс и плохой сон в последнее время." },
+      { isBot: true, text: "Слышу вас. Давайте сделаем глубокий вдох вместе. Хотите короткую практику осознанности?" }
+    ]
+  };
+
+  toggleMed(key) { this.setState(s => ({ meds: { ...s.meds, [key]: !s.meds[key] } })); }
+
+  pushUser(text) {
+    if (!text || !text.trim()) return;
+    const replies = [
+      "Спасибо, что поделились. Давайте попробуем дыхание 4-7-8: вдох на 4, задержка на 7, выдох на 8.",
+      "Это нормально — так себя чувствовать. Один маленький шаг сегодня уже важен.",
+      "Поняла. Отметим это в вашем дневнике настроения и вернёмся к этому вечером."
+    ];
+    const reply = replies[this.state.messages.filter(m => m.isUser).length % replies.length];
+    this.setState(s => ({ input: "", messages: [...s.messages, { isUser: true, text: text.trim() }] }));
+    setTimeout(() => {
+      this.setState(s => ({ messages: [...s.messages, { isBot: true, text: reply }] }));
+      this.scrollChat();
+    }, 650);
+    this.scrollChat();
+  }
+
+  scrollChat() {
+    requestAnimationFrame(() => { const el = this._chatScroll; if (el) el.scrollTop = el.scrollHeight + 400; });
+  }
+
+  renderVals() {
+    const screen = this.props.screen || "home";
+    const m = this.state.meds;
+    return {
+      isSplash: screen === "splash", isHome: screen === "home", isMeds: screen === "meds",
+      isChat: screen === "chat", isLabs: screen === "labs", isProgress: screen === "progress",
+      remaining: [m.omega, m.vitd, m.mag].filter(x => !x).length,
+      omegaTaken: m.omega, omegaNot: !m.omega, toggleOmega: () => this.toggleMed("omega"),
+      vitdTaken: m.vitd, vitdNot: !m.vitd, toggleVitd: () => this.toggleMed("vitd"),
+      magTaken: m.mag, magNot: !m.mag, toggleMag: () => this.toggleMed("mag"),
+      messages: this.state.messages,
+      input: this.state.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => { if (e.key === "Enter") this.pushUser(this.state.input); },
+      sendInput: () => this.pushUser(this.state.input),
+      chip1: () => this.pushUser("Давай попробуем"),
+      chip2: () => this.pushUser("Не сейчас"),
+      chip3: () => this.pushUser("Дай советы для сна"),
+      chatScroll: (el) => { this._chatScroll = el; }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Администрирование · Хилинг</title>
+  <link rel="icon" href="../img/logo-mark.webp">
+  <link rel="stylesheet" href="first-day/first-day.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" type="module"></script>
+</head>
+<body class="admin-demo" data-demo>
+  <a class="skip-link" href="#admin-main">К содержанию</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="../img/logo-mark.webp" alt="" width="40" height="19">Хилинг</a>
+    <a class="button secondary" href="index.html">К макетам</a>
+  </header>
+  <main id="admin-main" tabindex="-1">
+    <div class="admin-heading">
+      <h1 class="view-title">Администрирование</h1>
+      <p class="hint">Локальное демо. Изменения видны в макетах этого браузера.</p>
+    </div>
+    <nav class="dock admin-nav" aria-label="Разделы администрирования">
+      <a href="#overview" aria-current="page">Сводка</a>
+      <a href="#labs">Анализы</a>
+      <a href="#shop">Магазин</a>
+    </nav>
+    <noscript><p class="error">Для работы с каталогами включите JavaScript.</p></noscript>
+    <div id="admin-view">
+      <section id="admin-overview" class="admin-overview" aria-label="Сводка">
+        <section class="card admin-current" aria-labelledby="catalogs-title">
+          <h2 id="catalogs-title">Каталоги</h2>
+          <ul class="admin-rows admin-links">
+            <li><a href="#labs"><strong>Анализы</strong><span id="lab-count"></span></a></li>
+            <li><a href="#shop"><strong>Магазин</strong><span id="shop-count"></span></a></li>
+          </ul>
+        </section>
+        <section class="card admin-accounts" aria-labelledby="accounts-title">
+          <h2 id="accounts-title">Пользователи и тренеры</h2>
+          <dl class="admin-rows">
+            <div><dt>Демопрофиль</dt><dd id="demo-profile-state">Не создан</dd></div>
+            <div><dt>Связь с тренером</dt><dd id="demo-coach-state">Не подключена</dd></div>
+          </dl>
+        </section>
+        <section class="card" aria-labelledby="metrics-title">
+          <h2 id="metrics-title">Запуск</h2>
+          <dl class="admin-rows">
+            <div><dt>Воронка регистрации и оплаты</dt><dd>Нет источника</dd></div>
+            <div><dt>Расход ИИ</dt><dd>Нет источника</dd></div>
+          </dl>
+        </section>
+        <section class="card" aria-labelledby="inbox-title">
+          <h2 id="inbox-title">Обратная связь</h2>
+          <dl class="admin-rows">
+            <div><dt>Отзывы из ассистента</dt><dd>Источник не подключён</dd></div>
+            <div><dt>Жалобы</dt><dd>Источник не подключён</dd></div>
+          </dl>
+        </section>
+      </section>
+      <section id="admin-catalog" class="card admin-catalog" aria-labelledby="admin-catalog-title" hidden>
+        <header class="admin-catalog-header">
+          <h2 id="admin-catalog-title" tabindex="-1"></h2>
+          <a id="client-preview" class="button secondary"></a>
+        </header>
+        <div class="admin-search">
+          <label class="field" for="catalog-search"><span class="sr-only">Поиск по названию</span>
+            <input id="catalog-search" type="search" placeholder="Поиск по названию" autocomplete="off" maxlength="120">
+          </label>
+          <p id="search-count" class="hint" role="status" aria-atomic="true"></p>
+        </div>
+        <table class="admin-table" aria-labelledby="admin-catalog-title">
+          <thead><tr><th scope="col">Позиция</th><th scope="col" id="admin-column"></th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+        <div id="admin-empty" class="admin-empty" hidden>
+          <p>Позиции не найдены</p>
+          <button type="button" class="text-action" id="clear-search">Очистить поиск</button>
+        </div>
+      </section>
+    </div>
+    <p id="admin-status" role="status" aria-atomic="true"></p>
+  </main>
+  <dialog id="admin-editor" aria-labelledby="editor-title">
+    <form class="stack" id="admin-form">
+      <header class="admin-editor-header"><h2 id="editor-title"></h2><p id="editor-detail" class="hint"></p></header>
+      <div id="lab-editor" class="stack" hidden>
+        <label class="field" for="lab-price">Тестовая цена, ₽
+          <input type="number" id="lab-price" name="price" min="1" step="1" inputmode="numeric" aria-describedby="lab-price-hint">
+        </label>
+        <p id="lab-price-hint" class="hint">Новая цена применяется к следующим записям.</p>
+      </div>
+      <div id="shop-editor" class="stack" hidden>
+        <label class="field" for="shop-description">Описание на витрине
+          <textarea id="shop-description" name="description" rows="4"></textarea>
+        </label>
+        <label class="access-checkbox field" for="shop-visible"><input type="checkbox" id="shop-visible" name="visible"> Показать на витрине</label>
+      </div>
+      <p id="editor-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="button primary">Сохранить</button>
+        <button type="button" class="button secondary" id="editor-cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

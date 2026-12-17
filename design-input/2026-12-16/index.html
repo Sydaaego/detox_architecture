@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Карта макетов · Хилинг</title>
+  <link rel="icon" href="../img/logo-mark.webp">
+  <style>
+    @font-face { font-family: Onest; src: url('./app-assets/onest.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    :root { --ink: #0f241b; --body: #43574c; --green: #00653d; --line: #d3e2d6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: radial-gradient(800px 650px at 3% 0, #cceee0, transparent 75%), radial-gradient(650px 500px at 99% 5%, #ffe1ca, transparent 80%), #fbf5e9; font: 500 15px/1.5 Onest, system-ui, sans-serif; }
+    main { width: min(100% - 32px, 1100px); margin-inline: auto; padding: 18px 0 42px; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(35px, 7vw, 78px); line-height: .99; letter-spacing: -.075em; }
+    h2 { font-size: clamp(25px, 3.6vw, 37px); line-height: 1.12; letter-spacing: -.045em; }
+    h3 { font-size: 21px; line-height: 1.12; letter-spacing: -.036em; }
+    p { color: var(--body); }
+    a { color: var(--green); font-weight: 730; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+    .skip { position: absolute; transform: translateY(-100%); background: #fff; padding: 12px; z-index: 1; }
+    .skip:focus { transform: none; }
+    .top, .shortcuts, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 15px; }
+    .top { justify-content: space-between; padding-bottom: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 21px; font-weight: 850; }
+    .brand img { width: 31px; height: auto; }
+    .top a, .actions a, .shortcuts a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }
+    .hero { display: grid; overflow: hidden; border: 1px solid #cdded1; border-radius: clamp(22px, 4vw, 36px); background: #f9fcf5; }
+    .hero-copy { display: grid; gap: 14px; align-content: center; padding: clamp(22px, 5vw, 53px); }
+    .hero-copy p { max-width: 37ch; }
+    .hero .primary { padding: 10px 17px; color: #fff; background: var(--green); border-radius: 999px; text-decoration: none; }
+    .hero .primary:hover { background: #034f31; }
+    .hero-photo { position: relative; min-height: 120px; background: #143b2b; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 60%; }
+    .hero-photo figcaption { position: absolute; inset: auto 0 0; background: rgb(15 31 26 / 90%); padding-inline: 14px; }
+    .hero-photo a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-size: 12px; }
+    .shortcuts { gap: 4px 9px; margin-block: 14px 24px; }
+    .shortcuts a { padding-inline: 13px; border: 1px solid var(--line); border-radius: 999px; background: #fbfdf8; text-decoration: none; }
+    .shortcuts a:hover { background: #e5f3e8; text-decoration: underline; }
+    .group { display: grid; gap: 12px; margin-top: 24px; scroll-margin-top: 20px; }
+    .group > p { max-width: 68ch; }
+    .grid { display: grid; gap: 10px; }
+    .tile { display: grid; gap: 8px; align-content: start; padding: clamp(14px, 3vw, 22px); min-width: 0; background: #fffdf8; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 15px 25px -24px #25513c55; }
+    .tile .actions { margin-top: auto; }
+    .tile-feature { background: #e8f4eb; border-color: #bedac7; }
+    .tile-art { background: #f8f2e5; border-color: #e9dac7; }
+    .tile p { font-size: 14px; }
+    .archive { margin-top: 25px; padding: 12px 15px; border-block: 1px solid var(--line); }
+    .archive summary { min-height: 44px; align-content: center; color: var(--ink); cursor: pointer; font-weight: 800; }
+    @media (min-width: 730px) {
+      h1 { max-width: 9ch; }
+      .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tile-feature, .tile-art { grid-column: span 2; }
+      .team .tile-feature { grid-column: span 1; }
+      .tile { min-height: 150px; grid-template-rows: auto auto 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .shortcuts a, .hero .primary { transition: background-color .18s ease; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#overview">К макетам</a>
+  <main>
+    <header class="top">
+      <span class="brand"><img src="../../site3/img/logo-mark.png" alt="" width="31">Хилинг</span>
+      <a href="../REVIEW.md">Журнал макетов</a>
+    </header>
+    <section class="hero" aria-labelledby="map-title">
+      <div class="hero-copy">
+        <h1 id="map-title">Карта макетов</h1>
+        <p>Десять разделов с живыми сценариями, кадрами и эталонами.</p>
+        <div class="actions">
+          <a class="primary" href="landing.html?flow=first-day&v=4">Начать с лендинга</a>
+          <a href="first-day/?ref=demo-trainer">Пройти по приглашению</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="app-assets/amazon-sleep.webp" alt="Полог амазонского леса" width="580" height="870" decoding="async">
+        <figcaption><a href="https://unsplash.com/photos/looking-up-into-the-canopy-of-a-tropical-forest-AycIWyyCuVo" target="_blank" rel="noopener">Амазония, Перу · Madeline Hogan</a></figcaption>
+      </figure>
+    </section>
+    <nav class="shortcuts" aria-label="Роли и экраны"><a href="#overview">Приложение</a><a href="#market">Лендинг и магазин</a><a href="#team">Тренер и админка</a></nav>
+    <section class="group" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Приложение</h2>
+      <p>Откройте «Первый день» и примите стартовый план, чтобы пройти остальные экраны в том же браузере. Кадры доступны сразу.</p>
+      <div class="grid">
+        <article class="tile tile-feature"><h3>Первый день</h3><p>Вход, согласие, анкета и стартовый план. Есть ветка с подтверждением родителя.</p><div class="actions"><a href="first-day/">Открыть вход</a><a href="first-day/evidence/parent-390.png">Кадр родительской ветки</a></div></article>
+        <article class="tile"><h3>Сегодня</h3><p>Первый экран с прогрессом дня, делами и выполненными отметками.</p><div class="actions"><a href="first-day/#today">Открыть «Сегодня»</a><a href="first-day/evidence/today-merged-390.png">Кадр «Сегодня»</a></div></article>
+        <article class="tile"><h3>План</h3><p>Смена недели, задачи дня и связь с отчётом по анализам.</p><div class="actions"><a href="first-day/#week">Открыть план</a><a href="first-day/evidence/finish-plan-390.png">Кадр с отчётом</a></div></article>
+        <article class="tile"><h3>Ассистент</h3><p>Отметка дел с подтверждением, поиск товаров и переходы по разделам.</p><div class="actions"><a href="first-day/#assistant">Открыть ассистента</a><a href="first-day/evidence/finish-assistant-390.png">Кадр ассистента</a></div></article>
+        <article class="tile"><h3>Анализы</h3><p>Запись, загрузка результата, отчёт и возврат в исходный экран.</p><div class="actions"><a href="../labs.html">Открыть анализы</a><a href="first-day/evidence/connected-lab-report-1440.png">Кадр отчёта</a></div></article>
+        <article class="tile tile-feature"><h3>Профиль и тарифы</h3><p>Сон, напоминания, управление сеансами и данными. Условия подписки вынесены в демо запуска.</p><div class="actions"><a href="first-day/#profile">Открыть профиль</a><a href="first-day/#devices">Устройства</a><a href="first-day/#billing">Тарифы</a><a href="first-day/evidence/finish-tariffs-1440.png">Кадр тарифов</a></div></article>
+      </div>
+    </section>
+    <section class="group" id="market" aria-labelledby="market-title">
+      <h2 id="market-title">Лендинг и магазин</h2>
+      <div class="grid">
+        <article class="tile"><h3>Лендинг</h3><p>Вход, фотонадпись «ХИЛИНГ» и переход к демо.</p><div class="actions"><a href="landing.html?v=3">Новый лендинг</a><a href="landing.html?word=closing&v=3#video-text">«ХИЛИНГ» перед финалом</a></div></article>
+        <article class="tile tile-art"><h3>Магазин</h3><p>Поиск, подборка из плана, карточки, избранное и продавцы.</p><div class="actions"><a href="shop.html">Новый магазин</a><a href="shop.html?view=plan">Подборка из плана</a><a href="../approved/2026-12-14/shop.png">Эталон магазина</a></div></article>
+      </div>
+    </section>
+    <section class="group team" id="team" aria-labelledby="team-title">
+      <h2 id="team-title">Тренер и админка</h2>
+      <div class="grid">
+        <article class="tile tile-art"><h3>Кабинет тренера</h3><p>Клиенты, приглашения, переписка и согласование изменений плана.</p><div class="actions"><a href="../trainer.html#clients">Открыть кабинет</a><a href="../approved/2026-12-14/trainer.png">Эталон кабинета</a></div></article>
+        <article class="tile tile-feature"><h3>Админка</h3><p>Сводка и демоуправление справочниками. Изменения видны в клиентских макетах.</p><div class="actions"><a href="admin.html">Открыть админку</a><a href="admin.html#labs">Исследования</a><a href="admin.html#shop">Товары</a><a href="evidence/admin-overview-390.png">Кадр сводки</a></div></article>
+      </div>
+    </section>
+    <details class="archive" id="archive">
+      <summary>Предыдущие версии</summary>
+      <div class="actions">
+        <a href="app.html?screen=overview">Обзор</a>
+        <a href="app.html?screen=meds">Календарь</a>
+        <a href="app.html?screen=plan">План</a>
+        <a href="app.html?screen=chat">Ассистент</a>
+        <a href="../../local-preview/public/september/DetoxMind.dc.html?screen=overview">Сентябрьский обзор</a>
+        <a href="../../local-preview/public/september/DetoxMind.dc.html?screen=landing">Сентябрьский лендинг</a>
+        <a href="../../local-preview/public/september/DetoxMind.dc.html?screen=shop">Сентябрьская витрина</a>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "ref": "1a9fab59ae436c1eaaf306b5521d6650206fe0c2"
+  },
+  {
+    "name": "codebase-memory-mcp",
+    "url": "https://github.com/DeusData/codebase-memory-mcp",
+    "ref": "e5256ae3767be5af61dfa39b9ac93ff46501a81c"
+  },
+  {
+    "name": "ast-grep-mcp",
+    "url": "https://github.com/ast-grep/ast-grep-mcp",
+    "ref": "b1fc10b2bee45a6996b307ac2fffe7308defdeed"
+  },
+  {
+    "name": "superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  {
+    "name": "claude-code-security-review",
+    "url": "https://github.com/anthropics/claude-code-security-review",
+    "ref": "0c6a49f1fa56a1d472575da86a94dbc1edb78eda"
+  }
+]

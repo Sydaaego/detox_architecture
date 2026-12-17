@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет тренера · DetoxMind</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./img/logo-mark.png">
+<script src="../vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="../vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="../vendor/fonts-1.css" rel="stylesheet">
+<link href="../vendor/fonts-2.css" rel="stylesheet">
+<style>
+.tr-ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' var(--fill, 0), 'wght' var(--msw, 400), 'GRAD' 0, 'opsz' 24; }
+@keyframes tr-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.tr-row { animation: tr-in .55s cubic-bezier(.16,1,.3,1) both; }
+.tr-row:nth-child(2) { animation-delay: .05s } .tr-row:nth-child(3) { animation-delay: .1s } .tr-row:nth-child(4) { animation-delay: .15s }
+.tr-row:nth-child(5) { animation-delay: .2s } .tr-row:nth-child(6) { animation-delay: .25s }
+.tr-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.tr-chat { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 22px; align-items: stretch; }
+.tr-det { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 26px; align-items: start; }
+@media (max-width: 900px) { .tr-stats { grid-template-columns: 1fr 1fr; } .tr-chat { grid-template-columns: 1fr; } .tr-det { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; } }
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #0F1F1A;">
+
+  <!-- ===== CLIENTS LIST ===== -->
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 26px; flex-wrap: wrap;">
+      <div>
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: #E6F7EF; color: #009B5A; font-weight: 700; font-size: 12.5px; letter-spacing: .3px; padding: 7px 14px; border-radius: 999px;"><span class="tr-ms" style="font-size: 16px;">groups</span>Кабинет тренера</div>
+        <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 5.4vw, 66px); letter-spacing: -2.6px; line-height: .97; margin: 18px 0 0;">Ваши клиенты,<br><span style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.14em; letter-spacing: 0; color: #00A85E;">Марина</span></h1>
+        <p style="font-size: 16px; line-height: 1.55; color: #46554E; max-width: 440px; margin: 16px 0 0;">Люди, которые пришли по вашей ссылке. Видно, как идут привычки и на что стоит обратить внимание.</p>
+      </div>
+    </div>
+
+    <div class="tr-stats" style="margin: 40px 0 34px;">
+      <sc-for list="{{ topStats }}" as="s" hint-placeholder-count="4">
+        <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 24px; padding: 20px 22px; box-shadow: 0 16px 40px -30px rgba(15,31,26,.3);">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #7A867F;"><span class="tr-ms" style="font-size: 17px; color: #00A85E;">{{ s.icon }}</span>{{ s.label }}</div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -1.4px; margin-top: 8px;">{{ s.value }}</div>
+          <div style="font-size: 13px; color: #8A948E;">{{ s.note }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <sc-for list="{{ clients }}" as="c" hint-placeholder-count="5">
+        <div class="tr-row" style="background: #fff; border: 1px solid #EEF1ED; border-radius: 26px; padding: 18px 22px; box-shadow: 0 16px 40px -32px rgba(15,31,26,.3); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; transition: transform .3s cubic-bezier(.22,1,.3,1), box-shadow .3s;" style-hover="transform: translateY(-3px); box-shadow: 0 26px 50px -34px rgba(15,31,26,.45);">
+          <button onClick="{{ c.open }}" style="display: flex; align-items: center; gap: 16px; border: 0; background: transparent; cursor: pointer; font-family: inherit; text-align: left; padding: 0; flex: 1 1 260px; min-width: 0;">
+            <span style="{{ c.avatarStyle }}">{{ c.initials }}</span>
+            <span style="min-width: 0;">
+              <span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.6px;">{{ c.name }}</span>
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8A948E; margin-top: 3px;"><span class="tr-ms" style="font-size: 15px;">link</span>по вашей ссылке · {{ c.joined }}</span>
+            </span>
+          </button>
+          <button onClick="{{ c.chat }}" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(15,31,26,.12); cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 999px; flex-shrink: 0; transition: all .2s;" style-hover="background: #00C26B; border-color: #00C26B; color: #fff;"><span class="tr-ms" style="font-size: 18px;">chat_bubble</span>Чат</button>
+          <button onClick="{{ c.open }}" aria-label="Открыть карточку" style="width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: #F1F5F1; color: #46554E; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s;" style-hover="background: #0F1F1A; color: #fff;"><span class="tr-ms" style="font-size: 22px;">arrow_forward</span></button>
+        </div>
+      </sc-for>
+    </div>
+    <p style="font-size: 12.5px; color: #9AA6A0; margin: 30px 0 0; max-width: 680px;">Клиент сам открывает вам доступ к сводке. Показатели анализов видны только как статусы, без значений — полные данные остаются у человека.</p>
+  </div>
+  </sc-if>
+
+  <!-- ===== CLIENT CARD ===== -->
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+  <div style="animation: tr-in .5s cubic-bezier(.16,1,.3,1) both;">
+    <button onClick="{{ back }}" style="display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: inherit; background: transparent; color: #46554E; font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 22px;" style-hover="color: #00C26B;"><span class="tr-ms" style="font-size: 20px;">arrow_back</span>Все клиенты</button>
+
+    <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 30px;">
+      <span style="{{ detAvatarStyle }}">{{ detInitials }}</span>
+      <div style="flex: 1 1 240px; min-width: 0;">
+        <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 46px); letter-spacing: -1.8px; line-height: 1; margin: 0;">{{ detName }}</h2>
+        <div style="display: flex; align-items: center; gap: 7px; font-size: 14px; color: #8A948E; margin-top: 7px;"><span class="tr-ms" style="font-size: 16px;">link</span>по вашей ссылке · {{ detJoined }}</div>
+      </div>
+      <button onClick="{{ detChat }}" style="display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 15px 26px; border-radius: 999px; transition: all .2s;" style-hover="background: #009B5A; transform: translateY(-2px);"><span class="tr-ms" style="font-size: 20px;">chat_bubble</span>Написать</button>
+    </div>
+
+    <div class="tr-det">
+      <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 30px; padding: 26px; box-shadow: 0 20px 50px -34px rgba(15,31,26,.32);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.9px;">Привычки</span>
+          <span style="font-size: 13.5px; color: #8A948E;">Серия {{ detStreak }}</span>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px;">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -2px; color: #00A85E;">{{ detAdherence }}</span>
+          <span style="font-size: 14px; color: #8A948E;">приверженность за неделю</span>
+        </div>
+        <div style="height: 10px; border-radius: 999px; background: #EEF2EE; margin-top: 14px; overflow: hidden;">
+          <div style="{{ detBarStyle }}"></div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 22px;">
+          <sc-for list="{{ detWeek }}" as="d" hint-placeholder-count="7">
+            <div style="flex: 1 0 0; text-align: center;">
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #9AA6A0;">{{ d.dow }}</div>
+              <div style="{{ d.style }}"><span class="tr-ms" style="font-size: 18px;">{{ d.icon }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 26px; border-top: 1px solid #EEF1ED;">
+          <sc-for list="{{ detHabits }}" as="h" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #F2F4F1;">
+              <span style="{{ h.dotStyle }}"><span class="tr-ms" style="font-size: 17px;">{{ h.icon }}</span></span>
+              <span style="flex: 1 1 auto; min-width: 0;">
+                <span style="display: block; font-weight: 600; font-size: 15.5px;">{{ h.label }}</span>
+                <span style="display: block; font-size: 13px; color: #8A948E;">{{ h.note }}</span>
+              </span>
+              <span style="{{ h.statusStyle }}">{{ h.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 30px; padding: 26px; box-shadow: 0 20px 50px -34px rgba(15,31,26,.32);">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.9px;">Кратко по анализам</span>
+          <p style="font-size: 13.5px; color: #8A948E; margin: 8px 0 18px;">Без значений — только статусы, которыми клиент поделился.</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ detMarkers }}" as="m" hint-placeholder-count="3">
+              <div style="{{ m.rowStyle }}">
+                <span style="{{ m.chipStyle }}"><span class="tr-ms" style="font-size: 18px;">{{ m.icon }}</span></span>
+                <span style="flex: 1 1 auto; font-weight: 600; font-size: 15px;">{{ m.name }}</span>
+                <span style="{{ m.tagStyle }}">{{ m.status }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <p style="font-size: 12.5px; color: #9AA6A0; margin: 18px 0 0;">Не диагноз и не назначение. Рекомендации по препаратам и дозам даёт врач.</p>
+        </div>
+        <div style="background: linear-gradient(165deg, #143026, #0B1A14); border-radius: 30px; padding: 26px; color: #fff;">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.8px;">Настроение за неделю</span>
+          <div style="display: flex; align-items: flex-end; gap: 8px; height: 96px; margin-top: 20px;">
+            <sc-for list="{{ detMood }}" as="b" hint-placeholder-count="7">
+              <div style="{{ b.style }}"></div>
+            </sc-for>
+          </div>
+          <p style="font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.7); margin: 18px 0 0;">{{ detMoodNote }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== CHATS ===== -->
+  <sc-if value="{{ isChats }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -2px; margin: 0 0 26px;">Чаты с клиентами</h1>
+    <div class="tr-chat">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{ threads }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ t.pick }}" style="{{ t.style }}">
+            <span style="display: flex; align-items: center; gap: 12px;">
+              <span style="{{ t.avatarStyle }}">{{ t.initials }}</span>
+              <span style="min-width: 0; text-align: left;">
+                <span style="display: block; font-weight: 700; font-size: 15px;">{{ t.name }}</span>
+                <span style="display: block; font-size: 12.5px; color: #8A948E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.preview }}</span>
+              </span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 30px; display: flex; flex-direction: column; min-height: 560px; overflow: hidden; box-shadow: 0 20px 50px -34px rgba(15,31,26,.32);">
+        <div style="display: flex; align-items: center; gap: 13px; padding: 18px 24px; border-bottom: 1px solid #EEF1ED;">
+          <span style="{{ activeAvatarStyle }}">{{ activeInitials }}</span>
+          <div>
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.6px;">{{ activeName }}</div>
+            <div style="font-size: 12.5px; color: #8A948E;">Клиент по вашей ссылке</div>
+          </div>
+        </div>
+        <div ref="{{ scrollRef }}" style="flex: 1 1 auto; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(180deg, #F7FBF8, #fff 60%);">
+          <sc-for list="{{ messages }}" as="m" hint-placeholder-count="4">
+            <div style="{{ m.style }}">{{ m.text }}</div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 12px; padding: 16px 20px; border-top: 1px solid #EEF1ED;">
+          <input value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Написать клиенту…" style="flex: 1 1 auto; min-width: 0; border: 1px solid #E4E9E4; border-radius: 999px; padding: 14px 20px; font-family: inherit; font-size: 15px; outline: none; background: #F9FBF9;">
+          <button onClick="{{ send }}" aria-label="Отправить" style="width: 50px; height: 50px; border-radius: 50%; border: 0; cursor: pointer; background: #00C26B; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s;" style-hover="background: #009B5A; transform: scale(1.05);"><span class="tr-ms" style="font-size: 22px;">send</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== REF STATS ===== -->
+  <sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4.4vw, 52px); letter-spacing: -2px; margin: 0 0 8px;">Ссылка и доход</h1>
+    <p style="font-size: 16px; color: #46554E; margin: 0 0 30px; max-width: 520px;">Ваша ссылка приводит людей в DetoxMind. Вы получаете долю с подписок и заказов.</p>
+
+    <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 30px; padding: 24px 26px; box-shadow: 0 20px 50px -34px rgba(15,31,26,.32); display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+      <div style="flex: 1 1 280px; min-width: 0;">
+        <div style="font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #7A867F;">Ваша реф-ссылка</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -.6px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis;">detoxmind.ru/r/marina</div>
+      </div>
+      <button onClick="{{ copyLink }}" style="display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer; font-family: inherit; background: #0F1F1A; color: #fff; font-weight: 700; font-size: 14.5px; padding: 14px 24px; border-radius: 999px; flex-shrink: 0; transition: background .2s;" style-hover="background: #00C26B;"><span class="tr-ms" style="font-size: 19px;">{{ copyIcon }}</span>{{ copyLabel }}</button>
+    </div>
+
+    <div class="tr-stats" style="margin: 22px 0;">
+      <sc-for list="{{ refStats }}" as="s" hint-placeholder-count="4">
+        <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 24px; padding: 20px 22px; box-shadow: 0 16px 40px -30px rgba(15,31,26,.3);">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #7A867F;"><span class="tr-ms" style="font-size: 17px; color: #00A85E;">{{ s.icon }}</span>{{ s.label }}</div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -1.4px; margin-top: 8px;">{{ s.value }}</div>
+          <div style="font-size: 13px; color: #8A948E;">{{ s.note }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="tr-det">
+      <div style="background: #fff; border: 1px solid #EEF1ED; border-radius: 30px; padding: 26px; box-shadow: 0 20px 50px -34px rgba(15,31,26,.32);">
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.9px;">Подключения по месяцам</span>
+        <div style="display: flex; align-items: flex-end; gap: 12px; height: 190px; margin-top: 26px;">
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="6">
+            <div style="flex: 1 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; justify-content: flex-end;">
+              <span style="font-weight: 700; font-size: 14px;">{{ b.value }}</span>
+              <div style="{{ b.style }}"></div>
+              <span style="font-size: 12px; color: #9AA6A0;">{{ b.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background: linear-gradient(165deg, #143026, #0B1A14); border-radius: 30px; padding: 28px; color: #fff;">
+        <div style="font-size: 11.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: rgba(255,255,255,.55);">Доход за май</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; letter-spacing: -2.4px; margin-top: 8px;">38 400 ₽</div>
+        <div style="display: flex; align-items: center; gap: 7px; font-size: 14px; color: #9CF0C4; margin-top: 4px;"><span class="tr-ms" style="font-size: 18px;">trending_up</span>+24% к апрелю</div>
+        <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ payout }}" as="p" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12);">
+              <span style="font-size: 14px; color: rgba(255,255,255,.7);">{{ p.k }}</span>
+              <span style="font-size: 14px; font-weight: 700;">{{ p.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <button style="width: 100%; margin-top: 24px; border: 0; cursor: pointer; font-family: inherit; background: #00C26B; color: #fff; font-weight: 700; font-size: 15px; padding: 16px; border-radius: 999px; transition: background .2s;" style-hover="background: #9CF0C4; color: #0F1F1A;">Вывести на карту</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1400},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clients&quot;,&quot;chats&quot;,&quot;stats&quot;],&quot;default&quot;:&quot;clients&quot;,&quot;tsType&quot;:&quot;'clients' | 'chats' | 'stats'&quot;},&quot;onGoChats&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { open: null, thread: "c1", input: "", copied: false, msgs: {} };
+
+  clientDefs = [
+    { id: "c1", name: "Алексей Р.", initials: "АР", joined: "12 марта", adherence: 87, streak: "12 дней", tone: "#00C26B",
+      week: [1,1,1,0,1,1,2], mood: [60,72,55,80,88,76,84], moodNote: "Ровная неделя, просадка в среду после ночной смены.",
+      habits: [["Омега-3 утром","1000 мг с завтраком","Регулярно","ok","wb_sunny"],["Витамин D3","2000 МЕ днём","2 пропуска","warn","medication"],["Шаги 8 000","в среднем 9 400","Регулярно","ok","directions_walk"],["Тренировка 3×","2 из 3 на этой неделе","Почти","warn","fitness_center"]],
+      markers: [["Ферритин","Низкий","bad","water_drop"],["Витамин D","Ниже нормы","warn","wb_sunny"],["Метаболизм","В норме","ok","bolt"]] },
+    { id: "c2", name: "Ирина К.", initials: "ИК", joined: "28 марта", adherence: 94, streak: "31 день", tone: "#00C26B",
+      week: [1,1,1,1,1,1,2], mood: [70,78,82,80,90,88,92], moodNote: "Стабильно высокое настроение, сон 7,5 ч в среднем.",
+      habits: [["Магний вечером","250 мг перед сном","Регулярно","ok","bedtime"],["Прогулка 30 мин","6 дней из 7","Регулярно","ok","directions_walk"],["Вода 2 л","в среднем 1,9 л","Почти","warn","local_drink"],["Силовая 2×","2 из 2","Регулярно","ok","fitness_center"]],
+      markers: [["Гемоглобин","В норме","ok","water_drop"],["B12","В норме","ok","medication"],["Холестерин","Погранично","warn","monitor_heart"]] },
+    { id: "c3", name: "Дмитрий С.", initials: "ДС", joined: "3 апреля", adherence: 52, streak: "2 дня", tone: "#FF6B57",
+      week: [1,0,0,1,0,1,3], mood: [48,42,55,40,52,46,50], moodNote: "Настроение ниже обычного, жалобы на утреннюю усталость.",
+      habits: [["Витамины утром","часто забывает","5 пропусков","bad","medication"],["Шаги 8 000","в среднем 4 100","Редко","bad","directions_walk"],["Сон до 24:00","3 дня из 7","Почти","warn","bedtime"],["Тренировка 3×","1 из 3","Редко","bad","fitness_center"]],
+      markers: [["Железо","Низкое","bad","water_drop"],["Кортизол","Повышен","warn","monitor_heart"],["Глюкоза","В норме","ok","bolt"]] },
+    { id: "c4", name: "Ольга М.", initials: "ОМ", joined: "19 апреля", adherence: 78, streak: "8 дней", tone: "#FFC43D",
+      week: [1,1,0,1,1,0,2], mood: [66,70,62,74,68,72,70], moodNote: "Без резких колебаний, просит план питания на выходные.",
+      habits: [["Омега-3","1000 мг с обедом","Регулярно","ok","medication"],["Растяжка 15 мин","4 дня из 7","Почти","warn","self_improvement"],["Вода 2 л","в среднем 2,1 л","Регулярно","ok","local_drink"],["Кардио 2×","2 из 2","Регулярно","ok","fitness_center"]],
+      markers: [["Ферритин","Ниже нормы","warn","water_drop"],["ТТГ","В норме","ok","monitor_heart"],["Липиды","В норме","ok","bolt"]] },
+    { id: "c5", name: "Павел Н.", initials: "ПН", joined: "2 мая", adherence: 65, streak: "4 дня", tone: "#FFC43D",
+      week: [0,1,1,0,1,1,3], mood: [58,60,64,52,66,62,60], moodNote: "Только начал, привычки ещё не устоялись.",
+      habits: [["Витамин D3","2000 МЕ утром","3 пропуска","warn","wb_sunny"],["Шаги 8 000","в среднем 7 200","Почти","warn","directions_walk"],["Сон 7 ч","5 дней из 7","Регулярно","ok","bedtime"],["Силовая 3×","1 из 3","Редко","bad","fitness_center"]],
+      markers: [["Витамин D","Низкий","bad","wb_sunny"],["Магний","Ниже нормы","warn","medication"],["Гемоглобин","В норме","ok","water_drop"]] }
+  ];
+
+  threadSeed = {
+    c1: [["them","Марина, привет! Витамин D пил не каждый день, на работе запарка."],["me","Привет! Ничего страшного. Поставь его рядом с кофемашиной — так не забудешь."],["them","Попробую, спасибо 🙏"]],
+    c2: [["them","Отчитываюсь: неделя закрыта полностью 💪"],["me","Отличная работа! На следующей добавим второй подход в приседе."]],
+    c3: [["me","Дмитрий, привычки просели. Что мешает больше всего?"],["them","Утром совсем нет сил, еле встаю."],["me","Понял. Давай пока снизим цель до 5 000 шагов и обсудим железо с врачом."]],
+    c4: [["them","Скинь, пожалуйста, вариант питания на выходные."],["me","Соберу сегодня вечером и пришлю."]],
+    c5: [["me","Павел, добро пожаловать! Начнём с двух привычек, чтобы не перегореть."],["them","Договорились!"]]
+  };
+
+  open(id) { this.setState({ open: id }); requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" })); }
+  back() { this.setState({ open: null }); }
+  goChat(id) { this.setState({ thread: id, open: null }); if (this.props.onGoChats) this.props.onGoChats(); }
+  pickThread(id) { this.setState({ thread: id }); }
+  msgsFor(id) { return this.state.msgs[id] || this.threadSeed[id] || []; }
+  send() {
+    const t = this.state.thread, text = this.state.input.trim();
+    if (!text) return;
+    const next = this.msgsFor(t).concat([["me", text]]);
+    this.setState(s => ({ msgs: { ...s.msgs, [t]: next }, input: "" }));
+    requestAnimationFrame(() => { const el = this._scroll; if (el) el.scrollTop = el.scrollHeight + 600; });
+  }
+  copy() {
+    try { navigator.clipboard.writeText("https://detoxmind.ru/r/marina"); } catch (e) {}
+    this.setState({ copied: true });
+    clearTimeout(this._ct);
+    this._ct = setTimeout(() => this.setState({ copied: false }), 2000);
+  }
+
+  tones = {
+    ok: { c: "#009B5A", bg: "#E6F7EF", dot: "#00C26B" },
+    warn: { c: "#C9930A", bg: "#FFF3D6", dot: "#FFC43D" },
+    bad: { c: "#E5533E", bg: "#FFE9E5", dot: "#FF6B57" }
+  };
+
+  avatar(c, size) {
+    return { width: size + "px", height: size + "px", borderRadius: "50%", flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "radial-gradient(circle at 34% 30%, #9EE9C0, " + c.tone + ")", color: "#fff", fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800, fontSize: (size * 0.36).toFixed(0) + "px", letterSpacing: "-.5px" };
+  }
+
+  renderVals() {
+    const view = this.props.view || "clients";
+    const det = this.clientDefs.find(c => c.id === this.state.open);
+    const dows = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+    const active = this.clientDefs.find(c => c.id === this.state.thread) || this.clientDefs[0];
+    const avg = Math.round(this.clientDefs.reduce((a, c) => a + c.adherence, 0) / this.clientDefs.length);
+    return {
+      isList: view === "clients" && !det,
+      isDetail: view === "clients" && !!det,
+      isChats: view === "chats",
+      isStats: view === "stats",
+      topStats: [
+        { icon: "groups", label: "Клиентов", value: this.clientDefs.length, note: "по вашей ссылке" },
+        { icon: "bolt", label: "Активны", value: "4", note: "закрыли привычку сегодня" },
+        { icon: "insights", label: "Приверженность", value: avg + "%", note: "в среднем за неделю" },
+        { icon: "priority_high", label: "Нужно внимание", value: "2", note: "просадка по привычкам" }
+      ],
+      clients: this.clientDefs.map(c => ({
+        name: c.name, initials: c.initials, joined: c.joined,
+        avatarStyle: this.avatar(c, 58),
+        open: () => this.open(c.id),
+        chat: () => this.goChat(c.id)
+      })),
+      back: () => this.back(),
+      detName: det ? det.name : "",
+      detInitials: det ? det.initials : "",
+      detJoined: det ? det.joined : "",
+      detStreak: det ? det.streak : "",
+      detAdherence: det ? det.adherence + "%" : "",
+      detAvatarStyle: det ? this.avatar(det, 78) : {},
+      detChat: () => { if (det) this.goChat(det.id); },
+      detBarStyle: det ? { height: "100%", width: det.adherence + "%", borderRadius: "999px", background: "linear-gradient(90deg, #00C26B, #9CF0C4)" } : {},
+      detWeek: det ? det.week.map((v, i) => ({
+        dow: dows[i],
+        icon: v === 1 ? "check" : v === 0 ? "close" : "schedule",
+        style: { marginTop: "8px", height: "38px", borderRadius: "14px", display: "flex", alignItems: "center", justifyContent: "center", background: v === 1 ? "#E6F7EF" : v === 0 ? "#FFE9E5" : "#F1F4F1", color: v === 1 ? "#009B5A" : v === 0 ? "#E5533E" : "#9AA6A0" }
+      })) : [],
+      detHabits: det ? det.habits.map(h => {
+        const t = this.tones[h[3]];
+        return {
+          label: h[0], note: h[1], status: h[2], icon: h[4],
+          dotStyle: { width: "38px", height: "38px", borderRadius: "13px", flexShrink: 0, background: t.bg, color: t.c, display: "inline-flex", alignItems: "center", justifyContent: "center" },
+          statusStyle: { fontSize: "12px", fontWeight: 700, color: t.c, background: t.bg, padding: "6px 11px", borderRadius: "999px", whiteSpace: "nowrap" }
+        };
+      }) : [],
+      detMarkers: det ? det.markers.map(m => {
+        const t = this.tones[m[2]];
+        return {
+          name: m[0], status: m[1], icon: m[3],
+          rowStyle: { display: "flex", alignItems: "center", gap: "13px", background: "#FAFCFA", border: "1px solid #EEF1ED", borderRadius: "18px", padding: "13px 15px" },
+          chipStyle: { width: "36px", height: "36px", borderRadius: "12px", flexShrink: 0, background: t.bg, color: t.c, display: "inline-flex", alignItems: "center", justifyContent: "center" },
+          tagStyle: { fontSize: "12px", fontWeight: 700, color: t.c, background: t.bg, padding: "6px 11px", borderRadius: "999px", whiteSpace: "nowrap" }
+        };
+      }) : [],
+      detMood: det ? det.mood.map(v => ({ style: { flex: "1 0 0", height: v + "%", borderRadius: "8px 8px 4px 4px", background: "linear-gradient(180deg, #9CF0C4, rgba(156,240,196,.25))" } })) : [],
+      detMoodNote: det ? det.moodNote : "",
+      threads: this.clientDefs.map(c => {
+        const on = c.id === this.state.thread;
+        const last = this.msgsFor(c.id).slice(-1)[0];
+        return {
+          name: c.name, initials: c.initials,
+          preview: last ? (last[0] === "me" ? "Вы: " : "") + last[1] : "",
+          pick: () => this.pickThread(c.id),
+          avatarStyle: this.avatar(c, 42),
+          style: { border: "1px solid " + (on ? "#B7E3C9" : "#EEF1ED"), background: on ? "#F1FAF5" : "#fff", cursor: "pointer", fontFamily: "inherit", borderRadius: "20px", padding: "13px 15px", textAlign: "left", transition: "all .2s", boxShadow: on ? "0 10px 24px -18px rgba(0,155,90,.6)" : "none" }
+        };
+      }),
+      activeName: active.name,
+      activeInitials: active.initials,
+      activeAvatarStyle: this.avatar(active, 44),
+      messages: this.msgsFor(this.state.thread).map(m => ({
+        text: m[1],
+        style: m[0] === "me"
+          ? { alignSelf: "flex-end", maxWidth: "78%", background: "linear-gradient(135deg, #00C26B, #009B5A)", color: "#fff", borderRadius: "22px 22px 7px 22px", padding: "13px 17px", fontSize: "14.5px", lineHeight: 1.55 }
+          : { alignSelf: "flex-start", maxWidth: "78%", background: "#fff", border: "1px solid rgba(15,31,26,.06)", borderRadius: "22px 22px 22px 7px", padding: "13px 17px", fontSize: "14.5px", lineHeight: 1.55, boxShadow: "0 12px 30px -24px rgba(15,31,26,.5)" }
+      })),
+      input: this.state.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => { if (e.key === "Enter") this.send(); },
+      send: () => this.send(),
+      scrollRef: (el) => { this._scroll = el; },
+      copyLink: () => this.copy(),
+      copyLabel: this.state.copied ? "Скопировано" : "Скопировать",
+      copyIcon: this.state.copied ? "check" : "content_copy",
+      refStats: [
+        { icon: "ads_click", label: "Переходов", value: "1 284", note: "за май" },
+        { icon: "person_add", label: "Регистраций", value: "37", note: "конверсия 2,9%" },
+        { icon: "workspace_premium", label: "С подпиской", value: "21", note: "из 37 подключений" },
+        { icon: "shopping_bag", label: "Заказов", value: "64", note: "через магазин" }
+      ],
+      bars: [
+        { label: "дек", value: 4, h: 18 }, { label: "янв", value: 9, h: 34 },
+        { label: "фев", value: 14, h: 52 }, { label: "мар", value: 22, h: 74 },
+        { label: "апр", value: 29, h: 88 }, { label: "май", value: 37, h: 100 }
+      ].map(b => ({ label: b.label, value: b.value, style: { width: "100%", height: b.h + "%", borderRadius: "14px 14px 6px 6px", background: b.h === 100 ? "linear-gradient(180deg, #00C26B, #9CF0C4)" : "linear-gradient(180deg, #BFEFD5, #E6F7EF)" } })),
+      payout: [
+        { k: "Подписки", v: "21 900 ₽" },
+        { k: "Заказы в магазине", v: "16 500 ₽" },
+        { k: "Выплата", v: "5 июня" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

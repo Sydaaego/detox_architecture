@@ -1,0 +1,25 @@
+name: hiling
+services:
+  migrate:
+    image: ${HILING_MIGRATOR_IMAGE:?missing migrator image}
+    restart: "no"
+    environment:
+      DATABASE_URL: ${HILING_MIGRATION_URL:?missing migration database}
+    security_opt: ["no-new-privileges:true"]
+  web:
+    image: ${HILING_WEB_IMAGE:?missing application image}
+    environment:
+      HILING_BUILD: ${HILING_BUILD:?missing public build id}
+      DATABASE_URL: ${DATABASE_URL:?missing runtime database}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3180:3000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /app/.next/cache:rw,noexec,nosuid,size=64m,uid=1000,gid=1000

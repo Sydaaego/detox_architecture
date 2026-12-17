@@ -1,0 +1,1026 @@
+{
+  "layout": {
+    "report": [
+      {
+        "width": 360,
+        "word": "ХИЛИНГ",
+        "wordWidth": 274,
+        "overflow": false,
+        "photo": "50% 46%"
+      },
+      {
+        "closing": {
+          "width": 360,
+          "bottomGap": 0,
+          "crop": "50% 58%"
+        }
+      },
+      {
+        "width": 360,
+        "heroGeometry": {
+          "old": {
+            "hero": [
+              0,
+              -16,
+              360,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              328,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                349.7,
+                330.1,
+                142.5
+              ],
+              [
+                96.9,
+                501.2,
+                176.2,
+                206.1
+              ]
+            ],
+            "clay": [
+              115,
+              159.7,
+              140,
+              140
+            ],
+            "down": [
+              142.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 360
+          },
+          "landing": {
+            "hero": [
+              0,
+              -16,
+              360,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              328,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                349.7,
+                330.1,
+                142.5
+              ],
+              [
+                96.9,
+                501.2,
+                176.2,
+                206.1
+              ]
+            ],
+            "clay": [
+              115,
+              159.7,
+              140,
+              140
+            ],
+            "down": [
+              142.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 360
+          }
+        }
+      },
+      {
+        "shop": 360,
+        "columns": 2,
+        "cards": 12,
+        "overflow": false,
+        "images": 0
+      },
+      {
+        "width": 360,
+        "screen": "overview",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 360,
+        "screen": "meds",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 360,
+        "screen": "plan",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 360,
+        "screen": "chat",
+        "composerBottom": 815,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 390,
+        "word": "ХИЛИНГ",
+        "wordWidth": 297,
+        "overflow": false,
+        "photo": "50% 46%"
+      },
+      {
+        "closing": {
+          "width": 390,
+          "bottomGap": 0,
+          "crop": "50% 58%"
+        }
+      },
+      {
+        "width": 390,
+        "heroGeometry": {
+          "old": {
+            "hero": [
+              0,
+              -16,
+              390,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              358,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                335.1,
+                360.1,
+                154.4
+              ],
+              [
+                104,
+                499.3,
+                192.2,
+                223.3
+              ]
+            ],
+            "clay": [
+              130,
+              144.4,
+              140,
+              140
+            ],
+            "down": [
+              157.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 390
+          },
+          "landing": {
+            "hero": [
+              0,
+              -16,
+              390,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              358,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                335.1,
+                360.1,
+                154.4
+              ],
+              [
+                104,
+                499.3,
+                192.2,
+                223.3
+              ]
+            ],
+            "clay": [
+              130,
+              144.4,
+              140,
+              140
+            ],
+            "down": [
+              157.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 390
+          }
+        }
+      },
+      {
+        "shop": 390,
+        "columns": 2,
+        "cards": 12,
+        "overflow": false,
+        "images": 0
+      },
+      {
+        "width": 390,
+        "screen": "overview",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 390,
+        "screen": "meds",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 390,
+        "screen": "plan",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 390,
+        "screen": "chat",
+        "composerBottom": 815,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 76
+      },
+      {
+        "width": 768,
+        "word": "ХИЛИНГ",
+        "wordWidth": 585,
+        "overflow": false,
+        "photo": "50% 55%"
+      },
+      {
+        "closing": {
+          "width": 768,
+          "bottomGap": 0,
+          "crop": "50% 51%"
+        }
+      },
+      {
+        "width": 768,
+        "heroGeometry": {
+          "old": {
+            "hero": [
+              0,
+              -16,
+              768,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              736,
+              60
+            ],
+            "headings": [
+              [
+                255.6,
+                385.1,
+                256.7,
+                113.5
+              ],
+              [
+                315.4,
+                517.9,
+                137.3,
+                164.2
+              ]
+            ],
+            "clay": [
+              314,
+              184.9,
+              140,
+              140
+            ],
+            "down": [
+              346.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 768
+          },
+          "landing": {
+            "hero": [
+              0,
+              -16,
+              768,
+              836
+            ],
+            "nav": [
+              16,
+              16,
+              736,
+              60
+            ],
+            "headings": [
+              [
+                255.6,
+                385.1,
+                256.7,
+                113.5
+              ],
+              [
+                315.4,
+                517.9,
+                137.3,
+                164.2
+              ]
+            ],
+            "clay": [
+              314,
+              184.9,
+              140,
+              140
+            ],
+            "down": [
+              346.4,
+              753,
+              75.3,
+              41
+            ],
+            "page": 768
+          }
+        }
+      },
+      {
+        "shop": 768,
+        "columns": 3,
+        "cards": 12,
+        "overflow": false,
+        "images": 0
+      },
+      {
+        "width": 768,
+        "screen": "overview",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 768,
+        "screen": "meds",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 768,
+        "screen": "plan",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 768,
+        "screen": "chat",
+        "composerBottom": 772,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 1024,
+        "word": "ХИЛИНГ",
+        "wordWidth": 781,
+        "overflow": false,
+        "photo": "50% 55%"
+      },
+      {
+        "closing": {
+          "width": 1024,
+          "bottomGap": 0,
+          "crop": "50% 51%"
+        }
+      },
+      {
+        "width": 1024,
+        "heroGeometry": {
+          "old": {
+            "hero": [
+              0,
+              -16,
+              1024,
+              952
+            ],
+            "nav": [
+              16,
+              16,
+              992,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                398.3,
+                352.3,
+                151.4
+              ],
+              [
+                700,
+                364.5,
+                304,
+                218.9
+              ]
+            ],
+            "clay": [
+              444,
+              381.8,
+              184.3,
+              184.3
+            ],
+            "down": [
+              474.4,
+              869,
+              75.3,
+              41
+            ],
+            "page": 1024
+          },
+          "landing": {
+            "hero": [
+              0,
+              -16,
+              1024,
+              952
+            ],
+            "nav": [
+              16,
+              16,
+              992,
+              60
+            ],
+            "headings": [
+              [
+                20,
+                398.3,
+                352.3,
+                151.4
+              ],
+              [
+                700,
+                364.5,
+                304,
+                218.9
+              ]
+            ],
+            "clay": [
+              444,
+              381.8,
+              184.3,
+              184.3
+            ],
+            "down": [
+              474.4,
+              869,
+              75.3,
+              41
+            ],
+            "page": 1024
+          }
+        }
+      },
+      {
+        "shop": 1024,
+        "columns": 4,
+        "cards": 12,
+        "overflow": false,
+        "images": 0
+      },
+      {
+        "width": 1024,
+        "screen": "overview",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 1024,
+        "screen": "meds",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 1024,
+        "screen": "plan",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 1024,
+        "screen": "chat",
+        "composerBottom": 849,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 70
+      },
+      {
+        "width": 1440,
+        "word": "ХИЛИНГ",
+        "wordWidth": 969,
+        "overflow": false,
+        "photo": "50% 55%"
+      },
+      {
+        "closing": {
+          "width": 1440,
+          "bottomGap": 0,
+          "crop": "50% 51%"
+        }
+      },
+      {
+        "width": 1440,
+        "heroGeometry": {
+          "old": {
+            "hero": [
+              0,
+              -16,
+              1440,
+              952
+            ],
+            "nav": [
+              160,
+              16,
+              1120,
+              60
+            ],
+            "headings": [
+              [
+                100,
+                367.6,
+                507.7,
+                212.9
+              ],
+              [
+                1039.7,
+                320.1,
+                300.3,
+                307.9
+              ]
+            ],
+            "clay": [
+              703.7,
+              354,
+              240,
+              240
+            ],
+            "down": [
+              682.4,
+              869,
+              75.3,
+              41
+            ],
+            "page": 1440
+          },
+          "landing": {
+            "hero": [
+              0,
+              -16,
+              1440,
+              952
+            ],
+            "nav": [
+              160,
+              16,
+              1120,
+              60
+            ],
+            "headings": [
+              [
+                100,
+                367.6,
+                507.7,
+                212.9
+              ],
+              [
+                1039.7,
+                320.1,
+                300.3,
+                307.9
+              ]
+            ],
+            "clay": [
+              703.7,
+              354,
+              240,
+              240
+            ],
+            "down": [
+              682.4,
+              869,
+              75.3,
+              41
+            ],
+            "page": 1440
+          }
+        }
+      },
+      {
+        "shop": 1440,
+        "columns": 4,
+        "cards": 12,
+        "overflow": false,
+        "images": 0
+      },
+      {
+        "width": 1440,
+        "screen": "overview",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 10
+      },
+      {
+        "width": 1440,
+        "screen": "meds",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 10
+      },
+      {
+        "width": 1440,
+        "screen": "plan",
+        "composerBottom": null,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 10
+      },
+      {
+        "width": 1440,
+        "screen": "chat",
+        "composerBottom": 857,
+        "overflow": false,
+        "nav": 7,
+        "protruding": 0,
+        "appClipping": 10
+      }
+    ],
+    "errors": []
+  },
+  "flows": {
+    "result": [
+      {
+        "id": "ЛЕН-1",
+        "pass": "«Листайте» ведёт к #intro под шапкой. Снимок для букв не запрошен на hero."
+      },
+      {
+        "id": "ЛЕН-2",
+        "pass": "Проверены шапка, пропуск, оглавление, FAQ, подвал, анализы, план, тренер, демовход с ref и 2 положения слова. Счётчик после reload: Выполнено 2 из 3."
+      },
+      {
+        "id": "ЛЕН-3/4",
+        "pass": "Маска доступна с движением и с уменьшением. Сбой: сплошной rgb(23, 60, 42), вся ширина 390px."
+      },
+      {
+        "id": "МАГ-1",
+        "pass": "Точная карточка p1 из плана, один и тот же файл фото в деталях и подборке, p2 рядом, возврат, ветка без плана."
+      },
+      {
+        "id": "МАГ-2",
+        "pass": "Поиск, пустое состояние, сброс до 12 карточек, перенос черновика и переход из чата к p5."
+      },
+      {
+        "id": "МАГ-3",
+        "pass": "Прямые карточки сверены по URL, Escape возвращает фокус, фильтр и позиция 458px восстановлены, p12 без продавцов."
+      },
+      {
+        "id": "МАГ-4",
+        "pass": "Список открывается из карточки, переживает reload, после удаления показывает пустое состояние."
+      },
+      {
+        "id": "APP-1",
+        "pass": "Навигация и Back работают, отметка 2→1→2, история и отправка сообщения, управление клавиатурой."
+      }
+    ],
+    "unexpected": []
+  },
+  "supplementary": {
+    "index": [
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/landing.html",
+        "path": 200,
+        "title": "Хилинг · план заботы о себе"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/landing.html?word=closing#video-text",
+        "path": 200,
+        "title": "Хилинг · план заботы о себе"
+      },
+      {
+        "url": "http://127.0.0.1:8776/local-preview/public/september/DetoxMind.dc.html?screen=landing",
+        "path": 200,
+        "title": "DetoxMind · локальный просмотр"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/shop.html",
+        "path": 200,
+        "title": "Магазин · Хилинг"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/shop.html?view=plan",
+        "path": 200,
+        "title": "Магазин · Хилинг"
+      },
+      {
+        "url": "http://127.0.0.1:8776/local-preview/public/september/DetoxMind.dc.html?screen=shop",
+        "path": 200,
+        "title": "DetoxMind · локальный просмотр"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/approved/2026-12-14/shop.png",
+        "path": 200,
+        "title": "shop.png (894×1759)"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/app.html?screen=overview",
+        "path": 200,
+        "title": "Хилинг, приложение"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/app.html?screen=meds",
+        "path": 200,
+        "title": "Хилинг, приложение"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/app.html?screen=plan",
+        "path": 200,
+        "title": "Хилинг, приложение"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/app.html?screen=chat",
+        "path": 200,
+        "title": "Хилинг, приложение"
+      },
+      {
+        "url": "http://127.0.0.1:8776/local-preview/public/september/DetoxMind.dc.html?screen=overview",
+        "path": 200,
+        "title": "DetoxMind · локальный просмотр"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/labs.html",
+        "path": 200,
+        "title": "Анализы в Хилинге"
+      },
+      {
+        "url": "http://127.0.0.1:8776/design-input/trainer.html#clients",
+        "path": 200,
+        "title": "Клиенты в Хилинге"
+      }
+    ],
+    "shopAssets": [
+      [
+        "p3.webp",
+        880,
+        880
+      ],
+      [
+        "p2.webp",
+        880,
+        880
+      ],
+      [
+        "p5.webp",
+        880,
+        880
+      ],
+      [
+        "p1.webp",
+        600,
+        600
+      ],
+      [
+        "p4.webp",
+        880,
+        587
+      ],
+      [
+        "p6.webp",
+        880,
+        880
+      ],
+      [
+        "p7.webp",
+        880,
+        880
+      ],
+      [
+        "p8.webp",
+        760,
+        760
+      ],
+      [
+        "p9.webp",
+        880,
+        880
+      ],
+      [
+        "p10.webp",
+        600,
+        600
+      ],
+      [
+        "p11.webp",
+        640,
+        640
+      ],
+      [
+        "p12.webp",
+        880,
+        880
+      ]
+    ],
+    "clipping": [
+      {
+        "width": 360,
+        "screen": "overview",
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "screen": "meds",
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "screen": "plan",
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "screen": "chat",
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "screen": "overview",
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "screen": "meds",
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "screen": "plan",
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "screen": "chat",
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "screen": "overview",
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "screen": "meds",
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "screen": "plan",
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "screen": "chat",
+        "clipped": []
+      }
+    ],
+    "reviewed": [
+      {
+        "path": "site3/PhoneScreen.dc.html?screen=home",
+        "body": "9:41 Доброе утро, Алекс 👋 Здесь ваш обзор здоровья Показатель здоровья 82 /100 Отлично! Сердце"
+      },
+      {
+        "path": "site3/PhoneScreen.dc.html?screen=labs",
+        "body": "9:41 Расшифровка анализа Готовим ваш отчёт Распознаём символы Сверяем с нормами Готовим отчёт Ф"
+      },
+      {
+        "path": "site3/PhoneScreen.dc.html?screen=progress",
+        "body": "9:41 Ваша динамика 3 недели Приём Настроение Активность Инсайт недели За 3 недели энергия вырос"
+      },
+      {
+        "path": "september/DetoxMind.dc.html?screen=clients",
+        "body": "DetoxMind Профиль · на сайт А groups Кабинет тренера Ваши клиенты, Марина Люди, которые пришли"
+      },
+      {
+        "path": "september/DetoxMind.dc.html?screen=tchats",
+        "body": "DetoxMind Профиль · на сайт А Чаты с клиентами АР Алексей Р. Попробую, спасибо 🙏 ИК Ирина К. В"
+      },
+      {
+        "path": "september/DetoxMind.dc.html?screen=stats",
+        "body": "DetoxMind Профиль · на сайт А Ссылка и доход Ваша ссылка приводит людей в DetoxMind. Вы получа"
+      }
+    ]
+  },
+  "performance": [
+    {
+      "page": "landing.html",
+      "loadMs": 2407,
+      "lcp": {
+        "ms": 2424,
+        "element": "hero-clay",
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/landing-assets/hero-flower.webp"
+      },
+      "transferred": 433665,
+      "javascript": 3055,
+      "jungleBeforeScroll": false
+    },
+    {
+      "page": "shop.html",
+      "loadMs": 4107,
+      "lcp": {
+        "ms": 1960,
+        "element": "",
+        "url": "http://127.0.0.1:8776/local-preview/public/september/img/preview-products/p5.webp"
+      },
+      "transferred": 733539,
+      "javascript": 23564,
+      "jungleBeforeScroll": false
+    },
+    {
+      "page": "app.html",
+      "loadMs": 2525,
+      "lcp": {
+        "ms": 2600,
+        "element": "hiling-picture",
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/app-assets/plan-stilllife.webp"
+      },
+      "transferred": 477963,
+      "javascript": 212636,
+      "jungleBeforeScroll": false
+    }
+  ]
+}

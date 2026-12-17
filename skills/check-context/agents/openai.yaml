@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Mode"
+  short_description: "Поиск по длинным материалам с привязкой к источнику"
+  default_prompt: "$check-context найди в журнале факты по текущей задаче."

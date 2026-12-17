@@ -1,0 +1,4 @@
+interface:
+  display_name: "ast-grep"
+  short_description: "Структурный поиск заглушек и незавершённых веток"
+  default_prompt: "$check-ast проверь код на заглушки и укажи строки."

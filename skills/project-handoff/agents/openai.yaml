@@ -1,0 +1,7 @@
+interface:
+  display_name: "Передача проекта"
+  short_description: "Передача контекста без потери решений и деталей"
+  default_prompt: "Примени $project-handoff к текущей задаче по действующим требованиям проекта."
+
+policy:
+  allow_implicit_invocation: true

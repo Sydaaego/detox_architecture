@@ -1,0 +1,41 @@
+{
+  "pass": true,
+  "devices": {
+    "limit": 3,
+    "revoke": true,
+    "keyboard": true,
+    "persisted": true,
+    "reminderChannels": true
+  },
+  "payment": {
+    "miniBeta": true,
+    "days": [
+      7,
+      3
+    ],
+    "retryAfterOffline": true,
+    "renewCancelled": true,
+    "paidUntil": "2027-01-21",
+    "freeAtExpiry": true
+  },
+  "visual": {
+    "layouts": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "mapSections": 10,
+    "compactReportHeight": 76,
+    "mapPhotoDecoded": true,
+    "reducedMotion": true
+  },
+  "delete": {
+    "cancelPreserved": true,
+    "linkedStorageCleared": true,
+    "siblingSignedOut": true,
+    "repeatEntryStartsRegistration": true
+  },
+  "errors": []
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Memory"
+  short_description: "Карта влияния изменения на код и документы"
+  default_prompt: "$check-memory покажи затронутые модули до внесения правок."

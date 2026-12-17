@@ -1,0 +1,7 @@
+interface:
+  display_name: "От результата к реализации"
+  short_description: "Стратегия от образа результата до проверенной сборки"
+  default_prompt: "Примени $result-first-strategy к текущей задаче по действующим требованиям проекта."
+
+policy:
+  allow_implicit_invocation: true

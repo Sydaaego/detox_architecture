@@ -1,0 +1,7 @@
+interface:
+  display_name: "Приёмка сайта"
+  short_description: "Проверка сайта по реальным сценариям человека"
+  default_prompt: "Примени $site-acceptance к текущей задаче по действующим требованиям проекта."
+
+policy:
+  allow_implicit_invocation: true

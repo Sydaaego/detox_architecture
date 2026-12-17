@@ -1,0 +1,7 @@
+interface:
+  display_name: "Перенос дизайна"
+  short_description: "Точный перенос макета, компонентов и состояний"
+  default_prompt: "Примени $design-to-code к текущей задаче по действующим требованиям проекта."
+
+policy:
+  allow_implicit_invocation: true

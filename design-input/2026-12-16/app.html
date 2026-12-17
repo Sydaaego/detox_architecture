@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хилинг, приложение</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/logo-mark.webp">
+<link href="./app.css" rel="stylesheet">
+<script>
+  const screenName = new URLSearchParams(location.search).get("screen") || "overview";
+  const paintImage = { overview: "overview-meditation", meds: "calendar-hand", plan: "plan-stilllife" }[screenName];
+  if (typeof paintImage === "string") {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.fetchPriority = "high";
+    link.href = `./app-assets/${paintImage}.webp`;
+    document.head.append(link);
+  }
+</script>
+<script src="../../local-preview/public/vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="../../local-preview/public/vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="../../local-preview/public/september/support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<div class="hiling-app" data-demo="true" style="font-family: Onest,system-ui,sans-serif; background: #FFF6E9; color: #0F1F1A; overflow-x: hidden; position: relative; isolation: isolate;">
+  <!-- site background mesh (brand gradient) -->
+  <div style="position: fixed; inset: 0; z-index: -3; pointer-events: none; background: radial-gradient(1200px 820px at 6% -6%, rgba(120,224,168,.55) 0, transparent 56%), radial-gradient(1050px 780px at 100% 2%, rgba(255,219,150,.55) 0, transparent 52%), radial-gradient(1000px 900px at 96% 66%, rgba(255,188,170,.42) 0, transparent 54%), radial-gradient(1150px 940px at -2% 94%, rgba(178,224,255,.42) 0, transparent 55%), linear-gradient(180deg, #FBF6EB, #FDF4E6 60%, #FAF3E7);"></div>
+  <!-- APP HEADER -->
+  <a class="dm-skip" href="#app-top">К содержанию</a>
+  <nav class="hiling-nav" aria-label="Навигация приложения" style="position: fixed; top: 16px; left: 0; right: 0; z-index: 100; padding: 0 16px;">
+    <div class="hiling-nav-inner" style="max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: rgba(255,253,249,.78); backdrop-filter: blur(16px); border: 1px solid rgba(15,31,26,.07); border-radius: 999px; padding: 9px 9px 9px 22px; box-shadow: 0 12px 40px -20px rgba(15,31,26,.3);">
+      <a class="hiling-brand" href="./landing.html" style="display: flex; align-items: center; gap: 8px; color: #0F1F1A; flex-shrink: 0;">
+        <img src="../img/logo-mark.webp" alt="" style="display:block; width:44px; height:auto; object-fit:contain; flex-shrink:0;">
+        <span style="font-family: Onest, system-ui, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -.5px;">Хилинг</span>
+      </a>
+      <div class="dm-dock" role="group" aria-label="Разделы приложения">
+        <button class="dm-dock-btn" aria-label="Обзор" aria-pressed="{{ isOverview }}" onClick="{{ tabOverview }}" style="{{ dockOverview }}">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2" stroke="currentColor" stroke-width="1.8"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2" stroke="currentColor" stroke-width="1.8"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2" stroke="currentColor" stroke-width="1.8"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2" stroke="currentColor" stroke-width="1.8"></rect></svg>
+        </button>
+        <button class="dm-dock-btn" aria-label="Календарь приёма" aria-pressed="{{ isCalendar }}" onClick="{{ tabMeds }}" style="{{ dockMeds }}">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="16.5" rx="3" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 9h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="8.5" cy="14" r="1.3" fill="currentColor"></circle><circle cx="12.5" cy="14" r="1.3" fill="currentColor"></circle></svg>
+        </button>
+        <button class="dm-dock-btn" aria-label="Ассистент" aria-pressed="{{ isChat }}" onClick="{{ tabAi }}" style="{{ dockAi }}">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v7A2.5 2.5 0 0117.5 15H9l-4 3.5V15h-.5A2.5 2.5 0 014 12.5v-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="9" cy="9" r="1.2" fill="currentColor"></circle><circle cx="13" cy="9" r="1.2" fill="currentColor"></circle><circle cx="17" cy="9" r="1.2" fill="currentColor"></circle></svg>
+        </button>
+        <button class="dm-dock-btn" aria-label="План" aria-pressed="{{ showDash }}" onClick="{{ tabPlan }}" style="{{ dockPlan }}">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"></rect><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5L13 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <button class="dm-dock-btn" aria-label="Магазин" onClick="{{ tabShop }}" style="{{ dockShop }}">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9 8V6.5a3 3 0 016 0V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="hiling-nav-actions" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+        <button onClick="{{ tabFav }}" aria-label="Избранное" style="{{ favBtnStyle }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 20.3l-1.5-1.35C5.9 14.86 3 12.25 3 9.05 3 6.44 5.04 4.4 7.65 4.4c1.47 0 2.88.68 3.8 1.76.93-1.08 2.34-1.76 3.81-1.76C17.87 4.4 19.9 6.44 19.9 9.05c0 3.2-2.9 5.81-7.5 9.9L12 20.3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+        <button onClick="{{ logout }}" aria-label="Выйти на лендинг" style="position: relative; border: 0; padding: 0; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9EE9C0, #00C26B); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px; transition: transform .2s;" style-hover="transform: scale(1.06);"><span class="dm-tip">Профиль, на сайт</span>А</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- APP BODY -->
+  <main id="app-top" tabindex="-1" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 110px 20px 80px;">
+    <p class="hiling-demo">Демонстрационные данные</p>
+
+    <!-- ===== OVERVIEW TAB ===== -->
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+    <div class="dm-app dm-stage" style="position: relative; display: flex; flex-direction: column; gap: 48px; overflow: visible; padding: 6px 2px 20px;">
+
+      <!-- A: cinematic hero (mesh + score sphere + heart) -->
+      <div aria-hidden="true" style="position:absolute; inset:-260px -90px -90px; z-index:0; pointer-events:none; overflow:hidden; -webkit-mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%); mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%);">
+        <div class="dm-mesh-blob" style="top:-8%; left:-6%; width:540px; height:540px; background:#39D98A; --bx:7%; --by:5%; animation:dm-breathe 17s ease-in-out infinite;"></div>
+        <div class="dm-mesh-blob" style="top:-4%; right:-8%; width:500px; height:500px; background:#FFC65C; --bx:-6%; --by:7%; animation:dm-breathe 21s ease-in-out infinite reverse;"></div>
+        <div class="dm-mesh-blob" style="bottom:-14%; left:22%; width:600px; height:600px; background:#FF7A66; opacity:.38; --bx:5%; --by:-7%; animation:dm-breathe 25s ease-in-out infinite;"></div>
+        <div class="dm-mesh-blob" style="bottom:2%; right:10%; width:440px; height:440px; background:#5BC8FF; opacity:.4; --bx:-7%; --by:-5%; animation:dm-breathe 19s ease-in-out infinite reverse;"></div>
+      </div>
+
+      <div class="dm-hero">
+        <div style="position:relative; z-index:4;">
+          <div style="position:relative;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"><div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#4B5A52; letter-spacing:.2px;">Четверг, 15 мая</div><span style="display:inline-flex; align-items:center; gap:7px; background:#E6F7EF; color: #126447; font-weight:700; font-size:12.5px; padding:6px 13px; border-radius:999px;">Серия 12 дней</span></div>
+            <h1 class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:clamp(40px,6.2vw,72px); line-height:.98; letter-spacing:-2.6px; margin:18px 0 0; color:#0F1F1A; text-wrap:balance;">Ваш обзор,<br><span style="font-family:'Caveat',cursive; font-weight:700; font-size:1.16em; letter-spacing:0; color:#00A85E;">Алекс</span>.</h1>
+            <p style="font-size:16px; line-height:1.55; color:#46554E; max-width:410px; margin:18px 0 0;">В обзоре показан пример динамики. Отмеченные показатели можно открыть в разделе анализов.</p>
+          </div>
+          <div style="display:flex; gap:38px; margin-top:34px; flex-wrap:wrap;">
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">Метаболизм</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">В норме</div>
+              <div style="font-size:12.5px; color: #465a4f;">все маркеры зелёные</div>
+            </div>
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">Иммунитет</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">В обзоре</div>
+              <div style="font-size:12.5px; color: #465a4f;">сводка показателей</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-score" style="position:relative; z-index:6; width:min(360px,100%);">
+          <svg width="0" height="0" style="position:absolute;"><defs><linearGradient id="dmScoreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CF0C4"></stop><stop offset="1" stop-color="#00C26B"></stop></linearGradient></defs></svg>
+          <div style="position:relative; background:linear-gradient(165deg, #143026, #0B1A14); border-radius:36px; padding:30px 30px 28px; box-shadow:0 50px 100px -44px rgba(15,31,26,.75), inset 0 1px 0 rgba(255,255,255,.14); color:#fff; overflow:visible;">
+            <div class="dm-photo-mul" style="position:absolute; inset:0; border-radius:36px; overflow:hidden; z-index:0;"><img class="hiling-picture" src="./app-assets/overview-meditation.webp" alt="" decoding="async"><div class="dm-tint dm-tint-grad"></div></div>
+            <div style="position:absolute; top:-52px; right:-18px; width:180px; height:180px; z-index:3;">
+              <div style="position:absolute; inset:14px; border-radius:50%; background:radial-gradient(circle, rgba(57,217,138,.5), transparent 70%); filter:blur(14px);"></div>
+              <div class="dm-sheen" style="position:absolute; inset:4px; border-radius:50%; background:conic-gradient(from 0deg, transparent, rgba(157,240,196,.6), transparent 38%);"></div>
+              <svg width="180" height="180" viewBox="0 0 120 120" style="transform:rotate(-90deg); filter:drop-shadow(0 0 14px rgba(57,217,138,.75));"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"></circle><circle class="dm-ring" data-progress="82" cx="60" cy="60" r="52" fill="none" stroke="url(#dmScoreGrad)" stroke-width="9" stroke-linecap="round"></circle></svg>
+              <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span class="dm-count" data-to="82" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:46px; line-height:1;">82</span><span style="font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.6px; margin-top:1px;">/ 100</span></div>
+            </div>
+            <div style="position:relative; z-index:2; padding-top:104px;">
+              <div class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:32px; letter-spacing:-1.2px; margin-top:12px;">Динамика показателей</div>
+              <div style="font-size:13.5px; color:rgba(255,255,255,.68); line-height:1.5; margin-top:6px;">Пример сводки за три недели.</div>
+              <div style="display:flex; gap:26px; margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,.1);">
+                <div><div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:.4px;">Маркеры</div><div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:20px; margin-top:3px;">7<span style="color:rgba(255,255,255,.4);">/9</span></div></div>
+                <div><div style="font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:.4px;">3 недели</div><div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:20px; margin-top:3px; color:#4FE0A0;">+8</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dm-heart" style="position:relative; z-index:2; margin-top:6px;">
+        <div style="position:relative; background:rgba(255,255,255,.7); border-radius:34px; padding:26px 32px 30px; box-shadow:0 34px 80px -50px rgba(15,31,26,.5), inset 0 1px 0 rgba(255,255,255,.6); overflow:visible;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; position:relative; z-index:3;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;"><span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color: #465a4f;">Сердце</span></div>
+              <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:6px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:clamp(32px,4.4vw,48px); letter-spacing:-1.6px; color:#0F1F1A;">72 <span style="font-size:18px; color: #465a4f; font-weight:600;">уд/мин</span></div><span style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,107,87,.15); color:#E5533E; font-weight:700; font-size:12.5px; padding:8px 14px; border-radius:999px;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:16px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></svg>2 маркера вне нормы</span></div>
+            </div>
+          </div>
+          <div style="position:relative; height:120px; margin:10px -32px -30px; overflow:visible;">
+            <div class="dm-ecg-dot" style="position:absolute; right:1px; top:38%; width:11px; height:11px; border-radius:50%; background:#FF5238; z-index:4;"></div>
+            <svg viewBox="0 0 600 150" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:180px; overflow:visible;">
+              <defs><linearGradient id="dmHeartArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B57" stop-opacity=".22"></stop><stop offset="1" stop-color="#FF6B57" stop-opacity="0"></stop></linearGradient></defs>
+              <line x1="0" y1="92" x2="600" y2="92" stroke="rgba(255,107,87,.16)" stroke-width="1"></line>
+              <path d="M0 92 C 60 92 84 92 108 92 C 128 92 134 92 150 92 L 168 92 L 180 40 L 196 128 L 210 74 L 226 92 C 262 92 286 92 320 92 C 356 92 372 44 414 44 C 456 44 486 78 528 72 C 560 68 582 62 600 60 L 600 150 L 0 150 Z" fill="url(#dmHeartArea)"></path>
+              <path d="M0 92 C 60 92 84 92 108 92 C 128 92 134 92 150 92 L 168 92 L 180 40 L 196 128 L 210 74 L 226 92 C 262 92 286 92 320 92 C 356 92 372 44 414 44 C 456 44 486 78 528 72 C 560 68 582 62 600 60" fill="none" stroke="#FF8A79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"></path>
+              <path class="dm-heartbeat" d="M0 92 C 60 92 84 92 108 92 C 128 92 134 92 150 92 L 168 92 L 180 40 L 196 128 L 210 74 L 226 92 C 262 92 286 92 320 92 C 356 92 372 44 414 44 C 456 44 486 78 528 72 C 560 68 582 62 600 60" fill="none" stroke="#FF5238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- B: biomarkers -->
+      <div data-pop="" style="background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.75); border-radius: 30px; padding: 26px; box-shadow: 0 30px 70px -50px rgba(15,31,26,.4);">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;"><span class="dm-vhead" style="font-family: Onest, system-ui, sans-serif; font-weight: 700; font-size: 20px; display: inline-flex; align-items: center; gap: 9px;">Биомаркеры</span><a class="hiling-inline-link" href="../labs.html?from=overview">Открыть анализы</a></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+          <sc-for list="{{ bioCats }}" as="c" hint-placeholder-count="6">
+            <button onClick="{{ c.pick }}" style="{{ c.style }}" style-hover="border-color: #00C26B; color: #126447;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <sc-for list="{{ bioList }}" as="b" hint-placeholder-count="5">
+          <div style="{{ b.rowStyle }}">
+            <div style="display: flex; align-items: center; gap: 11px;"><span style="{{ b.dotStyle }}"></span><span style="flex: 1; min-width: 0;"><b style="font-size: 14.5px;">{{ b.name }}</b> <span style="font-size: 12.5px; color: #465a4f;">{{ b.sub }}</span></span><span style="font-weight: 700; font-size: 14.5px;">{{ b.value }} <span style="font-size: 11.5px; color: #465a4f; font-weight: 500;">{{ b.unit }}</span></span><span style="{{ b.statusStyle }}">{{ b.status }}</span></div>
+            <div style="{{ b.trackStyle }}"><span style="{{ b.markerStyle }}"></span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: #465a4f; margin-top: 5px;"><span>{{ b.min }}</span><span>{{ b.norm }}</span><span>{{ b.max }}</span></div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ bioEmpty }}" hint-placeholder-val="{{ false }}"><div style="text-align: center; color: #465a4f; font-size: 14px; padding: 26px 0;">В этом разделе пока нет маркеров.</div></sc-if>
+      </div>
+
+      <!-- C: trend + recommendations -->
+      <div class="dm-ov-bottom" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch;">
+        <div data-pop="" style="background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.75); border-radius: 30px; padding: 26px; box-shadow: 0 30px 70px -50px rgba(15,31,26,.4);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;"><span class="dm-vhead" style="font-family: Onest, system-ui, sans-serif; font-weight: 700; font-size: 20px; display: inline-flex; align-items: center; gap: 9px;">Динамика индекса</span><span style="font-size: 12.5px; color: #126447; font-weight: 600; background: #E6F7EF; padding: 6px 12px; border-radius: 999px;">6 недель</span></div>
+          <svg viewBox="0 0 320 150" preserveAspectRatio="none" style="width: 100%; height: 160px; margin-top: 8px;"><defs><linearGradient id="dmArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00C26B" stop-opacity=".28"></stop><stop offset="1" stop-color="#00C26B" stop-opacity="0"></stop></linearGradient></defs><path d="M0 118 C40 112 55 96 80 92 C110 87 130 78 160 66 C195 52 215 50 240 40 C270 28 295 26 320 20 L320 150 L0 150 Z" fill="url(#dmArea)"></path><path d="M0 118 C40 112 55 96 80 92 C110 87 130 78 160 66 C195 52 215 50 240 40 C270 28 295 26 320 20" fill="none" stroke="#00C26B" stroke-width="3" stroke-linecap="round"></path><circle cx="320" cy="20" r="5" fill="#00C26B" stroke="#fff" stroke-width="2.5"></circle></svg>
+          <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #465a4f; margin-top: 4px;"><span>Нед 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>Сейчас</span></div>
+          <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #F2F4F1; display: flex; gap: 20px; flex-wrap: wrap;"><div><div style="font-size: 12px; color: #5E6B64;">Старт</div><div style="font-weight: 700; font-size: 17px;">74</div></div><div><div style="font-size: 12px; color: #5E6B64;">Сейчас</div><div style="font-weight: 700; font-size: 17px; color: #126447;">82</div></div><div><div style="font-size: 12px; color: #5E6B64;">Цель</div><div style="font-weight: 700; font-size: 17px;">90</div></div></div>
+        </div>
+        <div data-pop="" data-d1="" style="background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.75); border-radius: 30px; padding: 26px; box-shadow: 0 30px 70px -50px rgba(15,31,26,.4); display: flex; flex-direction: column;">
+          <span class="dm-vhead" style="font-family: Onest, system-ui, sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 9px;">Что сделать</span>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button onClick="{{ tabAi }}" style="border: 1px solid #FFE2DB; cursor: pointer; font-family: inherit; text-align: left; background: #FFF5F3; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 11px;" style-hover="border-color: #FF6B57;"><span style="width: 36px; height: 36px; border-radius: 11px; background: #FFE9E5; color: #FF6B57; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 13h16a8 8 0 01-16 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M12 13V9m0 0c0-2 1.5-3.5 3.5-3.5M12 9c0-2-1.5-3.5-3.5-3.5" stroke="currentColor" stroke-width="1.8"></path></svg></span><span style="flex: 1;"><span style="font-weight: 600; font-size: 14px;">Добавьте железо в рацион</span><br><span style="font-size: 12px; color: #5E6B64;">При низком ферритине</span></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <button onClick="{{ tabMeds }}" style="border: 1px solid #FFEFCF; cursor: pointer; font-family: inherit; text-align: left; background: #FFFBEF; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 11px;" style-hover="border-color: #FFC43D;"><span style="width: 36px; height: 36px; border-radius: 11px; background: #FFF3D6; color: #C9930A; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg class="dm-slowspin" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path></svg></span><span style="flex: 1;"><span style="font-weight: 600; font-size: 14px;">Принимайте витамин D</span><br><span style="font-size: 12px; color: #5E6B64;">2000 МЕ ежедневно</span></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <button onClick="{{ tabAi }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; text-align: left; background: #F3FBF6; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 11px;" style-hover="border-color: #00C26B;"><span style="width: 36px; height: 36px; border-radius: 11px; background: #E6F7EF; color: #126447; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-11.7 7L4 20l1.5-5.2A8 8 0 1121 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span><span style="flex: 1;"><span style="font-weight: 600; font-size: 14px;">Обсудите с ИИ-психологом</span><br><span style="font-size: 12px; color: #5E6B64;">Сон и уровень стресса</span></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#C3CCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </sc-if>
+
+    <!-- ===== CALENDAR TAB (cinematic) ===== -->
+    <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+    <div class="dm-app dm-stage" style="position:relative; display:flex; flex-direction:column; gap:44px; overflow:visible; padding:6px 2px 20px;">
+      <div aria-hidden="true" style="position:absolute; inset:-260px -90px -90px; z-index:0; pointer-events:none; overflow:hidden; -webkit-mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%); mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%);">
+        <div class="dm-mesh-blob" style="top:2%; left:-6%; width:520px; height:520px; background:#FFC65C; opacity:.5; --bx:6%; --by:5%; animation:dm-breathe 18s ease-in-out infinite;"></div>
+        <div class="dm-mesh-blob" style="top:8%; right:-8%; width:480px; height:480px; background:#39D98A; opacity:.46; --bx:-6%; --by:7%; animation:dm-breathe 22s ease-in-out infinite reverse;"></div>
+        <div class="dm-mesh-blob" style="bottom:-10%; left:26%; width:560px; height:560px; background:#5BC8FF; opacity:.34; --bx:5%; --by:-7%; animation:dm-breathe 26s ease-in-out infinite;"></div>
+      </div>
+
+      <div class="dm-hero">
+        <div style="position:relative; z-index:4;">
+          <div style="position:relative;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"><div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#4B5A52; letter-spacing:.2px;">{{ calMonth }}</div><span style="display:inline-flex; align-items:center; gap:7px; background:#E6F7EF; color: #126447; font-weight:700; font-size:12.5px; padding:6px 13px; border-radius:999px;">Серия 12 дней</span></div>
+            <h1 class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:clamp(38px,5.6vw,66px); line-height:.98; letter-spacing:-2.4px; margin:18px 0 0; color:#0F1F1A; text-wrap:balance;">Сегодня осталось<br><span style="font-family:'Caveat',cursive; font-weight:700; font-size:1.16em; letter-spacing:0; color:#C9930A;">два приёма</span>.</h1>
+            <p style="font-size:16px; line-height:1.55; color:#46554E; max-width:400px; margin:18px 0 0;">Утренняя омега уже принята. Витамин D в 12:30 и магний перед сном закроют день.</p>
+          </div>
+          <div style="display:flex; gap:38px; margin-top:32px; flex-wrap:wrap;">
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">Приверженность</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">87%</div>
+              <div style="font-size:12.5px; color: #465a4f;">за последние 7 дней</div>
+            </div>
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">Запас</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">5 дней</div>
+              <div style="font-size:12.5px; color: #465a4f;">омега-3 скоро закончится</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-score" style="position:relative; z-index:6; width:min(360px,100%);">
+          <svg width="0" height="0" style="position:absolute;"><defs><linearGradient id="dmCalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"></stop><stop offset="1" stop-color="#00C26B"></stop></linearGradient></defs></svg>
+          <div style="position:relative; background:linear-gradient(165deg, #143026, #0B1A14); border-radius:36px; padding:30px 30px 28px; box-shadow:0 50px 100px -44px rgba(15,31,26,.75), inset 0 1px 0 rgba(255,255,255,.14); color:#fff; overflow:visible;">
+            <div style="position:absolute; inset:0; border-radius:36px; overflow:hidden; z-index:0;"><img class="hiling-picture" src="./app-assets/calendar-hand.webp" alt="" decoding="async"><div class="dm-tint dm-tint-soft"></div></div>
+            <div style="position:absolute; top:-52px; right:-18px; width:180px; height:180px; z-index:3;">
+              <div style="position:absolute; inset:14px; border-radius:50%; background:radial-gradient(circle, rgba(255,198,92,.45), transparent 70%); filter:blur(14px);"></div>
+              <div class="dm-sheen" style="position:absolute; inset:4px; border-radius:50%; background:conic-gradient(from 0deg, transparent, rgba(255,224,138,.55), transparent 38%);"></div>
+              <svg width="180" height="180" viewBox="0 0 120 120" style="transform:rotate(-90deg); filter:drop-shadow(0 0 14px rgba(255,198,92,.6));"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"></circle><circle class="dm-ring" data-progress="87" cx="60" cy="60" r="52" fill="none" stroke="url(#dmCalGrad)" stroke-width="9" stroke-linecap="round"></circle></svg>
+              <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span class="dm-count" data-to="87" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:44px; line-height:1;">87</span><span style="font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.6px; margin-top:1px;">%</span></div>
+            </div>
+            <div style="position:relative; z-index:2; padding-top:104px;">
+              <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,198,92,.18); color:#FFD98A; font-weight:700; font-size:12px; padding:5px 12px; border-radius:999px;">Стабильный курс</div>
+              <div class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1.2px; margin-top:12px;">Приверженность</div>
+              <div style="font-size:13.5px; color:rgba(255,255,255,.68); line-height:1.5; margin-top:6px;">Вы не пропустили ни один вечерний приём за две недели.</div>
+              <div style="display:flex; align-items:flex-end; gap:5px; height:46px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1);">
+                <span style="flex:1; border-radius:4px; background:rgba(255,255,255,.22); height:42%;"></span><span style="flex:1; border-radius:4px; background:rgba(255,255,255,.22); height:60%;"></span><span style="flex:1; border-radius:4px; background:#4FE0A0; height:78%;"></span><span style="flex:1; border-radius:4px; background:#4FE0A0; height:66%;"></span><span style="flex:1; border-radius:4px; background:#4FE0A0; height:92%;"></span><span style="flex:1; border-radius:4px; background:#4FE0A0; height:74%;"></span><span style="flex:1; border-radius:4px; background:#FFD98A; height:88%;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- week strip: borderless floating pills -->
+      <div style="position:relative; z-index:3;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px;">
+          <span class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:26px; letter-spacing:-1px; color:#0F1F1A;">Неделя</span>
+          <button onClick="{{ calToday }}" style="border:0; cursor:pointer; font-family:inherit; background:rgba(255,255,255,.7); color:#0F1F1A; font-weight:700; font-size:12.5px; padding:9px 16px; border-radius:999px; transition:all .4s ease-out;" style-hover="background:#00C26B; color:#fff;">Сегодня</button>
+        </div>
+        <div class="hiling-week" style="display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:none;">
+          <sc-for list="{{ weekDays }}" as="w" hint-placeholder-count="7">
+            <button onClick="{{ w.onClick }}" aria-label="{{ w.aria }}" style="{{ w.style }}">
+              <span style="{{ w.dowStyle }}">{{ w.dow }}</span>
+              <span style="{{ w.numStyle }}">{{ w.num }}</span>
+              <span style="{{ w.dotStyle }}"></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- timeline: staggered layered cards -->
+      <div style="position:relative; z-index:3;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+          <span class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:26px; letter-spacing:-1px; color:#0F1F1A;">{{ calSelLabel }}</span>
+          <span style="font-size:13px; font-weight:700; color: #126447;">осталось {{ medsLeft }}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+
+          <div class="dm-tl" style="position:relative;">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:22px; letter-spacing:-.8px; color:#0F1F1A;">08:00</div><div style="font-size:11px; color: #465a4f;">утро</div></div>
+              <div style="width:74px; height:74px; border-radius:22px; flex-shrink:0; background:#FFF3D6; color:#C9930A; display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Омега-3</div>
+                <div style="font-size:13px; color: #465a4f;">Утренняя отметка</div>
+              </div>
+              <sc-if value="{{ omegaTaken }}" hint-placeholder-val="{{ true }}"><button class="hiling-marked" type="button" aria-label="Отменить отметку: Омега-3" onClick="{{ toggleOmega }}" style="display:inline-flex; align-items:center; gap:6px; color: #126447; font-weight:700; font-size:13px; cursor:pointer; flex-shrink:0;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:22px; --fill:1;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Принято</button></sc-if>
+                <sc-if value="{{ omegaNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleOmega }}" style="border:0; cursor:pointer; font-family:inherit; background:#FF6B57; color:#fff; font-weight:700; font-size:13px; padding:11px 20px; border-radius:999px; flex-shrink:0; transition:all .4s ease-out;" style-hover="background:#F0563F;">Принять</button></sc-if>
+            </div>
+          </div>
+
+          <div class="dm-tl" style="position:relative; margin-left:auto; width:min(100%,94%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:22px; letter-spacing:-.8px; color:#0F1F1A;">12:30</div><div style="font-size:11px; color: #465a4f;">день</div></div>
+              <div style="width:74px; height:74px; border-radius:22px; flex-shrink:0; background:#FFF3D6; color:#C9930A; display:flex; align-items:center; justify-content:center;"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Витамин D3</div>
+                <div style="font-size:13px; color: #465a4f;">с жирной едой</div>
+              </div>
+              <sc-if value="{{ vitdTaken }}" hint-placeholder-val="{{ false }}"><button class="hiling-marked" type="button" aria-label="Отменить отметку: Витамин D" onClick="{{ toggleVitd }}" style="display:inline-flex; align-items:center; gap:6px; color: #126447; font-weight:700; font-size:13px; cursor:pointer; flex-shrink:0;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:22px; --fill:1;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Принято</button></sc-if>
+              <sc-if value="{{ vitdNot }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleVitd }}" style="border:0; cursor:pointer; font-family:inherit; background:#FF6B57; color:#fff; font-weight:700; font-size:13px; padding:11px 20px; border-radius:999px; flex-shrink:0; transition:all .4s ease-out;" style-hover="background:#F0563F;">Принять</button></sc-if>
+            </div>
+          </div>
+
+          <div class="dm-tl" style="position:relative; width:min(100%,88%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:22px; letter-spacing:-.8px; color:#0F1F1A;">20:00</div><div style="font-size:11px; color: #465a4f;">вечер</div></div>
+              <div style="width:74px; height:74px; border-radius:22px; flex-shrink:0; background:#E3F3FF; color:#2B93DB; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:34px;"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Магний</div>
+                <div style="font-size:13px; color: #465a4f;">Вечерняя отметка</div>
+              </div>
+              <sc-if value="{{ magTaken }}" hint-placeholder-val="{{ false }}"><button class="hiling-marked" type="button" aria-label="Отменить отметку: Магний" onClick="{{ toggleMag }}" style="display:inline-flex; align-items:center; gap:6px; color: #126447; font-weight:700; font-size:13px; cursor:pointer; flex-shrink:0;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:22px; --fill:1;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Принято</button></sc-if>
+              <sc-if value="{{ magNot }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleMag }}" style="border:0; cursor:pointer; font-family:inherit; background:#FF6B57; color:#fff; font-weight:700; font-size:13px; padding:11px 20px; border-radius:999px; flex-shrink:0; transition:all .4s ease-out;" style-hover="background:#F0563F;">Принять</button></sc-if>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- refills: borderless, photo-led -->
+      <div style="position:relative; z-index:3;">
+        <span class="dm-vhead" style="display:block; font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:26px; letter-spacing:-1px; color:#0F1F1A; margin-bottom:6px;">Скоро закончатся</span>
+        <p style="font-size:14.5px; color:#5E6B64; margin:0 0 22px; max-width:420px;">Посмотрите эти позиции в каталоге добавок.</p>
+        <div class="dm-refill" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:26px;">
+          <div class="dm-metric" style="position:relative;">
+            <div style="height:170px; border-radius:26px; overflow:hidden; background:#FFF3D6; box-shadow:0 30px 60px -44px rgba(15,31,26,.5);"><img class="hiling-picture" src="./app-assets/refill-omega.webp" alt="" decoding="async" loading="lazy"></div>
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:16px;">
+              <div><div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Омега-3</div><div style="font-size:13px; font-weight:600; color:#E5533E;">осталось на 5 дней</div></div>
+              <a class="hiling-refill-link" href="./shop.html?product=p3&amp;from=calendar" style="border:0; cursor:pointer; font-family:inherit; background:#0F1F1A; color:#fff; font-weight:700; font-size:12.5px; padding:10px 18px; border-radius:999px; flex-shrink:0; transition:all .4s ease-out;" style-hover="background:#00C26B;">В магазин</a>
+            </div>
+          </div>
+          <div class="dm-metric" style="position:relative;">
+            <div style="height:170px; border-radius:26px; overflow:hidden; background:#E3F3FF; box-shadow:0 30px 60px -44px rgba(15,31,26,.5);"><img class="hiling-picture" src="./app-assets/refill-magnesium.webp" alt="" decoding="async" loading="lazy"></div>
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:16px;">
+              <div><div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Магний</div><div style="font-size:13px; font-weight:600; color: #465a4f;">осталось на 12 дней</div></div>
+              <a class="hiling-refill-link" href="./shop.html?product=p5&amp;from=calendar" style="border:0; cursor:pointer; font-family:inherit; background:rgba(255,255,255,.8); color:#0F1F1A; font-weight:700; font-size:12.5px; padding:10px 18px; border-radius:999px; flex-shrink:0; transition:all .4s ease-out;" style-hover="background:#00C26B; color:#fff;">В магазин</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </sc-if>
+
+    <!-- ===== AI CHAT TAB ===== -->
+    <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+    <div class="dm-app dm-stage" style="position:relative; overflow:visible; padding:6px 2px 20px;">
+      <div aria-hidden="true" style="position:absolute; inset:-220px -90px -90px; z-index:0; pointer-events:none; overflow:hidden; -webkit-mask-image:radial-gradient(120% 80% at 50% 32%, #000 0, rgba(0,0,0,.6) 54%, transparent 88%); mask-image:radial-gradient(120% 80% at 50% 32%, #000 0, rgba(0,0,0,.6) 54%, transparent 88%);">
+        <div class="dm-mesh-blob" style="top:2%; left:-6%; width:520px; height:520px; background:#39D98A; opacity:.46; --bx:6%; --by:5%; animation:dm-breathe 20s ease-in-out infinite;"></div>
+        <div class="dm-mesh-blob" style="top:8%; right:-8%; width:460px; height:460px; background:#5BC8FF; opacity:.36; --bx:-6%; --by:7%; animation:dm-breathe 24s ease-in-out infinite reverse;"></div>
+      </div>
+      <div style="position:relative; z-index:3; margin-bottom:22px;">
+        <h1 class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:clamp(34px,4.6vw,54px); line-height:1; letter-spacing:-2px; margin:12px 0 0; color:#0F1F1A;">Поговорим, <span style="font-family:'Caveat',cursive; font-weight:700; font-size:1.16em; letter-spacing:0; color:#00A85E;">Алекс</span>?</h1>
+      </div>
+    <div class="hiling-chat-layout" style="position:relative; z-index:3; display: flex; gap: 16px; align-items: stretch; height: min(66vh, 620px);">
+
+      <!-- HISTORY SIDEBAR -->
+      <div id="chat-history" class="hiling-chat-sidebar" style="{{ sidebarStyle }}" hidden="{{ sidebarHidden }}">
+        <div style="width: min(300px, 80vw); height: 100%; display: flex; flex-direction: column; background: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.75); border-radius: 30px; padding: 17px; box-shadow: 0 34px 80px -52px rgba(15,31,26,.45);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <span style="font-family: Onest, system-ui, sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -.5px;">История</span>
+            <button onClick="{{ newChat }}" aria-label="Новый чат" style="display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font-family: inherit; background: #E6F7EF; color: #126447; font-weight: 600; font-size: 12.5px; padding: 8px 12px; border-radius: 999px; transition: all .2s;" style-hover="background: #00C26B; color: #fff;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>Новый</button>
+          </div>
+          <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 6px; scrollbar-width: none;">
+            <sc-for list="{{ chatCats }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 2px;">
+            <sc-for list="{{ threadsView }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.pick }}" style="{{ t.rowStyle }}" style-hover="border-color: #B7E3C9;">
+                <span style="display: flex; align-items: center; gap: 7px; width: 100%;">
+                  <span style="{{ t.dotStyle }}"></span>
+                  <span style="{{ t.badgeStyle }}">{{ t.catLabel }}</span>
+                  <span style="margin-left: auto; font-size: 11px; color: #465a4f; white-space: nowrap;">{{ t.time }}</span>
+                </span>
+                <span style="font-weight: 600; font-size: 13.5px; color: #0F1F1A; line-height: 1.25;">{{ t.title }}</span>
+                <span style="font-size: 12px; color: #6B7770; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;">{{ t.preview }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSATION -->
+      <div class="hiling-conversation" style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.75); border-radius: 30px; box-shadow: 0 34px 80px -52px rgba(15,31,26,.45); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 17px 20px; border-bottom: 1px solid rgba(15,31,26,.06);">
+          <button class="hiling-history" onClick="{{ toggleSidebar }}" aria-expanded="{{ sidebarOpen }}" aria-controls="chat-history" aria-label="История чатов" style="border: 1px solid #EEF1ED; background: #fff; cursor: pointer; width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s;" style-hover="border-color: #00C26B; color: #126447;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect><path d="M9 4v16" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+          <span style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: radial-gradient(circle at 38% 34%, #7DE0AE, #00C26B 72%); box-shadow: 0 10px 24px -12px rgba(0,155,90,.8);"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size: 25px; color: #fff; --fill: 1;"><path d="M12 17C7 17 4 14 4 8c5 0 8 3 8 9Zm0 0c5 0 8-3 8-9-5 0-8 3-8 9Zm0-6c-2-3-1-5 0-7 1 2 2 4 0 7Z"/></svg></span>
+          <div style="min-width: 0; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: Onest, system-ui, sans-serif; font-weight: 700; font-size: 17.5px; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ activeThreadTitle }}</span><span style="font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; color: {{ activeCatColor }}; background: {{ activeCatBg }};">{{ activeCatLabel }}</span></div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6B7770; margin-top: 2px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00C26B; box-shadow: 0 0 0 3px rgba(0,194,107,.18);"></span>Демонстрационный чат</div>
+          </div>
+        </div>
+        <div style="padding: 10px 20px; background: rgba(255,247,230,.7); border-bottom: 1px solid rgba(201,162,39,.14); font-size: 11.5px; color: #8A7A4E; display: flex; gap: 7px; align-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#C9A227" stroke-width="1.7"></circle><path d="M12 8v5M12 16h.01" stroke="#C9A227" stroke-width="1.7" stroke-linecap="round"></path></svg>Ассистент не ставит диагнозы. При кризисе обратитесь к специалисту.</div>
+        <div ref="{{ chatScroll }}" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 20px 18px;">
+          <sc-for list="{{ messages }}" as="msg" hint-placeholder-count="3">
+            <sc-if value="{{ msg.isBot }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 9px; align-items: flex-end; max-width: 84%;">
+                <span style="width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #7DE0AE, #00C26B 72%); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M11 20c0-5 2.5-9 9-11-1 6-4 9-9 11z" fill="#fff"></path></svg></span>
+                <span style="background: #fff; border: 1px solid rgba(15,31,26,.05); border-radius: 22px 22px 22px 7px; padding: 13px 17px; font-size: 14.5px; line-height: 1.55; box-shadow: 0 14px 34px -24px rgba(15,31,26,.5);"><sc-if value="{{ msg.typing }}" hint-placeholder-val="{{ false }}"><span class="dm-typing"><i></i><i></i><i></i></span></sc-if><sc-if value="{{ msg.notTyping }}" hint-placeholder-val="{{ true }}">{{ msg.text }}<sc-if value="{{ msg.shopUrl }}" hint-placeholder-val="{{ false }}"> <a class="hiling-inline-link" href="{{ msg.shopUrl }}">Открыть в магазине</a></sc-if><sc-if value="{{ msg.streaming }}" hint-placeholder-val="{{ false }}"><span class="dm-caret"></span></sc-if></sc-if></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ msg.isUser }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self: flex-end; max-width: 80%; background: linear-gradient(135deg, #00C26B, #009B5A); color: #fff; border-radius: 22px 22px 7px 22px; padding: 13px 17px; font-size: 14.5px; line-height: 1.55; box-shadow: 0 16px 34px -20px rgba(0,155,90,.75);">{{ msg.text }}<div style="text-align: right; font-size: 10px; opacity: .8; margin-top: 3px;">9:41 ✓✓</div></div>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div class="hiling-chat-chips" style="padding: 0 18px 6px; display: flex; gap: 7px; flex-wrap: wrap;">
+          <button onClick="{{ chip1 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 12.5px; padding: 8px 13px; border-radius: 999px; transition: all .2s;" style-hover="background: #E6F7EF; border-color: #00C26B;">Давай попробуем</button>
+          <button onClick="{{ chip2 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 12.5px; padding: 8px 13px; border-radius: 999px; transition: all .2s;" style-hover="background: #E6F7EF; border-color: #00C26B;">Не сейчас</button>
+          <button onClick="{{ chip3 }}" style="border: 1px solid #D6EDE0; cursor: pointer; font-family: inherit; background: #fff; color: #0F1F1A; font-weight: 500; font-size: 12.5px; padding: 8px 13px; border-radius: 999px; transition: all .2s;" style-hover="background: #E6F7EF; border-color: #00C26B;">Советы для сна</button>
+        </div>
+        <div class="hiling-compose" style="padding: 10px 16px 16px; display: flex; align-items: center; gap: 10px;">
+          <input value="{{ chatInput }}" onInput="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" aria-label="Сообщение ассистенту" placeholder="Сообщение" style="flex: 1; min-width: 0; border: 1px solid rgba(15,31,26,.08); background: #fff; border-radius: 999px; padding: 15px 20px; font-family: inherit; font-size: 14.5px; color: #0F1F1A; outline: none; transition: all .4s ease-out;">
+          <button onClick="{{ sendChat }}" aria-label="Отправить сообщение" type="button" style="width: 46px; height: 46px; border: 0; cursor: pointer; border-radius: 50%; background: #00C26B; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 10px 22px -10px rgba(0,194,107,.8); transition: all .2s;" style-hover="background: #009B5A; transform: scale(1.05);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2-6-7-3z" fill="#fff"></path></svg></button>
+        </div>
+      </div>
+    </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== PLAN TAB (cinematic) ===== -->
+    <sc-if value="{{ showDash }}" hint-placeholder-val="{{ false }}">
+    <div class="dm-app dm-stage" style="position:relative; display:flex; flex-direction:column; gap:44px; overflow:visible; padding:6px 2px 20px;">
+      <div aria-hidden="true" style="position:absolute; inset:-260px -90px -90px; z-index:0; pointer-events:none; overflow:hidden; -webkit-mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%); mask-image:radial-gradient(120% 78% at 50% 34%, #000 0, rgba(0,0,0,.62) 52%, transparent 88%);">
+        <div class="dm-mesh-blob" style="top:0%; left:-4%; width:520px; height:520px; background:#39D98A; opacity:.48; --bx:6%; --by:5%; animation:dm-breathe 19s ease-in-out infinite;"></div>
+        <div class="dm-mesh-blob" style="top:10%; right:-8%; width:470px; height:470px; background:#5BC8FF; opacity:.4; --bx:-6%; --by:7%; animation:dm-breathe 23s ease-in-out infinite reverse;"></div>
+        <div class="dm-mesh-blob" style="bottom:-12%; left:28%; width:560px; height:560px; background:#FFC65C; opacity:.36; --bx:5%; --by:-7%; animation:dm-breathe 27s ease-in-out infinite;"></div>
+      </div>
+
+      <div class="dm-hero">
+        <div style="position:relative; z-index:4;">
+          <div style="position:relative;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"><div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#4B5A52; letter-spacing:.2px;">Четверг, 15 мая</div><span style="display:inline-flex; align-items:center; gap:7px; background:#E6F7EF; color: #126447; font-weight:700; font-size:12.5px; padding:6px 13px; border-radius:999px;">Фокус: железо</span></div>
+            <h1 class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:clamp(38px,5.6vw,66px); line-height:.98; letter-spacing:-2.4px; margin:18px 0 0; color:#0F1F1A; text-wrap:balance;">Три привычки<br><span style="font-family:'Caveat',cursive; font-weight:700; font-size:1.16em; letter-spacing:0; color:#00A85E;">уже закрыты</span>.</h1>
+            <p style="font-size:16px; line-height:1.55; color:#46554E; max-width:400px; margin:18px 0 0;">Остались вода и вечерний отдых.</p>
+          </div>
+          <div style="display:flex; gap:38px; margin-top:32px; flex-wrap:wrap;">
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">Серия</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">12 дней</div>
+              <div style="font-size:12.5px; color: #465a4f;">без пропусков</div>
+            </div>
+            <div class="dm-metric" style="position:relative;">
+              <div style="display:flex; align-items:center; gap:7px;"><span style="font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color: #465a4f;">За неделю</span></div>
+              <div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1px; margin-top:3px; color:#0F1F1A;">87%</div>
+              <div style="font-size:12.5px; color: #465a4f;">выполнено привычек</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-score" style="position:relative; z-index:6; width:min(360px,100%);">
+          <svg width="0" height="0" style="position:absolute;"><defs><linearGradient id="dmPlanGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CF0C4"></stop><stop offset="1" stop-color="#00C26B"></stop></linearGradient></defs></svg>
+          <div style="position:relative; background:linear-gradient(165deg, #143026, #0B1A14); border-radius:36px; padding:30px 30px 28px; box-shadow:0 50px 100px -44px rgba(15,31,26,.75), inset 0 1px 0 rgba(255,255,255,.14); color:#fff; overflow:visible;">
+            <div style="position:absolute; inset:0; border-radius:36px; overflow:hidden; z-index:0;"><img class="hiling-picture" src="./app-assets/plan-stilllife.webp" alt="" decoding="async"><div class="dm-tint dm-tint-soft"></div></div>
+            <div style="position:absolute; top:-52px; right:-18px; width:180px; height:180px; z-index:3;">
+              <div style="position:absolute; inset:14px; border-radius:50%; background:radial-gradient(circle, rgba(57,217,138,.5), transparent 70%); filter:blur(14px);"></div>
+              <div class="dm-sheen" style="position:absolute; inset:4px; border-radius:50%; background:conic-gradient(from 0deg, transparent, rgba(157,240,196,.6), transparent 38%);"></div>
+              <svg width="180" height="180" viewBox="0 0 120 120" style="transform:rotate(-90deg); filter:drop-shadow(0 0 14px rgba(57,217,138,.75));"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"></circle><circle class="dm-ring" data-progress="60" cx="60" cy="60" r="52" fill="none" stroke="url(#dmPlanGrad)" stroke-width="9" stroke-linecap="round"></circle></svg>
+              <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;"><span class="dm-count" data-to="60" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:44px; line-height:1;">60</span><span style="font-size:11px; color:rgba(255,255,255,.6); letter-spacing:.6px; margin-top:1px;">%</span></div>
+            </div>
+            <div style="position:relative; z-index:2; padding-top:104px;">
+              <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(57,217,138,.18); color:#7DE0AE; font-weight:700; font-size:12px; padding:5px 12px; border-radius:999px;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:15px;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>3 из 5 готово</div>
+              <div class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:30px; letter-spacing:-1.2px; margin-top:12px;">Прогресс дня</div>
+              <div style="font-size:13.5px; color:rgba(255,255,255,.68); line-height:1.5; margin-top:6px;">Остались две привычки.</div>
+              <div style="margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1);">
+                <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#7DE0AE;">ФОКУС НЕДЕЛИ</div>
+                <div style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:18px; margin-top:6px;">Железо в плане</div>
+                <div style="font-size:12.5px; color:rgba(255,255,255,.6); line-height:1.5; margin-top:3px;">Пример позиции из персональной подборки.</div>
+                <a class="hiling-plan-link" href="./shop.html?product=p1&amp;from=plan">Открыть товар в магазине</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- habits: staggered layered rows -->
+      <div style="position:relative; z-index:3;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+          <span class="dm-vhead" style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:26px; letter-spacing:-1px; color:#0F1F1A;">План на сегодня</span>
+          <span style="font-size:13px; font-weight:700; color: #126447;">выполнено 3 из 5</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="dm-tl" style="position:relative; width:min(100%,92%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0; width:52px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:20px; letter-spacing:-.7px; color:#0F1F1A;">07:30</div><div style="font-size:11px; color: #465a4f;">утро</div></div>
+              <div style="width:70px; height:70px; border-radius:20px; flex-shrink:0; background:#FFF3D6; color:#C9930A; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:32px;"><circle cx="12" cy="5" r="2"/><path d="m5 13 3-2 2-3h4l2 3 3 2M8 19h8l2-2-4-3h-4l-4 3 2 2Z"/></svg></div>
+              <div style="flex:1; min-width:160px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Медитация</span></div>
+                <div style="font-size:13px; color: #465a4f; margin-top:2px;">10 мин, утренняя практика</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:10px; max-width:230px;"><span style="flex:1; height:6px; border-radius:999px; background:rgba(15,31,26,.08); overflow:hidden;"><span style="display:block; height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#7DE0AE,#00A85E);"></span></span><span style="font-size:12px; font-weight:700; color:#5E6B64;">✓</span></div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; color: #126447; font-weight:700; font-size:13px; flex-shrink:0;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:22px; --fill:1;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Готово</span>
+            </div>
+          </div>
+          <div class="dm-tl" style="position:relative; margin-left:auto; width:min(100%,96%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0; width:52px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:20px; letter-spacing:-.7px; color:#0F1F1A;">09:00</div><div style="font-size:11px; color: #465a4f;">утро</div></div>
+              <div style="width:70px; height:70px; border-radius:20px; flex-shrink:0; background:#FFE9E5; color:#FF6B57; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:32px;"><path d="M5 4v5a3 3 0 0 0 6 0V4M8 4v16M18 20V4c-3 1-4 5-4 9h4"/></svg></div>
+              <div style="flex:1; min-width:160px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Питание</span></div>
+                <div style="font-size:13px; color: #465a4f; margin-top:2px;">5 приёмов, сбалансированно</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:10px; max-width:230px;"><span style="flex:1; height:6px; border-radius:999px; background:rgba(15,31,26,.08); overflow:hidden;"><span style="display:block; height:100%; width:60%; border-radius:999px; background:linear-gradient(90deg,#7DE0AE,#00A85E);"></span></span><span style="font-size:12px; font-weight:700; color:#5E6B64;">3/5</span></div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; background:rgba(201,147,10,.14); color:#A87A08; font-weight:700; font-size:12.5px; padding:9px 15px; border-radius:999px; flex-shrink:0;">В процессе</span>
+            </div>
+          </div>
+          <div class="dm-tl" style="position:relative; width:min(100%,88%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0; width:52px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:20px; letter-spacing:-.7px; color:#0F1F1A;">13:00</div><div style="font-size:11px; color: #465a4f;">день</div></div>
+              <div style="width:70px; height:70px; border-radius:20px; flex-shrink:0; background:#E3F3FF; color:#2B93DB; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:32px;"><path d="M7 4h10l-1.5 15h-7L7 4Zm1 7c2-1 6 1 8 0"/></svg></div>
+              <div style="flex:1; min-width:160px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Вода</span></div>
+                <div style="font-size:13px; color: #465a4f; margin-top:2px;">8 стаканов, питьевой баланс</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:10px; max-width:230px;"><span style="flex:1; height:6px; border-radius:999px; background:rgba(15,31,26,.08); overflow:hidden;"><span style="display:block; height:100%; width:75%; border-radius:999px; background:linear-gradient(90deg,#7DE0AE,#00A85E);"></span></span><span style="font-size:12px; font-weight:700; color:#5E6B64;">6/8</span></div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; background:rgba(201,147,10,.14); color:#A87A08; font-weight:700; font-size:12.5px; padding:9px 15px; border-radius:999px; flex-shrink:0;">В процессе</span>
+            </div>
+          </div>
+          <div class="dm-tl" style="position:relative; margin-left:auto; width:min(100%,94%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0; width:52px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:20px; letter-spacing:-.7px; color:#0F1F1A;">18:00</div><div style="font-size:11px; color: #465a4f;">вечер</div></div>
+              <div style="width:70px; height:70px; border-radius:20px; flex-shrink:0; background:#E3F3FF; color:#2B93DB; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:32px;"><path d="M5 8v8m3-10v12m8-12v12m3-10v8M8 12h8"/></svg></div>
+              <div style="flex:1; min-width:160px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Тренировка</span></div>
+                <div style="font-size:13px; color: #465a4f; margin-top:2px;">30 мин, активность</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:10px; max-width:230px;"><span style="flex:1; height:6px; border-radius:999px; background:rgba(15,31,26,.08); overflow:hidden;"><span style="display:block; height:100%; width:100%; border-radius:999px; background:linear-gradient(90deg,#7DE0AE,#00A85E);"></span></span><span style="font-size:12px; font-weight:700; color:#5E6B64;">✓</span></div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; color: #126447; font-weight:700; font-size:13px; flex-shrink:0;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:22px; --fill:1;"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Готово</span>
+            </div>
+          </div>
+          <div class="dm-tl" style="position:relative; width:min(100%,90%);">
+            <div style="display:flex; align-items:center; gap:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.75); border-radius:28px; padding:18px 22px; box-shadow:0 30px 70px -50px rgba(15,31,26,.4);">
+              <div style="text-align:center; flex-shrink:0; width:52px;"><div style="font-family:Onest,system-ui,sans-serif; font-weight:800; font-size:20px; letter-spacing:-.7px; color:#0F1F1A;">23:00</div><div style="font-size:11px; color: #465a4f;">ночь</div></div>
+              <div style="width:70px; height:70px; border-radius:20px; flex-shrink:0; background:#EDE9FF; color:#7A66E0; display:flex; align-items:center; justify-content:center;"><svg class="hiling-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="font-size:32px;"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></div>
+              <div style="flex:1; min-width:160px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="font-family:Onest,system-ui,sans-serif; font-weight:700; font-size:19px; letter-spacing:-.4px; color:#0F1F1A;">Сон</span></div>
+                <div style="font-size:13px; color: #465a4f; margin-top:2px;">7.5 ч, режим отдыха</div>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:10px; max-width:230px;"><span style="flex:1; height:6px; border-radius:999px; background:rgba(15,31,26,.08); overflow:hidden;"><span style="display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#7DE0AE,#00A85E);"></span></span><span style="font-size:12px; font-weight:700; color:#5E6B64;">—</span></div>
+              </div>
+              <span style="display:inline-flex; align-items:center; gap:6px; background:rgba(15,31,26,.06); color: #465a4f; font-weight:700; font-size:12.5px; padding:9px 15px; border-radius:999px; flex-shrink:0;">Позже</span>
+            </div>
+          </div>
+        </div>
+        <a class="hiling-add-habit" href="./app.html?screen=chat&amp;query=Хочу%20добавить%20привычку">Обсудить новую привычку</a>
+      </div>
+
+    </div>
+    </sc-if>
+
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    appTab: "overview",
+    bioCat: "all",
+    calSel: 15,
+    meds: { omega: true, vitd: false, mag: false },
+    chatInput: "",
+    chatCat: "all",
+    chatSidebar: true,
+    activeThread: "t1",
+    threads: [
+      { id: "t0", cat: "coach", title: "Марина, тренер", time: "Сегодня", msgs: [
+        { isBot: true, text: "Привет! Вижу, неделя идёт ровно — 87% приверженности. Как самочувствие?" },
+        { isUser: true, text: "Нормально, только витамин D забываю два дня подряд." },
+        { isBot: true, text: "Поставь баночку рядом с кофемолкой — это решает пропуски лучше любых напоминаний 🙂" }
+      ] },
+      { id: "t1", cat: "psy", title: "Стресс и плохой сон", time: "Сегодня", msgs: [
+        { isBot: true, text: "Привет, Алекс 🌿 Как вы себя чувствуете сегодня? Я рядом, чтобы выслушать и поддержать." },
+        { isUser: true, text: "В последнее время стресс и плохой сон." },
+        { isBot: true, text: "Слышу вас. Давайте выдохнем вместе 🌬️ Хотите короткую практику осознанности?" }
+      ] },
+      { id: "t2", cat: "labs", title: "Разбор анализа крови", time: "Вчера", msgs: [
+        { isBot: true, text: "В демонстрационном отчёте отмечен показатель ферритина. Откройте карточку анализов, чтобы увидеть пример разбора." },
+        { isUser: true, text: "Это опасно?" },
+        { isBot: true, text: "В карточке можно посмотреть значение и диапазон примера. Вопрос о своих результатах обсудите с врачом." }
+      ] },
+      { id: "t3", cat: "fit", title: "Добавки в плане", time: "2 дня назад", msgs: [
+        { isBot: true, text: "В плане можно открыть календарь или посмотреть позицию в каталоге." },
+        { isUser: true, text: "А магний когда?" },
+        { isBot: true, text: "Найти магний можно по названию в каталоге магазина." }
+      ] },
+      { id: "t4", cat: "nutri", title: "Питание при низком ферритине", time: "3 дня назад", msgs: [
+        { isBot: true, text: "Собрала мягкий план с упором на железо: говядина, печень, чечевица, шпинат." },
+        { isUser: true, text: "Я почти не ем мясо." },
+        { isBot: true, text: "Тогда сделаем акцент на бобовых, тофу и гречке, а витамин C поможет усвоению. Собрать рецепты на неделю?" }
+      ] },
+      { id: "t5", cat: "psy", title: "Тревога перед встречей", time: "Понедельник", msgs: [
+        { isBot: true, text: "Волнение перед важными событиями — это естественно. Что тревожит больше всего?" }
+      ] },
+      { id: "t6", cat: "labs", title: "Витамин D в отчёте", time: "Пр. неделя", msgs: [
+        { isBot: true, text: "В отчёте можно открыть историю этого показателя." }
+      ] }
+    ]
+  };
+
+
+  biomarkers = [
+    { name: "Ферритин", sub: "запасы железа", value: "8", unit: "нг/мл", cat: "blood", tone: "red", status: "Низкий", grad: "linear-gradient(90deg, #FF6B57, #FFC43D 45%, #00C26B)", pos: "11%", min: "0", norm: "норма 30–300", max: "350" },
+    { name: "Гемоглобин", sub: "HGB", value: "141", unit: "г/л", cat: "blood", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FFC43D, #00C26B 45%, #FFC43D)", pos: "54%", min: "110", norm: "норма 120–160", max: "175" },
+    { name: "Витамин D", sub: "25-OH", value: "24", unit: "нг/мл", cat: "vit", tone: "amber", status: "Ниже нормы", grad: "linear-gradient(90deg, #FF6B57, #FFC43D 45%, #00C26B)", pos: "33%", min: "0", norm: "норма 30–80", max: "100" },
+    { name: "Витамин B12", sub: "кобаламин", value: "610", unit: "пг/мл", cat: "vit", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FF6B57, #FFC43D 40%, #00C26B)", pos: "58%", min: "180", norm: "норма 300–900", max: "1000" },
+    { name: "Холестерин ЛПНП", sub: "«плохой»", value: "3.4", unit: "ммоль/л", cat: "lipid", tone: "amber", status: "Погранично", grad: "linear-gradient(90deg, #00C26B, #FFC43D 60%, #FF6B57)", pos: "64%", min: "0", norm: "опт. < 3.0", max: "5" },
+    { name: "Триглицериды", sub: "жиры крови", value: "1.1", unit: "ммоль/л", cat: "lipid", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #00C26B, #FFC43D 65%, #FF6B57)", pos: "34%", min: "0", norm: "норма < 1.7", max: "3" },
+    { name: "Глюкоза", sub: "натощак", value: "5.1", unit: "ммоль/л", cat: "metab", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FFC43D, #00C26B 45%, #FFC43D)", pos: "46%", min: "3.5", norm: "норма 4.1–5.9", max: "7" },
+    { name: "Инсулин", sub: "натощак", value: "6.2", unit: "мкЕд/мл", cat: "metab", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FFC43D, #00C26B 40%, #FFC43D)", pos: "40%", min: "2", norm: "норма 3–15", max: "25" },
+    { name: "ТТГ", sub: "щитовидная железа", value: "2.1", unit: "мЕд/л", cat: "horm", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FFC43D, #00C26B 45%, #FFC43D)", pos: "42%", min: "0.2", norm: "норма 0.4–4.0", max: "6" },
+    { name: "Кортизол", sub: "утро", value: "480", unit: "нмоль/л", cat: "horm", tone: "green", status: "В норме", grad: "linear-gradient(90deg, #FFC43D, #00C26B 45%, #FF6B57)", pos: "56%", min: "150", norm: "норма 170–540", max: "700" }
+  ];
+  bioCatDefs = [
+    { key: "all", label: "Все" },
+    { key: "blood", label: "Кровь" },
+    { key: "vit", label: "Витамины" },
+    { key: "lipid", label: "Липиды" },
+    { key: "metab", label: "Метаболизм" },
+    { key: "horm", label: "Гормоны" }
+  ];
+
+  componentDidMount() {
+    this.readRoute();
+    window.addEventListener("popstate", this.readRoute);
+    requestAnimationFrame(() => this.enhance());
+  }
+  componentWillUnmount() {
+    window.removeEventListener("popstate", this.readRoute);
+  }
+  readRoute = () => {
+    const params = new URLSearchParams(location.search);
+    const referral = params.get("ref");
+    if (referral) { try { sessionStorage.setItem("hiling-demo-ref", referral.slice(0, 120)); } catch {} }
+    const requestedScreen = params.get("screen");
+    const screen = requestedScreen === "chat" ? "ai" : requestedScreen;
+    if (screen === "shop" || screen === "fav") {
+      location.replace(screen === "fav" ? "./shop.html?view=favorites" : "./shop.html");
+      return;
+    }
+    this.setState({
+      appTab: ["overview", "meds", "ai", "plan"].includes(screen) ? screen : "overview",
+      chatSidebar: window.innerWidth >= 820,
+      chatInput: screen === "ai" ? (params.get("query") || "").slice(0, 300) : ""
+    });
+  };
+  logout() { location.assign("./landing.html"); }
+  setTab(tab) {
+    if (tab === this.state.appTab) return;
+    const url = new URL(location.href);
+    url.searchParams.set("screen", tab === "ai" ? "chat" : tab);
+    url.searchParams.delete("query");
+    history.pushState(null, "", url);
+    this.setState({ appTab: tab });
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  }
+  selectDay(d) { this.setState({ calSel: d }); }
+  toggleMed(k) { this.setState(s => ({ meds: { ...s.meds, [k]: !s.meds[k] } })); }
+  scrollChat() { const go = () => { const el = this._chatScroll; if (el) el.scrollTop = el.scrollHeight + 800; }; requestAnimationFrame(() => { go(); requestAnimationFrame(go); }); }
+  chatCatDefs = [
+    { key: "all", label: "Все" },
+    { key: "coach", label: "Тренер" },
+    { key: "psy", label: "Психолог" },
+    { key: "labs", label: "Анализы" },
+    { key: "fit", label: "Приём" },
+    { key: "nutri", label: "Питание" }
+  ];
+  catMeta = {
+    coach: { label: "Тренер", color: "#B4600F", bg: "#FFF0D9" },
+    psy: { label: "Психолог", color: "#009B5A", bg: "#E6F7EF" },
+    labs: { label: "Анализы", color: "#2B93DB", bg: "#E3F3FF" },
+    fit: { label: "Приём", color: "#2F6F8F", bg: "#E4F1F8" },
+    nutri: { label: "Питание", color: "#C9930A", bg: "#FFF3D6" }
+  };
+  setChatCat(c) { this.setState({ chatCat: c }); }
+  toggleSidebar() { this.setState(s => ({ chatSidebar: !s.chatSidebar })); }
+  selectThread(id) { this.setState({ activeThread: id }); this.scrollChat(); }
+  newChat() {
+    const id = "n" + Date.now();
+    const t = { id, cat: "psy", title: "Новый чат", time: "Сейчас", msgs: [{ isBot: true, text: "Здравствуйте, Алекс 🌿 Чем могу помочь сегодня?" }] };
+    this.setState(s => ({ threads: [t, ...s.threads], activeThread: id, chatCat: "all" }));
+    this.scrollChat();
+  }
+  pushUser(text) {
+    if (!text || !text.trim()) return;
+    const replyByCat = {
+      psy: ["Спасибо, что поделились. Давайте попробуем дыхание 4-7-8: вдох на 4, задержка на 7, выдох на 8.", "Это нормально — так себя чувствовать. Один маленький шаг сегодня уже важен.", "Поняла. Отметим это в дневнике настроения и вернёмся к этому вечером."],
+      labs: ["Давайте посмотрим на показатели вместе — на что обратить внимание в первую очередь.", "Это не диагноз, но стоит обсудить с врачом. Я подготовлю понятную выжимку.", "Отметила это в вашей карте здоровья, будем следить за динамикой."],
+      fit: ["Могу открыть каталог, чтобы вы посмотрели варианты.", "Давайте разложим по времени: утро, день и вечер — так проще не забыть.", "Записала это в ваш календарь приёма с напоминаниями."],
+      nutri: ["Подберём продукты под вашу цель — мягко и без жёстких ограничений.", "Добавлю это в план питания и учту ваши предпочтения.", "Соберу для вас несколько простых рецептов на неделю."],
+      coach: ["Приняла. Завтра скину разминку на 10 минут перед тренировкой.", "Давай на этой неделе не гнаться за весом — держим технику.", "Вижу в календаре два пропуска. Перенесём приём на утро?"]
+    };
+    const active = this.state.threads.find(t => t.id === this.state.activeThread) || this.state.threads[0];
+    const query = text.trim().toLowerCase();
+    const product = /магни/.test(query) ? "p5" : /желез/.test(query) ? "p1" : /омег/.test(query) ? "p3" : "";
+    const shopUrl = product ? "./shop.html?product=" + product + "&from=assistant" :
+      /магазин|каталог|добавк/.test(query) ? "./shop.html?from=assistant" : "";
+    const pool = replyByCat[active.cat] || replyByCat.psy;
+    const reply = pool[active.msgs.filter(m => m.isUser).length % pool.length];
+    const add = (msg) => this.setState(s => ({ threads: s.threads.map(t => t.id === s.activeThread ? { ...t, msgs: [...t.msgs, msg] } : t) }));
+    const id = this.state.activeThread;
+    this.setState({ chatInput: "" });
+    add({ isUser: true, text: text.trim() });
+    this.scrollChat();
+    if (shopUrl) {
+      add({ isBot: true, text: product ? "В демонстрационном каталоге есть подходящая позиция." : "Вот каталог добавок.", shopUrl });
+      this.scrollChat();
+      return;
+    }
+    add({ isBot: true, typing: true });
+    this.scrollChat();
+    setTimeout(() => {
+      this.setState(s => ({ threads: s.threads.map(t => t.id === id ? { ...t, msgs: t.msgs.filter(m => !m.typing) } : t) }));
+      this.streamBot(id, reply);
+    }, 850);
+  }
+  streamBot(id, full) {
+    const addMsg = (msg) => this.setState(s => ({ threads: s.threads.map(t => t.id === id ? { ...t, msgs: [...t.msgs, msg] } : t) }));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      addMsg({ isBot: true, text: full });
+      this.scrollChat();
+      return;
+    }
+    addMsg({ isBot: true, text: "", streaming: true });
+    let i = 0;
+    clearInterval(this._typer);
+    this._typer = setInterval(() => {
+      i += 2;
+      const done = i >= full.length;
+      const shown = full.slice(0, i);
+      this.setState(s => ({ threads: s.threads.map(t => {
+        if (t.id !== id) return t;
+        const msgs = t.msgs.slice();
+        const last = msgs.length - 1;
+        if (last >= 0 && msgs[last].isBot) msgs[last] = { ...msgs[last], text: shown, streaming: !done };
+        return { ...t, msgs };
+      }) }));
+      this.scrollChat();
+      if (done) clearInterval(this._typer);
+    }, 24);
+  }
+  componentDidUpdate() { requestAnimationFrame(() => this.enhance()); }
+  enhance() {
+    const root = document;
+    root.querySelectorAll(".dm-ring:not([data-animated])").forEach(circle => {
+      const radius = Number(circle.getAttribute("r"));
+      const circumference = 2 * Math.PI * radius;
+      const progress = Number(circle.dataset.progress) || 0;
+      circle.dataset.animated = "1";
+      circle.style.strokeDasharray = circumference.toFixed(1);
+      circle.style.strokeDashoffset = (circumference * (1 - progress / 100)).toFixed(1);
+    });
+  }
+
+  renderVals() {
+    const activeThreadObj = this.state.threads.find(t => t.id === this.state.activeThread) || this.state.threads[0];
+    const med = this.state.meds;
+    const tab = this.state.appTab;
+    const dockStyle = (on) => ({ background: on ? "#007A47" : "transparent", color: on ? "#fff" : "#3B4A43", boxShadow: on ? "0 8px 18px -8px rgba(0,194,107,.7)" : "none" });
+    return {
+      isOverview: tab === "overview",
+      tabFav: () => location.assign("./shop.html?view=favorites"),
+      tabShop: () => location.assign("./shop.html"),
+      dockShop: dockStyle(false),
+      favBtnStyle: { border: "1px solid #ECEFEA", background: "#fff", color: "#0F1F1A", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "12px" },
+      isCalendar: tab === "meds",
+      isChat: tab === "ai",
+      showDash: tab === "plan",
+      calMonth: "Май 2026",
+      calSelLabel: (() => {
+        const dows = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+        const d = this.state.calSel, start = 12;
+        const dow = dows[((d - start) % 7 + 7) % 7];
+        return d === 15 ? "Сегодня, " + d + " мая" : dow + ", " + d + " мая";
+      })(),
+      calToday: () => this.selectDay(15),
+      weekDays: (() => {
+        const dows = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+        const start = 12, today = 15, sel = this.state.calSel;
+        const days = [];
+        for (let i = 0; i < 7; i++) {
+          const d = start + i, isToday = d === today, isSel = d === sel, past = d < today;
+          const dotColor = past ? "#00C26B" : (isToday ? "#FFC43D" : "#D8E0DA");
+          let bg = "rgba(255,255,255,.55)", color = "#0F1F1A", dowColor = "#9AA6A0";
+          let shadow = "0 18px 40px -34px rgba(15,31,26,.5)";
+          if (isSel) { bg = "linear-gradient(160deg,#00C26B,#009B5A)"; color = "#fff"; dowColor = "rgba(255,255,255,.8)"; shadow = "0 22px 44px -22px rgba(0,155,90,.85)"; }
+          else if (isToday) { bg = "rgba(255,255,255,.85)"; shadow = "0 22px 44px -30px rgba(15,31,26,.6), inset 0 0 0 2px #00C26B"; }
+          days.push({
+            dow: dows[i], num: d, aria: dows[i] + " " + d + " мая",
+            onClick: () => this.selectDay(d),
+            style: { position: "relative", flex: "1 0 0", minWidth: "62px", border: "0", cursor: "pointer", fontFamily: "inherit", background: bg, borderRadius: "22px", padding: "14px 6px 15px", display: "flex", flexDirection: "column", alignItems: "center", gap: "7px", transition: "all .4s cubic-bezier(.22,1,.3,1)", transform: isSel ? "translateY(-4px)" : "none", boxShadow: shadow },
+            dowStyle: { fontSize: "11.5px", fontWeight: "700", letterSpacing: ".4px", textTransform: "uppercase", color: dowColor },
+            numStyle: { fontFamily: "Onest, system-ui, sans-serif", fontSize: "22px", letterSpacing: "-.6px", fontWeight: isToday || isSel ? "800" : "700", color: color },
+            dotStyle: { width: "6px", height: "6px", borderRadius: "50%", background: isSel ? "rgba(255,255,255,.9)" : dotColor }
+          });
+        }
+        return days;
+      })(),
+      dockOverview: dockStyle(tab === "overview"),
+      dockMeds: dockStyle(tab === "meds"),
+      dockAi: dockStyle(tab === "ai"),
+      dockPlan: dockStyle(tab === "plan"),
+      bioCats: this.bioCatDefs.map(c => ({
+        label: c.label,
+        pick: () => this.setState({ bioCat: c.key }),
+        style: {
+          border: "1px solid " + (this.state.bioCat === c.key ? "#00C26B" : "rgba(15,31,26,.12)"),
+          cursor: "pointer", fontFamily: "inherit", fontSize: "13px", fontWeight: "600",
+          padding: "8px 15px", borderRadius: "999px", transition: "all .2s",
+          background: this.state.bioCat === c.key ? "#E6F7EF" : "#fff",
+          color: this.state.bioCat === c.key ? "#009B5A" : "#3B4A43"
+        }
+      })),
+      bioList: (() => {
+        const tones = {
+          red: { c: "#FF6B57", bg: "#FFE9E5", dot: "#FF6B57" },
+          amber: { c: "#C9930A", bg: "#FFF3D6", dot: "#FFC43D" },
+          green: { c: "#009B5A", bg: "#E6F7EF", dot: "#00C26B" }
+        };
+        const list = this.biomarkers.filter(b => this.state.bioCat === "all" || b.cat === this.state.bioCat);
+        return list.map((b, i) => {
+          const t = tones[b.tone];
+          return {
+            name: b.name, sub: b.sub, value: b.value, unit: b.unit, status: b.status,
+            min: b.min, norm: b.norm, max: b.max,
+            rowStyle: { padding: i === 0 ? "4px 0 13px" : "15px 0 13px", borderBottom: i === list.length - 1 ? "0" : "1px solid #F2F4F1" },
+            dotStyle: { width: "9px", height: "9px", borderRadius: "50%", background: t.dot, flexShrink: 0 },
+            statusStyle: { fontSize: "11px", fontWeight: "700", color: t.c, background: t.bg, padding: "5px 9px", borderRadius: "999px", whiteSpace: "nowrap" },
+            trackStyle: { position: "relative", height: "8px", borderRadius: "999px", marginTop: "11px", background: b.grad },
+            markerStyle: { position: "absolute", top: "-3px", left: b.pos, width: "14px", height: "14px", borderRadius: "50%", background: "#fff", border: "3px solid " + t.dot, boxShadow: "0 2px 6px rgba(0,0,0,.15)" }
+          };
+        });
+      })(),
+      bioEmpty: this.biomarkers.filter(b => this.state.bioCat === "all" || b.cat === this.state.bioCat).length === 0,
+      tabOverview: () => this.setTab("overview"),
+      tabMeds: () => this.setTab("meds"),
+      tabAi: () => this.setTab("ai"),
+      tabPlan: () => this.setTab("plan"),
+      logout: () => this.logout(),
+      medsLeft: [med.omega, med.vitd, med.mag].filter(x => !x).length,
+      omegaTaken: med.omega, omegaNot: !med.omega, toggleOmega: () => this.toggleMed("omega"),
+      vitdTaken: med.vitd, vitdNot: !med.vitd, toggleVitd: () => this.toggleMed("vitd"),
+      magTaken: med.mag, magNot: !med.mag, toggleMag: () => this.toggleMed("mag"),
+      messages: activeThreadObj.msgs.map(m => ({ ...m, notTyping: !m.typing })),
+      activeThreadTitle: activeThreadObj.title,
+      activeCatLabel: (this.catMeta[activeThreadObj.cat] || {}).label,
+      activeCatColor: (this.catMeta[activeThreadObj.cat] || {}).color,
+      activeCatBg: (this.catMeta[activeThreadObj.cat] || {}).bg,
+      sidebarOpen: this.state.chatSidebar,
+      sidebarHidden: !this.state.chatSidebar,
+      sidebarStyle: {
+        flexShrink: 0, overflow: "hidden",
+        width: this.state.chatSidebar ? "min(300px, 80vw)" : "0px",
+        opacity: this.state.chatSidebar ? 1 : 0,
+        transition: "width .32s cubic-bezier(.22,1,.3,1), opacity .28s ease"
+      },
+      toggleSidebar: () => this.toggleSidebar(),
+      newChat: () => this.newChat(),
+      chatCats: this.chatCatDefs.map(c => ({
+        label: c.label,
+        pick: () => this.setChatCat(c.key),
+        style: {
+          border: "1px solid " + (this.state.chatCat === c.key ? "#00C26B" : "rgba(15,31,26,.12)"),
+          cursor: "pointer", fontFamily: "inherit", fontSize: "12.5px", fontWeight: "600",
+          padding: "7px 13px", borderRadius: "999px", transition: "all .2s", whiteSpace: "nowrap",
+          background: this.state.chatCat === c.key ? "#E6F7EF" : "#fff",
+          color: this.state.chatCat === c.key ? "#009B5A" : "#3B4A43"
+        }
+      })),
+      threadsView: this.state.threads
+        .filter(t => this.state.chatCat === "all" || t.cat === this.state.chatCat)
+        .map(t => {
+          const m = this.catMeta[t.cat] || {};
+          const isActive = t.id === this.state.activeThread;
+          const last = t.msgs[t.msgs.length - 1];
+          return {
+            title: t.title, time: t.time, catLabel: m.label,
+            preview: last ? (last.isUser ? "Вы: " : "") + last.text : "",
+            pick: () => this.selectThread(t.id),
+            rowStyle: {
+              textAlign: "left", width: "100%", border: "1px solid " + (isActive ? "#B7E3C9" : "#EEF1ED"),
+              background: isActive ? "#F1FAF5" : "#fff", cursor: "pointer", fontFamily: "inherit",
+              borderRadius: "16px", padding: "11px 13px", display: "flex", flexDirection: "column",
+              gap: "5px", transition: "all .18s", boxShadow: isActive ? "0 8px 20px -16px rgba(0,155,90,.6)" : "none"
+            },
+            dotStyle: { width: "8px", height: "8px", borderRadius: "50%", background: m.color, flexShrink: 0 },
+            badgeStyle: { fontSize: "10.5px", fontWeight: "700", color: m.color, background: m.bg, padding: "3px 8px", borderRadius: "999px" }
+          };
+        }),
+      chatInput: this.state.chatInput,
+      onChatInput: (e) => this.setState({ chatInput: e.target.value }),
+      onChatKey: (e) => { if (e.key === "Enter") this.pushUser(this.state.chatInput); },
+      sendChat: () => this.pushUser(this.state.chatInput),
+      chip1: () => this.pushUser("Давай попробуем"),
+      chip2: () => this.pushUser("Не сейчас"),
+      chip3: () => this.pushUser("Дай советы для сна"),
+      chatScroll: (el) => { this._chatScroll = el; },
+    };
+  }
+}
+</script>
+</body>
+</html>

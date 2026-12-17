@@ -1,0 +1,267 @@
+{
+  "layout": [
+    {
+      "width": 360,
+      "height": 760,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 39,
+          "right": 199,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 244,
+          "right": 334,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 360,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 29.4px, rgba(0, 0, 0, 0.65) 71.4px, rgb(0, 0, 0) 105px)"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 39,
+          "right": 199,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 274,
+          "right": 364,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 390,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 29.4px, rgba(0, 0, 0, 0.65) 71.4px, rgb(0, 0, 0) 105px)",
+      "seamY": 285
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 39,
+          "right": 199,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 652,
+          "right": 742,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 768,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 30.1056px, rgba(0, 0, 0, 0.65) 73.1136px, rgb(0, 0, 0) 107.52px)"
+    },
+    {
+      "width": 1024,
+      "height": 960,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 39,
+          "right": 199,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 908,
+          "right": 998,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 1024,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 40.1408px, rgba(0, 0, 0, 0.65) 97.4848px, rgb(0, 0, 0) 143.36px)"
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 183,
+          "right": 343,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 1180,
+          "right": 1270,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 1440,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 56.448px, rgba(0, 0, 0, 0.65) 137.088px, rgb(0, 0, 0) 201.6px)",
+      "seamY": 285
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "left": 423,
+          "right": 583,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "text": "Начать",
+          "left": 1420,
+          "right": 1510,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(15, 31, 26)"
+        }
+      ],
+      "scrollWidth": 1920,
+      "hasCue": false,
+      "headings": [
+        "Вашаежедневнаяперезагрузка",
+        "длялучшейверсиисебя."
+      ],
+      "dot": "landing-assets/hero-flower.webp",
+      "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 62.72px, rgba(0, 0, 0, 0.65) 152.32px, rgb(0, 0, 0) 224px)",
+      "seamY": 285
+    }
+  ],
+  "checks": [
+    "Start click with referral",
+    "Skip keyboard with focus",
+    "Start keyboard with referral",
+    "Sample persisted",
+    "Footer FAQ and trainer",
+    "Start navigates with JavaScript disabled"
+  ],
+  "errors": [],
+  "seamPixels": [
+    {
+      "width": 390,
+      "seamY": 285,
+      "before": {
+        "maxRgbJump": 44,
+        "averageRgbJump": 33.33
+      },
+      "refined": {
+        "maxRgbJump": 1,
+        "averageRgbJump": 0.4
+      }
+    },
+    {
+      "width": 1440,
+      "seamY": 285,
+      "before": {
+        "maxRgbJump": 32,
+        "averageRgbJump": 16.28
+      },
+      "refined": {
+        "maxRgbJump": 1,
+        "averageRgbJump": 0.72
+      }
+    },
+    {
+      "width": 1920,
+      "seamY": 285,
+      "before": {
+        "maxRgbJump": 32,
+        "averageRgbJump": 13.33
+      },
+      "refined": {
+        "maxRgbJump": 1,
+        "averageRgbJump": 0.75
+      }
+    }
+  ],
+  "regression": {
+    "result": [
+      {
+        "id": "ЛЕН-3/4",
+        "pass": "Маска доступна с движением и с уменьшением. Сбой: сплошной rgb(23, 60, 42), вся ширина 390px."
+      },
+      {
+        "id": "МАГ-1",
+        "pass": "Точная карточка p1 из плана, один и тот же файл фото в деталях и подборке, p2 рядом, возврат, ветка без плана."
+      },
+      {
+        "id": "МАГ-2",
+        "pass": "Поиск, пустое состояние, сброс до 12 карточек, перенос черновика и переход из чата к p5."
+      },
+      {
+        "id": "МАГ-3",
+        "pass": "Прямые карточки сверены по URL, Escape возвращает фокус, фильтр и позиция 458px восстановлены, p12 без продавцов."
+      },
+      {
+        "id": "МАГ-4",
+        "pass": "Список открывается из карточки, переживает reload, после удаления показывает пустое состояние."
+      },
+      {
+        "id": "APP-1",
+        "pass": "Навигация и Back работают, отметка 2→1→2, история и отправка сообщения, управление клавиатурой."
+      },
+      {
+        "id": "VIEW-1",
+        "pass": "Из оглавления открыт актуальный лендинг."
+      }
+    ],
+    "unexpected": []
+  }
+}

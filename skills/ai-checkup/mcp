@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Short-lived MCP sessions. Only structured search/index tools are permitted."""
+import os, json, shutil, subprocess as sp, sys, signal, shlex, tempfile
+from pathlib import Path
+C=Path(__file__).resolve().parent
+# Prefer the project runtime when present. This Mac already has the optional servers.
+R=Path(os.environ.get("CHECKUP_RUNTIME",C/'.runtime')).expanduser()
+if "CHECKUP_RUNTIME" not in os.environ and not R.is_dir():
+    R=Path.home()/'Desktop/AI checkup/.runtime'
+providers={
+ 'context':([shutil.which('node') or '/opt/homebrew/bin/node',R/'node_modules/context-mode/server.mjs'],{'ctx_index','ctx_search','ctx_stats'}),
+ 'memory':([R/'codebase-memory-mcp'],{'list_projects','index_repository','index_status','search_graph','trace_path','get_architecture','get_file_outline'}),
+ 'ast':([R/'env/bin/python',C/'vendor/ast-grep-mcp/main.py'],{'find_code','find_code_by_rule','dump_syntax_tree','test_match_code_rule'})}
+
+def timeout(*_): raise TimeoutError('Превышено время ожидания')
+def session(cmd,actions,allowed,limit=120):
+    with tempfile.TemporaryDirectory(prefix="checkup-context-") as directory, tempfile.TemporaryFile() as log:
+        env = dict(os.environ,AST_GREP_PATH=shlex.quote(str(R/'node_modules/.bin/ast-grep')))
+        if cmd == providers['context'][0]:
+            cmd = [*cmd, '--agent', 'codex']
+            env.setdefault('CONTEXT_MODE_DATA_DIR',directory)
+        try:
+            return exchange(cmd,actions,allowed,limit,env,log)
+        except RuntimeError as err:
+            log.seek(0)
+            details=log.read(8192)
+            if b'socket_bind failed' in details:
+                raise RuntimeError('Codebase Memory не смог открыть локальный сокет. Используйте check map или проверьте среду на Mac.') from err
+            if b'could not load saved runtime settings' in details:
+                raise RuntimeError('Codebase Memory не смог открыть настройки. Используйте check map или проверьте среду на Mac.') from err
+            raise
+
+def exchange(cmd,actions,allowed,limit,env,log):
+    signal.signal(signal.SIGALRM,timeout)
+    signal.alarm(limit)
+    p=sp.Popen(cmd,stdin=sp.PIPE,stdout=sp.PIPE,stderr=log,env=env,text=True)
+    def send(method,params,id=None):
+        msg={'jsonrpc':'2.0','method':method,'params':params}
+        if id is not None:msg['id']=id
+        print(json.dumps(msg),file=p.stdin,flush=True)
+        if id is None:return
+        for line in p.stdout:
+            m=json.loads(line)
+            if 'method' in m:
+                if 'id' in m:
+                    print(json.dumps({'jsonrpc':'2.0','id':m['id'],'error':{'code':-32601,'message':'unsupported'}}),file=p.stdin,flush=True)
+                continue
+            if m.get('id') is None and 'error' in m:raise RuntimeError('Ошибка запуска сервера')
+            if m.get('id')!=id:continue
+            if 'error' in m:raise ValueError(str(m['error'])[:500])
+            if m['result'].get('isError'):raise ValueError(str(m['result'])[:500])
+            return m['result']
+        raise RuntimeError('Сервер завершился до ответа')
+    try:
+        send('initialize',{'protocolVersion':'2025-06-18','capabilities':{},'clientInfo':{'name':'ai-checkup','version':'1.0'}},1)
+        send('notifications/initialized',{})
+        raw=send('tools/list',{},2)['tools']
+        schemas={t['name']:t['inputSchema'] for t in raw if t['name'] in allowed}
+        if not schemas:raise ValueError('Нет совместимых методов')
+        if actions is None:return schemas
+        out=[]
+        for i,a in enumerate(actions,3):
+            if a['name'] not in schemas:raise ValueError('Метод недоступен')
+            out.append(send('tools/call',a,i))
+        return out
+    finally:
+        signal.alarm(0)
+        try:p.stdin.close()
+        except BrokenPipeError:pass
+        try:p.wait(2)
+        except sp.TimeoutExpired:p.terminate()
+        try:p.wait(2)
+        except sp.TimeoutExpired:p.kill();p.wait()
+        p.stdout.close()
+
+if __name__=='__main__':
+    try:
+        name,mode,*args=sys.argv[1:]
+        cmd,allowed=providers[name]
+        if not all(Path(x).exists() for x in cmd):raise ValueError('Нет файлов сервера. См. skills/README.md, локальные check search, map и scan')
+        if mode=='list':actions=None
+        elif mode=='batch':actions=json.load(sys.stdin)
+        elif mode=='call':actions=[{'name':args[0],'arguments':json.load(sys.stdin)}]
+        else:raise ValueError('list | call NAME | batch')
+        print(json.dumps(session(cmd,actions,allowed,20 if actions is None else 240),ensure_ascii=False))
+    except Exception as e:sys.exit('MCP недоступен: '+str(e))

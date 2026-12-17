@@ -1,0 +1,335 @@
+{
+  "dimensions": [
+    {
+      "name": "My plan",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 752,
+      "column": [
+        260,
+        1020
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        214,
+        214
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "My plan",
+      "viewport": 1440,
+      "viewportHeight": 960,
+      "scroll": 1440,
+      "scrollHeight": 960,
+      "column": [
+        340,
+        1100
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        232,
+        232
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "My plan",
+      "viewport": 1100,
+      "viewportHeight": 720,
+      "scroll": 1100,
+      "scrollHeight": 752,
+      "column": [
+        170,
+        930
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        124,
+        124
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "My plan",
+      "viewport": 1024,
+      "viewportHeight": 840,
+      "scroll": 1024,
+      "scrollHeight": 840,
+      "column": [
+        132,
+        892
+      ],
+      "tagged": true,
+      "content": "none",
+      "asset": "none",
+      "sideSizes": [
+        0,
+        0
+      ],
+      "outsideGaps": [
+        0,
+        0
+      ],
+      "rightMirror": "none",
+      "opacity": "1",
+      "clicks": "auto"
+    },
+    {
+      "name": "My plan",
+      "viewport": 768,
+      "viewportHeight": 844,
+      "scroll": 768,
+      "scrollHeight": 844,
+      "column": [
+        28,
+        740
+      ],
+      "tagged": true,
+      "content": "none",
+      "asset": "none",
+      "sideSizes": [
+        0,
+        0
+      ],
+      "outsideGaps": [
+        0,
+        0
+      ],
+      "rightMirror": "none",
+      "opacity": "1",
+      "clicks": "auto"
+    },
+    {
+      "name": "My plan",
+      "viewport": 390,
+      "viewportHeight": 844,
+      "scroll": 390,
+      "scrollHeight": 844,
+      "column": [
+        12,
+        378
+      ],
+      "tagged": true,
+      "content": "none",
+      "asset": "none",
+      "sideSizes": [
+        0,
+        0
+      ],
+      "outsideGaps": [
+        0,
+        0
+      ],
+      "rightMirror": "none",
+      "opacity": "1",
+      "clicks": "auto"
+    },
+    {
+      "name": "My plan",
+      "viewport": 360,
+      "viewportHeight": 640,
+      "scroll": 360,
+      "scrollHeight": 821,
+      "column": [
+        12,
+        348
+      ],
+      "tagged": true,
+      "content": "none",
+      "asset": "none",
+      "sideSizes": [
+        0,
+        0
+      ],
+      "outsideGaps": [
+        0,
+        0
+      ],
+      "rightMirror": "none",
+      "opacity": "1",
+      "clicks": "auto"
+    }
+  ],
+  "otherScreens": [
+    {
+      "name": "Approved roster",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 862,
+      "column": [
+        88,
+        1192
+      ],
+      "tagged": false,
+      "content": "none",
+      "asset": "none",
+      "sideSizes": [
+        0,
+        0
+      ],
+      "outsideGaps": [
+        0,
+        0
+      ],
+      "rightMirror": "none",
+      "opacity": "1",
+      "clicks": "auto"
+    },
+    {
+      "name": "Coach chat",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 706,
+      "column": [
+        260,
+        1020
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        214,
+        214
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "First day",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 706,
+      "column": [
+        320,
+        960
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        232,
+        232
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "Lab history",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 706,
+      "column": [
+        250,
+        1030
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        204,
+        204
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    },
+    {
+      "name": "Empty trainer roster",
+      "viewport": 1280,
+      "viewportHeight": 706,
+      "scroll": 1280,
+      "scrollHeight": 706,
+      "column": [
+        88,
+        1192
+      ],
+      "tagged": true,
+      "content": "\"\"",
+      "asset": "url(\"http://127.0.0.1:8776/design-input/img/margin-flowers.webp\")",
+      "sideSizes": [
+        42,
+        42
+      ],
+      "outsideGaps": [
+        30,
+        30
+      ],
+      "rightMirror": "matrix(-1, 0, 0, 1, 0, 0)",
+      "opacity": "0.43",
+      "clicks": "none"
+    }
+  ],
+  "forcedColors": true,
+  "keyboardChatAndDialog": true,
+  "errors": [],
+  "pixelDiff": {
+    "1280": {
+      "changedPixels": {
+        "left": 17922,
+        "center": 3,
+        "right": 17922
+      },
+      "maxChannelDelta": {
+        "left": 59,
+        "center": 4,
+        "right": 65
+      }
+    },
+    "390": {
+      "changedPixels": {
+        "left": 0,
+        "center": 339,
+        "right": 0
+      },
+      "maxChannelDelta": {
+        "left": 0,
+        "center": 2,
+        "right": 0
+      }
+    }
+  }
+}

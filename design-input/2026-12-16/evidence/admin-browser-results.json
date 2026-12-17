@@ -1,0 +1,138 @@
+{
+  "catalogs": {
+    "layout": [
+      {
+        "width": 360,
+        "scroll": 360,
+        "actions": [
+          44,
+          44,
+          48,
+          48,
+          48,
+          44,
+          44,
+          44,
+          44
+        ],
+        "style": "Onest, system-ui, sans-serif",
+        "firstActionBottom": 445.96875
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "actions": [
+          44,
+          44,
+          48,
+          48,
+          48,
+          44,
+          44,
+          44,
+          44
+        ],
+        "style": "Onest, system-ui, sans-serif",
+        "firstActionBottom": 445.96875
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "actions": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "style": "Onest, system-ui, sans-serif",
+        "firstActionBottom": 500.765625
+      },
+      {
+        "width": 1024,
+        "scroll": 1024,
+        "actions": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "style": "Onest, system-ui, sans-serif",
+        "firstActionBottom": 514.203125
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "actions": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "style": "Onest, system-ui, sans-serif",
+        "firstActionBottom": 519.25
+      }
+    ],
+    "keyboard": {
+      "editorFocus": true,
+      "cancelFocus": true,
+      "resetFocus": true,
+      "searchEmpty": true,
+      "invalidPrice": true
+    },
+    "labs": {
+      "preview": true,
+      "changedBeforeConfirmation": true,
+      "confirmedPricePreserved": true,
+      "savedOnReload": true
+    },
+    "shop": {
+      "clientDescription": true,
+      "literalMarkup": true,
+      "hiddenInCatalogAndFeatured": true,
+      "hiddenDirectLink": true,
+      "favoritesRestored": true,
+      "sharedAssistantLookup": true,
+      "realOverviewCounts": true
+    },
+    "storage": {
+      "failedWriteKeptDraft": true,
+      "staleEditProtected": true
+    },
+    "pageErrors": [],
+    "responseErrors": []
+  },
+  "connected": {
+    "connectedPlanHiddenAndRestored": true,
+    "connectedAssistantNoHiddenMatch": true,
+    "pageErrors": []
+  },
+  "overview": {
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "empty": true,
+    "profileCreated": true,
+    "linked": true,
+    "revoked": true,
+    "errors": []
+  }
+}

@@ -1,0 +1,30 @@
+@media screen and (min-width: 1100px) and (forced-colors: none) {
+  [data-botanical-margins] {
+    position: relative;
+    --botanical-gap: 30px;
+  }
+
+  [data-botanical-margins]::before,
+  [data-botanical-margins]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 76px;
+    /* The percentage is the width of the centered content column. */
+    inline-size: clamp(0px, calc((100vw - 100%) / 2 - var(--botanical-gap) - 16px), 232px);
+    block-size: clamp(0px, calc(100svh - 216px), 416px);
+    background: url('../img/margin-flowers.webp') center / contain no-repeat;
+    mask-image: linear-gradient(180deg, transparent, #000 12% 83%, transparent);
+    mix-blend-mode: multiply;
+    opacity: .43;
+    pointer-events: none;
+  }
+
+  [data-botanical-margins]::before {
+    inset-inline-end: calc(100% + var(--botanical-gap));
+  }
+
+  [data-botanical-margins]::after {
+    inset-inline-start: calc(100% + var(--botanical-gap));
+    transform: scaleX(-1);
+  }
+}

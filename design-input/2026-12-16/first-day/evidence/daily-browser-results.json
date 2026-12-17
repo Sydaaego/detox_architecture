@@ -1,0 +1,1824 @@
+{
+  "week": {
+    "keyboard": true,
+    "persisted": true,
+    "rest": true,
+    "partialLastWeek": true
+  },
+  "skip": {
+    "partialRestored": true,
+    "offlineWrite": true,
+    "afterReload": true
+  },
+  "assistant": {
+    "cancelled": true,
+    "oneMarkConfirmed": true,
+    "afterReload": true,
+    "draftAndReducedMotion": true,
+    "labReturn": true
+  },
+  "sleep": {
+    "empty": true,
+    "validation": true,
+    "acrossMidnight": "7 ч 35 мин",
+    "revised": "7 ч 50 мин",
+    "sameRecordAfterReload": true
+  },
+  "reminders": {
+    "times": [
+      "08:15",
+      "21:10"
+    ],
+    "independent": true,
+    "reloaded": true,
+    "preview": true
+  },
+  "layout": [
+    {
+      "route": "week",
+      "width": 360,
+      "actual": 360,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        47,
+        64,
+        64,
+        64,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "assistant",
+      "width": 360,
+      "actual": 360,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "sleep",
+      "width": 360,
+      "actual": 360,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44
+      ],
+      "photo": 580
+    },
+    {
+      "route": "profile",
+      "width": 360,
+      "actual": 360,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44
+      ],
+      "photo": 860
+    },
+    {
+      "route": "reminders",
+      "width": 360,
+      "actual": 360,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "week",
+      "width": 390,
+      "actual": 390,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        47,
+        64,
+        64,
+        64,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "assistant",
+      "width": 390,
+      "actual": 390,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "sleep",
+      "width": 390,
+      "actual": 390,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44
+      ],
+      "photo": 580
+    },
+    {
+      "route": "profile",
+      "width": 390,
+      "actual": 390,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44
+      ],
+      "photo": 860
+    },
+    {
+      "route": "reminders",
+      "width": 390,
+      "actual": 390,
+      "buttons": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "week",
+      "width": 768,
+      "actual": 768,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        47,
+        64,
+        64,
+        64,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "assistant",
+      "width": 768,
+      "actual": 768,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "sleep",
+      "width": 768,
+      "actual": 768,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 580
+    },
+    {
+      "route": "profile",
+      "width": 768,
+      "actual": 768,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 860
+    },
+    {
+      "route": "reminders",
+      "width": 768,
+      "actual": 768,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "week",
+      "width": 1024,
+      "actual": 1024,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        47,
+        64,
+        64,
+        64,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "assistant",
+      "width": 1024,
+      "actual": 1024,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "sleep",
+      "width": 1024,
+      "actual": 1024,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 580
+    },
+    {
+      "route": "profile",
+      "width": 1024,
+      "actual": 1024,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 860
+    },
+    {
+      "route": "reminders",
+      "width": 1024,
+      "actual": 1024,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "week",
+      "width": 1440,
+      "actual": 1440,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        47,
+        64,
+        64,
+        64,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "assistant",
+      "width": 1440,
+      "actual": 1440,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "route": "sleep",
+      "width": 1440,
+      "actual": 1440,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 580
+    },
+    {
+      "route": "profile",
+      "width": 1440,
+      "actual": 1440,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "photo": 860
+    },
+    {
+      "route": "reminders",
+      "width": 1440,
+      "actual": 1440,
+      "buttons": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    }
+  ],
+  "cycle": {
+    "lastDayWorked": true,
+    "expiredAtBoundary": true,
+    "archiveAndSleepRetained": true,
+    "ongoing": true
+  },
+  "photoRequests": [
+    "http://127.0.0.1:8776/design-input/2026-12-16/app-assets/amazon-macaws.webp",
+    "http://127.0.0.1:8776/design-input/2026-12-16/app-assets/amazon-sleep.webp"
+  ],
+  "errors": [],
+  "regressions": {
+    "firstDay": {
+      "results": [
+        {
+          "id": "ВХ-1",
+          "pass": "Лендинг, телефон, неверный номер и код, истечение, повтор, дата и подпись. Оба демопровайдера видимы."
+        },
+        {
+          "id": "АНК-1",
+          "pass": "Черновик пережил reload, исправление времени сохранило соседние ответы, подтверждение открыло план."
+        },
+        {
+          "id": "ПЛ-1",
+          "pass": "Подтверждённая сводка, три причины, подготовка, сбой с сохранённой анкетой, повтор, #today закрыт до принятия, срок 3 месяца и отдельный день отдыха."
+        },
+        {
+          "id": "СЕГ-1",
+          "pass": "Клавиатура, отметка 0→1, reload, запись числа без сети, отмена и завершённый день 3/3."
+        },
+        {
+          "id": "ВИД-2",
+          "pass": [
+            {
+              "view": "today",
+              "width": 360,
+              "height": 640,
+              "scrollWidth": 360,
+              "titleRight": 344,
+              "panelLeft": 16,
+              "titleBottom": 164,
+              "panelTop": 176,
+              "actionBottom": 365,
+              "usableBottom": 572,
+              "font": "loaded"
+            },
+            {
+              "view": "week",
+              "width": 360,
+              "height": 640,
+              "scrollWidth": 360,
+              "titleRight": 344,
+              "panelLeft": 16,
+              "titleBottom": 143,
+              "panelTop": 155,
+              "actionBottom": 420,
+              "usableBottom": 572,
+              "font": "loaded"
+            },
+            {
+              "view": "today",
+              "width": 390,
+              "height": 844,
+              "scrollWidth": 390,
+              "titleRight": 374,
+              "panelLeft": 16,
+              "titleBottom": 164,
+              "panelTop": 176,
+              "actionBottom": 362,
+              "usableBottom": 776,
+              "font": "loaded"
+            },
+            {
+              "view": "week",
+              "width": 390,
+              "height": 844,
+              "scrollWidth": 390,
+              "titleRight": 374,
+              "panelLeft": 16,
+              "titleBottom": 143,
+              "panelTop": 155,
+              "actionBottom": 420,
+              "usableBottom": 776,
+              "font": "loaded"
+            },
+            {
+              "view": "today",
+              "width": 768,
+              "height": 844,
+              "scrollWidth": 768,
+              "titleRight": 752,
+              "panelLeft": 16,
+              "titleBottom": 224,
+              "panelTop": 236,
+              "actionBottom": 428,
+              "usableBottom": 844,
+              "font": "loaded"
+            },
+            {
+              "view": "week",
+              "width": 768,
+              "height": 844,
+              "scrollWidth": 768,
+              "titleRight": 752,
+              "panelLeft": 16,
+              "titleBottom": 203,
+              "panelTop": 215,
+              "actionBottom": 488,
+              "usableBottom": 844,
+              "font": "loaded"
+            },
+            {
+              "view": "today",
+              "width": 1024,
+              "height": 960,
+              "scrollWidth": 1024,
+              "titleRight": 405,
+              "panelLeft": 433,
+              "titleBottom": 330,
+              "panelTop": 110,
+              "actionBottom": 410,
+              "usableBottom": 960,
+              "font": "loaded"
+            },
+            {
+              "view": "week",
+              "width": 1024,
+              "height": 960,
+              "scrollWidth": 1024,
+              "titleRight": 405,
+              "panelLeft": 433,
+              "titleBottom": 330,
+              "panelTop": 110,
+              "actionBottom": 492,
+              "usableBottom": 960,
+              "font": "loaded"
+            },
+            {
+              "view": "today",
+              "width": 1440,
+              "height": 960,
+              "scrollWidth": 1440,
+              "titleRight": 603,
+              "panelLeft": 631,
+              "titleBottom": 330,
+              "panelTop": 110,
+              "actionBottom": 410,
+              "usableBottom": 960,
+              "font": "loaded"
+            },
+            {
+              "view": "week",
+              "width": 1440,
+              "height": 960,
+              "scrollWidth": 1440,
+              "titleRight": 603,
+              "panelLeft": 631,
+              "titleBottom": 330,
+              "panelTop": 110,
+              "actionBottom": 492,
+              "usableBottom": 960,
+              "font": "loaded"
+            }
+          ]
+        },
+        {
+          "id": "НАВ-1",
+          "pass": {
+            "checks": [
+              {
+                "view": "today",
+                "width": 390,
+                "clearAfterReload": true,
+                "hitHeight": 44,
+                "statePreserved": true
+              },
+              {
+                "view": "week",
+                "width": 1440,
+                "clearAfterReload": true,
+                "hitHeight": 44,
+                "statePreserved": true
+              }
+            ],
+            "directAndInvalidOriginFallback": true,
+            "landingAndOverview": true
+          }
+        },
+        {
+          "id": "Повторный вход",
+          "pass": "После выхода прямой #today закрывается, повторный вход возвращает тот же план и три отметки."
+        },
+        {
+          "id": "ВИД-1",
+          "pass": {
+            "metrics": [
+              {
+                "view": "today",
+                "width": 360,
+                "scrollWidth": 360,
+                "buttons": [
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    48,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ]
+                ]
+              },
+              {
+                "view": "week",
+                "width": 360,
+                "scrollWidth": 360,
+                "buttons": [
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    48,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    66,
+                    48
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ],
+                  [
+                    45,
+                    64
+                  ]
+                ]
+              },
+              {
+                "view": "today",
+                "width": 390,
+                "scrollWidth": 390,
+                "buttons": [
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    48,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ]
+                ]
+              },
+              {
+                "view": "week",
+                "width": 390,
+                "scrollWidth": 390,
+                "buttons": [
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    48,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    74,
+                    48
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ],
+                  [
+                    49,
+                    64
+                  ]
+                ]
+              },
+              {
+                "view": "today",
+                "width": 768,
+                "scrollWidth": 768,
+                "buttons": [
+                  [
+                    95,
+                    44
+                  ],
+                  [
+                    74,
+                    44
+                  ],
+                  [
+                    109,
+                    44
+                  ],
+                  [
+                    98,
+                    44
+                  ],
+                  [
+                    97,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ]
+                ]
+              },
+              {
+                "view": "week",
+                "width": 768,
+                "scrollWidth": 768,
+                "buttons": [
+                  [
+                    95,
+                    44
+                  ],
+                  [
+                    74,
+                    44
+                  ],
+                  [
+                    109,
+                    44
+                  ],
+                  [
+                    98,
+                    44
+                  ],
+                  [
+                    97,
+                    44
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ],
+                  [
+                    101,
+                    64
+                  ]
+                ]
+              },
+              {
+                "view": "today",
+                "width": 1024,
+                "scrollWidth": 1024,
+                "buttons": [
+                  [
+                    103,
+                    44
+                  ],
+                  [
+                    82,
+                    44
+                  ],
+                  [
+                    117,
+                    44
+                  ],
+                  [
+                    106,
+                    44
+                  ],
+                  [
+                    105,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ]
+                ]
+              },
+              {
+                "view": "week",
+                "width": 1024,
+                "scrollWidth": 1024,
+                "buttons": [
+                  [
+                    103,
+                    44
+                  ],
+                  [
+                    82,
+                    44
+                  ],
+                  [
+                    117,
+                    44
+                  ],
+                  [
+                    106,
+                    44
+                  ],
+                  [
+                    105,
+                    44
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ]
+                ]
+              },
+              {
+                "view": "today",
+                "width": 1440,
+                "scrollWidth": 1440,
+                "buttons": [
+                  [
+                    103,
+                    44
+                  ],
+                  [
+                    82,
+                    44
+                  ],
+                  [
+                    117,
+                    44
+                  ],
+                  [
+                    106,
+                    44
+                  ],
+                  [
+                    105,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ],
+                  [
+                    44,
+                    44
+                  ]
+                ]
+              },
+              {
+                "view": "week",
+                "width": 1440,
+                "scrollWidth": 1440,
+                "buttons": [
+                  [
+                    103,
+                    44
+                  ],
+                  [
+                    82,
+                    44
+                  ],
+                  [
+                    117,
+                    44
+                  ],
+                  [
+                    106,
+                    44
+                  ],
+                  [
+                    105,
+                    44
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ],
+                  [
+                    103,
+                    64
+                  ]
+                ]
+              }
+            ],
+            "setupMetrics": [
+              {
+                "name": "entry",
+                "width": 360,
+                "visible": 360,
+                "scroll": 360,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "entry",
+                "width": 390,
+                "visible": 390,
+                "scroll": 390,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "entry",
+                "width": 768,
+                "visible": 768,
+                "scroll": 768,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "entry",
+                "width": 1024,
+                "visible": 1024,
+                "scroll": 1024,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "entry",
+                "width": 1440,
+                "visible": 1440,
+                "scroll": 1440,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "interview",
+                "width": 360,
+                "visible": 360,
+                "scroll": 360,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "interview",
+                "width": 390,
+                "visible": 390,
+                "scroll": 390,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "interview",
+                "width": 768,
+                "visible": 768,
+                "scroll": 768,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "interview",
+                "width": 1024,
+                "visible": 1024,
+                "scroll": 1024,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "interview",
+                "width": 1440,
+                "visible": 1440,
+                "scroll": 1440,
+                "actions": [
+                  44,
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "plan",
+                "width": 360,
+                "visible": 360,
+                "scroll": 360,
+                "actions": [
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "plan",
+                "width": 390,
+                "visible": 390,
+                "scroll": 390,
+                "actions": [
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "plan",
+                "width": 768,
+                "visible": 768,
+                "scroll": 768,
+                "actions": [
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "plan",
+                "width": 1024,
+                "visible": 1024,
+                "scroll": 1024,
+                "actions": [
+                  44,
+                  44
+                ]
+              },
+              {
+                "name": "plan",
+                "width": 1440,
+                "visible": 1440,
+                "scroll": 1440,
+                "actions": [
+                  44,
+                  44
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ВХ-2 и ВХ-3",
+          "pass": "До 14 лет и без родителя закрыто. Просрочка, старая ссылка после запроса, отказ, согласие в отдельной вкладке и своё согласие подростка пройдены. Источник приглашения сохранился."
+        }
+      ],
+      "errors": []
+    },
+    "coach": {
+      "invite": {
+        "url": "http://127.0.0.1:8776/design-input/2026-12-16/first-day/?ref=marina-demo",
+        "consentRequired": true,
+        "repeatedWithoutDuplicate": true,
+        "secondCoachDidNotReplaceFirst": true,
+        "image": {
+          "width": 900,
+          "height": 600
+        },
+        "widths": [
+          360,
+          390,
+          768,
+          1024,
+          1440
+        ]
+      },
+      "progress": {
+        "partial": "1 из 3",
+        "queued": true,
+        "afterReconnect": "2 из 3",
+        "complete": "1 из 6 дней",
+        "rest": true
+      },
+      "chat": {
+        "bothDirections": true,
+        "afterReload": true,
+        "offlineDraft": true,
+        "disabledWithReducedMotion": true,
+        "longMessageWraps": true
+      },
+      "versions": {
+        "before": "10:00",
+        "rejected": "17:00",
+        "accepted": "18:15",
+        "todayAndWeekAfterReload": true,
+        "checksRetained": true
+      },
+      "layout": [
+        {
+          "role": "client",
+          "width": 360,
+          "actual": 360,
+          "targets": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "coach",
+          "width": 360,
+          "actual": 360,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "client",
+          "width": 390,
+          "actual": 390,
+          "targets": [
+            48,
+            48,
+            48,
+            48,
+            48,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "coach",
+          "width": 390,
+          "actual": 390,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "client",
+          "width": 768,
+          "actual": 768,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "coach",
+          "width": 768,
+          "actual": 768,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "client",
+          "width": 1024,
+          "actual": 1024,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "coach",
+          "width": 1024,
+          "actual": 1024,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "client",
+          "width": 1440,
+          "actual": 1440,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "role": "coach",
+          "width": 1440,
+          "actual": 1440,
+          "targets": [
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44,
+            44
+          ]
+        }
+      ],
+      "access": {
+        "foreignDenied": true,
+        "revocationClosesOpenChat": true,
+        "acceptedPlanAndMarksSurvive": true,
+        "repeatDoesNotRegrant": true,
+        "focusRestored": true
+      },
+      "errors": []
+    },
+    "related": {
+      "landing": {
+        "layout": [
+          {
+            "width": 360,
+            "height": 760,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 39,
+                "right": 199,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 244,
+                "right": 334,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 360,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 29.4px, rgba(0, 0, 0, 0.65) 71.4px, rgb(0, 0, 0) 105px)"
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 39,
+                "right": 199,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 274,
+                "right": 364,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 390,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 29.4px, rgba(0, 0, 0, 0.65) 71.4px, rgb(0, 0, 0) 105px)",
+            "seamY": 285
+          },
+          {
+            "width": 768,
+            "height": 844,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 39,
+                "right": 199,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 652,
+                "right": 742,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 768,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 30.1056px, rgba(0, 0, 0, 0.65) 73.1136px, rgb(0, 0, 0) 107.52px)"
+          },
+          {
+            "width": 1024,
+            "height": 960,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 39,
+                "right": 199,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 908,
+                "right": 998,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 1024,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 40.1408px, rgba(0, 0, 0, 0.65) 97.4848px, rgb(0, 0, 0) 143.36px)"
+          },
+          {
+            "width": 1440,
+            "height": 960,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 183,
+                "right": 343,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 1180,
+                "right": 1270,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 1440,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 56.448px, rgba(0, 0, 0, 0.65) 137.088px, rgb(0, 0, 0) 201.6px)",
+            "seamY": 285
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "links": [
+              {
+                "text": "DetoxMind",
+                "left": 423,
+                "right": 583,
+                "height": 26,
+                "color": "rgb(15, 31, 26)",
+                "bg": "rgba(0, 0, 0, 0)"
+              },
+              {
+                "text": "Начать",
+                "left": 1420,
+                "right": 1510,
+                "height": 44,
+                "color": "rgb(255, 255, 255)",
+                "bg": "rgb(15, 31, 26)"
+              }
+            ],
+            "scrollWidth": 1920,
+            "hasCue": false,
+            "headings": [
+              "Вашаежедневнаяперезагрузка",
+              "длялучшейверсиисебя."
+            ],
+            "dot": "landing-assets/hero-flower.webp",
+            "mask": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.12) 62.72px, rgba(0, 0, 0, 0.65) 152.32px, rgb(0, 0, 0) 224px)",
+            "seamY": 285
+          }
+        ],
+        "checks": [
+          "Start click with referral",
+          "Skip keyboard with focus",
+          "Start keyboard with referral",
+          "Sample persisted",
+          "Footer FAQ and trainer",
+          "Start navigates with JavaScript disabled"
+        ],
+        "errors": []
+      },
+      "regression": {
+        "result": [
+          {
+            "id": "ЛЕН-3/4",
+            "pass": "Маска доступна с движением и с уменьшением. Сбой: сплошной rgb(23, 60, 42), вся ширина 390px."
+          },
+          {
+            "id": "МАГ-1",
+            "pass": "Точная карточка p1 из плана, один и тот же файл фото в деталях и подборке, p2 рядом, возврат, ветка без плана."
+          },
+          {
+            "id": "МАГ-2",
+            "pass": "Поиск, пустое состояние, сброс до 12 карточек, перенос черновика и переход из чата к p5."
+          },
+          {
+            "id": "МАГ-3",
+            "pass": "Прямые карточки сверены по URL, Escape возвращает фокус, фильтр и позиция 458px восстановлены, p12 без продавцов."
+          },
+          {
+            "id": "МАГ-4",
+            "pass": "Список открывается из карточки, переживает reload, после удаления показывает пустое состояние."
+          },
+          {
+            "id": "APP-1",
+            "pass": "Навигация и Back работают, отметка 2→1→2, история и отправка сообщения, управление клавиатурой."
+          },
+          {
+            "id": "VIEW-1",
+            "pass": "Из оглавления открыт актуальный лендинг."
+          }
+        ],
+        "unexpected": []
+      },
+      "links": {
+        "links": [
+          {
+            "variant": "landing.html?ref=legacy-preview&v=4",
+            "destination": "app.html?screen=overview&ref=legacy-preview"
+          },
+          {
+            "variant": "landing.html?flow=first-day&ref=demo-trainer&v=4",
+            "destination": "first-day/?ref=demo-trainer"
+          }
+        ]
+      }
+    }
+  },
+  "network": {
+    "output": [
+      {
+        "route": "sleep",
+        "lcpMs": 2012,
+        "image": 106296
+      },
+      {
+        "route": "profile",
+        "lcpMs": 2036,
+        "image": 106074
+      }
+    ],
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "latencyMs": 150,
+    "downloadMbps": 1.6,
+    "cpuSlowdown": 4
+  },
+  "breakpointWidths": [
+    [
+      320,
+      320
+    ],
+    [
+      728,
+      728
+    ],
+    [
+      730,
+      730
+    ],
+    [
+      731,
+      731
+    ],
+    [
+      740,
+      740
+    ],
+    [
+      750,
+      750
+    ],
+    [
+      756,
+      756
+    ],
+    [
+      760,
+      760
+    ],
+    [
+      761,
+      761
+    ],
+    [
+      767,
+      767
+    ],
+    [
+      768,
+      768
+    ],
+    [
+      790,
+      790
+    ],
+    [
+      860,
+      860
+    ],
+    [
+      861,
+      861
+    ]
+  ]
+}
