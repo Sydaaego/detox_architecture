@@ -1,0 +1,518 @@
+{
+  "scope": "static landing, synthetic referral, intercepted local files",
+  "browser": "159.0.8154.108",
+  "compare": "ee19db2",
+  "files": {
+    "landing.html": {
+      "bytes": 16461,
+      "sha256": "109e03b2c363767c375e708dc06ad2c9c73348a26e43171ddc5e93eedef64e58"
+    },
+    "landing.js": {
+      "bytes": 2512,
+      "sha256": "4310912a95ae8bfb602e01ff28bdb0b8f82f1dbe406576ac67e3b009a48d46f9"
+    },
+    "landing.css": {
+      "bytes": 10527,
+      "sha256": "b405c102effb2d3a708d725fc40cf3c4a8c7e9afb8724917c98e001a8143c9ad"
+    },
+    "landing-hero.css": {
+      "bytes": 2677,
+      "sha256": "4075808e25a69a2acd2580ffe5881b6fce47d7d61e07e775f5dbb7dd833b55c0"
+    },
+    "landing-assets/jungle-amazon-compact.webp": {
+      "bytes": 140558,
+      "sha256": "c85fb799e90e5d297d6ef66c47b27d9a2e5f20b84d9ce96a3853f80626c3a261"
+    },
+    "landing-assets/jungle-bali-compact.webp": {
+      "bytes": 148336,
+      "sha256": "fcbefa840e7d3621b802abad44d81b093d35632211bda2c80fb6871c12ce4f02"
+    }
+  },
+  "before": [
+    {
+      "width": 360,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 243.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 360,
+      "photo": "landing-assets/jungle-bali.webp"
+    },
+    {
+      "width": 390,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 273.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 390,
+      "photo": "landing-assets/jungle-bali.webp"
+    },
+    {
+      "width": 768,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 651.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 768,
+      "photo": "landing-assets/jungle-bali.webp"
+    },
+    {
+      "width": 820,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 703.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 820,
+      "photo": "landing-assets/jungle-bali.webp"
+    },
+    {
+      "width": 1024,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 907.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 1024,
+      "photo": "landing-assets/jungle-bali.webp"
+    },
+    {
+      "width": 1440,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 183,
+          "y": 35,
+          "width": 159.859375,
+          "height": 26,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 1179.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "app.html?screen=overview"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 1440,
+      "photo": "landing-assets/jungle-bali.webp"
+    }
+  ],
+  "after": [
+    {
+      "width": 360,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 243.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 360,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    },
+    {
+      "width": 390,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 273.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 390,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    },
+    {
+      "width": 768,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 651.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 768,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    },
+    {
+      "width": 820,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 703.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 820,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    },
+    {
+      "width": 1024,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 39,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 907.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 1024,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    },
+    {
+      "width": 1440,
+      "links": [
+        {
+          "text": "DetoxMind",
+          "x": 183,
+          "y": 26,
+          "width": 159.859375,
+          "height": 44,
+          "color": "rgb(15, 31, 26)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "href": "#top"
+        },
+        {
+          "text": "Начать",
+          "x": 1179.703125,
+          "y": 26,
+          "width": 90.296875,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(15, 31, 26)",
+          "href": "first-day/"
+        }
+      ],
+      "contrastStart": 17.06,
+      "scrollWidth": 1440,
+      "heroAccent": {
+        "accent": "rgb(0, 194, 107)",
+        "contrastOnWhite": 2.35
+      },
+      "minimumOtherTarget": 44,
+      "photo": "landing-assets/jungle-bali-compact.webp"
+    }
+  ],
+  "routes": [
+    {
+      "before": true,
+      "query": "",
+      "keyboard": false,
+      "destination": "/design-input/2026-12-16/app.html?screen=overview",
+      "heading": "Ваш обзор,\nАлекс."
+    },
+    {
+      "before": false,
+      "query": "",
+      "keyboard": true,
+      "destination": "/design-input/2026-12-16/first-day/",
+      "heading": "Войти в Хилинг"
+    },
+    {
+      "before": false,
+      "query": "?v=3",
+      "keyboard": true,
+      "destination": "/design-input/2026-12-16/first-day/",
+      "heading": "Войти в Хилинг"
+    },
+    {
+      "before": false,
+      "query": "?flow=first-day&v=4",
+      "keyboard": false,
+      "destination": "/design-input/2026-12-16/first-day/",
+      "heading": "Войти в Хилинг"
+    },
+    {
+      "before": false,
+      "query": "?ref=demo-trainer",
+      "keyboard": false,
+      "destination": "/design-input/2026-12-16/first-day/?ref=demo-trainer",
+      "heading": "Войти в Хилинг"
+    },
+    {
+      "before": false,
+      "query": "?flow=first-day&v=4&ref=demo-trainer",
+      "keyboard": false,
+      "destination": "/design-input/2026-12-16/first-day/?ref=demo-trainer",
+      "heading": "Войти в Хилинг"
+    }
+  ],
+  "links": {
+    "tap": [
+      "#top",
+      "#intro",
+      "#work",
+      "#top",
+      "#pricing",
+      "#faq",
+      "#work",
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=overview&ref=demo-trainer",
+        "heading": "Ваш обзор,\nАлекс."
+      },
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=overview&ref=demo-trainer",
+        "heading": "Ваш обзор,\nАлекс."
+      },
+      {
+        "expected": "design-input/labs.html?from=landing",
+        "heading": "Анализы"
+      },
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=plan&ref=demo-trainer",
+        "heading": "Три привычки\nуже закрыты."
+      },
+      {
+        "expected": "design-input/2026-12-16/shop.html",
+        "heading": "Магазин"
+      },
+      {
+        "expected": "design-input/trainer.html#clients",
+        "heading": "Клиенты"
+      }
+    ],
+    "keyboard": [
+      "#top",
+      "#intro",
+      "#work",
+      "#top",
+      "#pricing",
+      "#faq",
+      "#work",
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=overview&ref=demo-trainer",
+        "heading": "Ваш обзор,\nАлекс."
+      },
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=overview&ref=demo-trainer",
+        "heading": "Ваш обзор,\nАлекс."
+      },
+      {
+        "expected": "design-input/labs.html?from=landing",
+        "heading": "Анализы"
+      },
+      {
+        "expected": "design-input/2026-12-16/app.html?screen=plan&ref=demo-trainer",
+        "heading": "Три привычки\nуже закрыты."
+      },
+      {
+        "expected": "design-input/2026-12-16/shop.html",
+        "heading": "Магазин"
+      },
+      {
+        "expected": "design-input/trainer.html#clients",
+        "heading": "Клиенты"
+      }
+    ]
+  },
+  "errors": [],
+  "fallbackContrast": 11.13,
+  "sampleEdgeCases": "500-char ref, corrupt storage → 1, offline after load → 0 → 3, online reload → 3",
+  "faq": 4,
+  "sample": "1 → 2 → reload → 2 → 1"
+}

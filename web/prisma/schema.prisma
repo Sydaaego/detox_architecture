@@ -1,19 +1,22 @@
 generator client {
   provider = "prisma-client"
-  output = "../src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["public", "identity", "health", "activity", "comms", "catalog", "billing", "audit"]
 }
 
 model Outbox {
-  id String @id @db.Uuid
-  topic String @db.VarChar(60)
-  entityId String @db.Uuid
-  revision Int
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  id           String    @id @db.Uuid
+  topic        String    @db.VarChar(60)
+  entityId     String    @db.Uuid
+  revision     Int
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
   dispatchedAt DateTime? @db.Timestamptz(3)
+
   @@unique([topic, entityId, revision])
   @@index([dispatchedAt, createdAt])
+  @@schema("public")
 }

@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {cp,mkdtemp,mkdir} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
+import {Client} from 'pg';
 import EmbeddedPostgres from 'embedded-postgres';
 import {chromium} from '@playwright/test';
 
@@ -66,6 +67,21 @@ try{
   assert.equal(await page.locator('button').evaluate(el=>el===document.activeElement),true);
   execFileSync('node_modules/.bin/prisma',['migrate','deploy'],{env,stdio:'pipe'});
   probe('yes');
+  execFileSync('node_modules/.bin/prisma',['migrate','deploy'],{env,stdio:'pipe'});
+  probe('yes');
+  // Only the disposable cluster created by this smoke test is used here.
+  const client=new Client({connectionString:env.DATABASE_URL});
+  await client.connect();
+  try {
+    await client.query('ALTER TABLE "Outbox" RENAME COLUMN "topic" TO "wrong"');
+    try {
+      probe('no');
+    } finally {
+      await client.query('ALTER TABLE "Outbox" RENAME COLUMN "wrong" TO "topic"');
+    }
+    probe('yes');
+    assert.equal((await client.query('SELECT count(*) FROM "Outbox"')).rows[0].count,'0');
+  } finally {await client.end();}
   await page.keyboard.press('Enter');
   await title('Связь установлена');
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);

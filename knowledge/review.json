@@ -1,0 +1,163 @@
+{
+  "sha256": "11a126919fd0778c7fc9b696ecee9f003876bd854f830d9def5fe02727884755",
+  "count": 887,
+  "status": "needs-review",
+  "review": [
+    {
+      "id": "Ankle_Circles",
+      "name": "Вращения стопой у опоры",
+      "movement_pattern": "ankle-rotation",
+      "space": "support",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Arm_Circles",
+      "name": "Круги руками",
+      "movement_pattern": "arm-rotation",
+      "space": "standing",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Bodyweight_Squat",
+      "name": "Приседание без отягощения",
+      "movement_pattern": "squat",
+      "space": "standing",
+      "level": "beginner",
+      "category": "strength",
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Butt_Lift_Bridge",
+      "name": "Ягодичный мост",
+      "movement_pattern": "hip-extension",
+      "space": "floor",
+      "level": "beginner",
+      "category": "strength",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Calf_Stretch_Hands_Against_Wall",
+      "name": "Растяжка икр с опорой на стену",
+      "movement_pattern": "calf-stretch",
+      "space": "wall",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Cat_Stretch",
+      "name": "Кошка на четвереньках",
+      "movement_pattern": "spinal-flexion",
+      "space": "floor",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "lower back"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Dead_Bug",
+      "name": "Мёртвый жук",
+      "movement_pattern": "anti-extension",
+      "space": "floor",
+      "level": "beginner",
+      "category": "strength",
+      "primaryMuscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Plank",
+      "name": "Планка на предплечьях",
+      "movement_pattern": "anti-extension",
+      "space": "floor",
+      "level": "beginner",
+      "category": "strength",
+      "primaryMuscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Pushups",
+      "name": "Отжимания от пола",
+      "movement_pattern": "horizontal-push",
+      "space": "floor",
+      "level": "beginner",
+      "category": "strength",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Shoulder_Circles",
+      "name": "Круги плечами",
+      "movement_pattern": "shoulder-roll",
+      "space": "seated-or-standing",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Standing_Lateral_Stretch",
+      "name": "Боковая растяжка стоя",
+      "movement_pattern": "lateral-flexion",
+      "space": "standing",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "abdominals"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    },
+    {
+      "id": "Standing_Hip_Circles",
+      "name": "Круги тазом стоя",
+      "movement_pattern": "hip-rotation",
+      "space": "standing",
+      "level": "beginner",
+      "category": "stretching",
+      "primaryMuscles": [
+        "abductors"
+      ],
+      "equipment": "body only",
+      "contraindications": null
+    }
+  ]
+}

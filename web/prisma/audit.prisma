@@ -1,0 +1,40 @@
+model AccessLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_ref   String   @db.Uuid
+  subject_ref String   @db.Uuid
+  role        String
+  purpose     String
+  resource    String
+  decision    String
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("access_log")
+  @@schema("audit")
+}
+
+model AdminAction {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_ref  String   @db.Uuid
+  role       String
+  action     String
+  target_ref String   @db.Uuid
+  request_id String   @db.Uuid
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([request_id])
+  @@map("admin_actions")
+  @@schema("audit")
+}
+
+model AuditEvent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subject_ref String?  @db.Uuid
+  event_type  String
+  source      String
+  event_key   String   @db.Uuid
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([event_key])
+  @@map("events")
+  @@schema("audit")
+}

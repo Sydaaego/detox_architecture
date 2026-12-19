@@ -1,0 +1,105 @@
+.cabinet{max-width:1120px;padding:20px 24px 96px}
+body:has(.garden){background-attachment:fixed}
+.garden button{margin:0;min-height:44px}
+.garden header .brand:before{background-image:url(/garden/logo.png);width:38px;height:26px}
+.garden header button[aria-pressed=true]{background:#006740;color:white}
+.garden nav{display:flex;width:fit-content;margin:-46px auto 46px;gap:3px;padding:5px;border:1px solid white;background:#fffdf9ef;border-radius:48px;box-shadow:0 12px 35px -22px #29594055;backdrop-filter:blur(16px)}
+.garden nav button,.chips button,.calendar button,.shortcuts button{padding:10px 15px;display:flex;align-items:center;gap:8px;color:#112820;background:transparent;font-size:14px}
+.garden nav svg{width:20px;height:20px;color:#007a4d}
+.garden nav [aria-current],.garden nav button:hover,.chips button:hover{background:#daf6e9;color:#00663e}
+.garden .room{max-width:720px;margin:auto;outline:none}
+.room>h1,.market h1{margin:3px 0 20px;font-size:clamp(39px,5vw,56px);font-weight:900;letter-spacing:-.065em}
+.garden h2{margin:0;font-size:clamp(21px,3vw,30px);line-height:1.13;font-weight:840;letter-spacing:-.045em;overflow-wrap:anywhere}
+.room .date{font-size:14px;text-transform:capitalize}
+.garden .beta-card,.welcome,.progress,.calendar{margin:14px 0;padding:24px;border-radius:28px}
+.welcome,.progress{background:linear-gradient(112deg,#183d30,#092418);color:white;position:relative;overflow:hidden}
+.welcome{padding:clamp(23px,4vw,36px) 36% 32px 28px}
+.welcome:after{content:'';position:absolute;inset:0 0 0 66%;background:url(/garden/overview-meditation.webp) center/contain no-repeat;pointer-events:none}
+.welcome p,.progress p{color:#d7efe5;margin:8px 0 0}
+.welcome button,.bio button{margin:18px 6px 0 0;background:#baf3d6;color:#103e2c}
+.welcome button:hover,.bio button:hover{color:white}
+.progress,.checkin{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress b,.progress span{display:grid;place-items:center;border-radius:50%;width:70px;height:70px;flex-shrink:0}
+.progress span{width:60px;height:60px;background:#102e22;font-size:19px}
+.calendar,.chips,.shortcuts{display:flex;gap:8px}
+.calendar{padding:8px;background:#fffdf9db;gap:3px}
+.calendar button{flex:1;flex-direction:column;gap:0;min-width:0;padding:6px 0;font-weight:500;font-size:13px}
+.calendar strong{font-size:19px}
+.calendar button[aria-pressed=true],.chips button[aria-pressed=true]{background:#006740;color:white}
+.calendar button:hover,.shortcuts button:hover{color:white}
+.shortcuts button{flex:1;justify-content:space-between;text-align:left;background:#fffdf9ed;padding:18px;border-radius:23px}
+.shortcuts span{font-size:22px}
+.garden .bio{background:linear-gradient(100deg,#fffdfa 30%,#fffdfa55),url(/garden/amazon-profile-texture.webp) center/cover}
+.garden .bio h2{font-size:36px}
+.garden .pilot-guidance h2{font-size:25px}
+.garden .pilot-guidance form{margin-top:16px}
+.garden .pilot-guidance{display:flex;flex-direction:column}
+.garden .pilot-guidance form{order:2}
+.garden .pilot-guidance [role=status]{order:3}
+.market input{width:100%;margin:16px 0 10px;border-radius:48px;background:white;padding:13px 20px}
+.chips{flex-wrap:wrap;margin-bottom:16px;gap:5px}
+.chips button{background:#fffaf4;font-size:13px;padding:8px 13px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.market article{position:relative;overflow:hidden;background:#fffdfa;border-radius:24px}
+.shelf button:first-child{width:100%;color:#0f261b;background:transparent;text-align:left;border-radius:0;padding:9px 9px 18px;font-size:15px;line-height:1.2}
+.shelf button:first-child:hover{background:#edfff3}
+.market img{width:100%;aspect-ratio:1.2;object-fit:contain;background:#fff0cd;border-radius:18px;max-height:300px}
+.market img.mint{background:#d3f5e5}.market img.rose{background:#ffdfda}.market img.blue{background:#dfedff}.market img.lilac{background:#eee3ff}
+.market small{display:block;color:#567065;margin:10px 0 4px}
+.market .heart{position:absolute;top:10px;right:10px;background:#fffdf9;color:#006740;font-size:22px;width:44px;padding:0}
+.market .beta-card img{margin:15px 0}
+.market .beta-card a{display:block}
+.garden button:focus-visible{outline:3px solid #078759;outline-offset:-3px}
+@media(min-width:1050px){
+.garden:before,.garden:after{position:fixed;content:'';width:min(20vw,calc(50vw - 380px));height:65vh;left:0;bottom:2vh;pointer-events:none;background:url(/garden/margin-flowers.webp) left center/contain no-repeat;opacity:.38}
+.garden:after{left:auto;right:0;transform:scaleX(-1)}
+}
+@media(max-width:980px){
+.garden nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;margin:0;width:min(96%,540px);gap:0;border-radius:28px}
+.garden nav button{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:7px 1px;font-size:clamp(9px,2.7vw,12px);border-radius:22px}
+.cabinet{padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
+.garden header{margin-bottom:20px}
+.garden .beta-card,.progress{padding:18px}
+.garden button,.garden input{scroll-margin-bottom:110px}
+}
+@media(max-width:560px){
+.welcome{padding:24px 20px}
+.welcome:after{inset:0 0 auto auto;width:30%;height:100px}
+.welcome h2{min-height:64px;width:71%}
+.checkin{display:block}.checkin button{margin-top:12px}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shortcuts button{font-size:13px;padding:14px}
+.garden .progress p{font-size:14px}
+}
+.beta-shell.cabinet{max-width:1120px}
+.garden .checkin button,.garden .chat-action button{width:auto;flex-shrink:0;margin:0}
+.garden .chat-action{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:6px}
+.garden .chat-action button{padding-inline:15px}
+.garden .date{text-transform:none}
+.garden .date:first-letter{text-transform:uppercase}
+.welcome:after{inset:50% 4% auto auto;width:27%;height:auto;aspect-ratio:1;border-radius:50%;background-size:cover;transform:translateY(-50%)}
+@media(max-width:560px){
+.welcome:after{inset:13px 15px auto auto;transform:none;width:23%}
+.garden .checkin button{margin-top:12px;width:100%}
+}
+@media(min-width:981px) and (max-width:1080px){.garden nav button{padding:10px}}
+.garden .pilot-result h3{font-size:18px}
+.garden .pilot-result h3:empty{display:none}
+.garden .market article .heart{width:44px}
+.garden .room{padding-bottom:32px}
+.beta-shell.foyer{max-width:1070px;padding:24px}
+.foyer header strong{font-size:14px;color:#245b46}
+.entrance{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px;align-items:center}
+.entrance section:first-child{border-radius:34px;background:linear-gradient(180deg,#0d3226ed,#13362988 50%,transparent),url(/garden/amazon-macaws.webp) center/cover;padding:34px;min-height:520px}
+.entrance h1{font-size:clamp(34px,4vw,54px);color:white;margin:0 0 16px}
+.entrance section:first-child p{color:white;font-size:19px;max-width:23em;text-shadow:0 1px 5px #163021}
+.entrance h2{font-size:30px;font-weight:850;letter-spacing:-.05em}
+.foyer .brand:before{background-image:url(/garden/logo.png);width:38px;height:26px}
+@media(max-width:820px){
+.beta-shell.foyer{padding:16px;max-width:540px}
+.entrance{display:block;margin-top:18px}
+.entrance section:first-child{min-height:0;margin-bottom:12px;padding:20px;border-radius:26px;background-image:linear-gradient(90deg,#0c3025f7,#0d3226cb 60%,#0d322633),url(/garden/amazon-macaws.webp)}
+.entrance h1{font-size:28px;margin-bottom:8px}
+.entrance section:first-child p{font-size:14px;max-width:82%}
+.entrance h2{font-size:24px}
+}

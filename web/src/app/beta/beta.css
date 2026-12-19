@@ -1,0 +1,85 @@
+.beta-shell{max-width:680px;margin:auto;padding:16px;min-height:100svh}
+.beta-shell header,.beta-shell ol,.beta-day{display:flex;align-items:center;justify-content:space-between}
+.beta-shell .brand{font-size:22px}
+.beta-shell header button{margin:0;padding:0 12px;color:#085235;background:#ffffffca}
+.beta-shell ol{justify-content:start;gap:12px;margin:12px 0;font-weight:700;color:#43594e;font-size:14px}
+.beta-shell li+li:before{content:'';display:inline-block;width:18px;height:1px;background:#6c937c;vertical-align:middle;margin-right:12px}
+.beta-shell li[aria-current]{color:#005532;font-weight:900}
+.beta-card{border:1px solid #fff;background:#fffdfaee;border-radius:28px;padding:clamp(16px,4vw,36px);box-shadow:0 22px 50px -35px #0f332d77}
+.beta-card h1{margin:0 0 16px;font-size:clamp(30px,5vw,46px)}
+.beta-shell p{font-size:16px;line-height:1.55}
+.beta-shell .beta-test{font-size:14px;margin:10px 0}
+.beta-shell [role=alert]{color:#912419;padding:12px;background:#fff7f0;border-radius:16px;margin-bottom:12px}
+.beta-card input,.beta-card button,.beta-card a{display:block;width:100%;margin-top:12px}
+.beta-card input{background:#fff;border:1px solid #89aa9d;border-radius:16px;padding:14px;min-width:0;margin-bottom:12px}
+.beta-card a{color:#006640;text-decoration:underline;padding:12px 0}
+.beta-card button+button,.beta-card div+div button{background:#e2f6ec;color:#005638}
+.beta-card button+button:hover:enabled,.beta-card div+div button:hover:enabled{color:white}
+.beta-day{background:linear-gradient(124deg,#183d30,#092418);color:white;padding:22px;border-radius:24px;flex-wrap:wrap;gap:12px}
+.beta-day strong{font-size:24px;letter-spacing:-.05em}
+.beta-day span{color:#a1efc9;font-weight:700}
+.beta-shell ol>li+li:before{display:inline-block}
+.beta-card .beta-back{background:#e2f6ec;color:#005638;margin:0 0 16px}
+.beta-card .beta-back:hover:enabled{color:white}
+.beta-card fieldset{min-width:0}
+.beta-card label{display:block;margin-top:12px}
+.beta-card h2{font-weight:800;font-size:23px;margin-top:18px}
+.beta-card input[type=file]{font:inherit;font-size:14px}
+.beta-card input::file-selector-button{cursor:pointer;font-weight:700;color:#005638;margin-right:8px}
+
+/* Pilot uses the same palette and controls as the interview. */
+.beta-card.pilot-guidance,.pilot-login{overflow-wrap:anywhere}
+.pilot-login label{font-weight:680}
+.pilot-login input{font-weight:450;margin-top:6px;border-color:#78998c}
+.pilot-login input:focus-visible,.pilot-guidance summary:focus-visible{outline:3px solid #006740;outline-offset:3px}
+.pilot-login small{display:block;color:#40564c;margin:-4px 0 16px;font-size:14px}
+.pilot-login [role=alert]{margin-top:12px}
+.beta-card .pilot-login button:disabled{background:#465b51;color:white}
+.beta-shell header button:hover:enabled{color:white}
+.pilot-guidance{margin-top:16px}
+.pilot-guidance h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.12;letter-spacing:-.04em}
+.pilot-guidance fieldset{margin-top:16px}
+.pilot-guidance legend{font-weight:680}
+.pilot-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pilot-options label{display:flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:9px 13px;
+  border-radius:24px;border:1px solid #a9c5b6;font-size:14px;font-weight:650;cursor:pointer;background:white}
+.pilot-options label:has(:checked){background:#d6f6e5;color:#005638;border-color:#14895a}
+.pilot-options label:has(:focus-visible){outline:3px solid #006740;outline-offset:2px}
+.pilot-options input{height:16px;width:16px;flex-shrink:0;margin:0;padding:0;accent-color:#006740;cursor:inherit}
+.pilot-guidance .pilot-confirmation,.pilot-guidance [role=alert]{margin-top:12px;color:#005638}
+.pilot-guidance [role=alert]{color:#912419}
+.pilot-result{border-top:1px solid #cfe2d7;margin-top:20px;padding-top:16px}
+.pilot-result h3{font-size:21px;font-weight:780;line-height:1.25;letter-spacing:-.025em}
+.pilot-result p{font-size:15px;line-height:1.45;text-wrap:pretty;margin-top:6px}
+.pilot-result .pilot-days{color:#005638;font-weight:750;margin-top:14px}
+.pilot-result details{border-bottom:1px solid #cfe2d7}
+.pilot-result summary{cursor:pointer;min-height:48px;padding-block:12px;font-weight:680;color:#005638}
+.pilot-result details p{margin:0 0 12px}
+.pilot-result .pilot-support{margin-top:16px;padding:14px 16px;border-radius:20px 20px 20px 8px;background:#e2f6ec;color:#104c33}
+
+.pilot-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:5px;border:1px solid white;
+  border-radius:28px;background:#fffdfaee;box-shadow:0 12px 28px -23px #123c2977}
+.pilot-nav button{flex:1 1 105px;margin:0;padding:10px 12px;min-height:44px;background:#dcf7ea;color:#005638}
+.pilot-nav button:hover:enabled{color:white}
+.pilot-chat{overflow-wrap:anywhere}
+.pilot-chat h1:focus{outline:none}
+.pilot-chat p{font-size:15px;line-height:1.45;text-wrap:pretty}
+.pilot-chat p:is([role=status],[role=alert]){margin-top:12px}
+.pilot-greeting,.pilot-history>div{border-radius:20px 20px 20px 6px;padding:12px 16px;
+  max-width:92%;width:fit-content;background:#eff5f0;color:#15372b}
+.pilot-chat .pilot-greeting{margin-top:14px;font-weight:650;font-size:17px}
+.pilot-history{display:grid;gap:12px;max-height:40svh;min-width:0;overflow:auto;overscroll-behavior:contain;
+  margin-top:16px;padding:3px 4px;scrollbar-width:thin}
+.pilot-history [data-author=user]{justify-self:end;border-radius:20px 20px 6px;background:#daf7e8}
+.pilot-history strong{display:block;color:#005638;font-size:13px;margin-bottom:3px}
+.pilot-history p{color:#10221a;white-space:pre-wrap}
+.pilot-chat label{font-weight:700}
+.pilot-chat textarea{display:block;width:100%;margin-top:6px;resize:vertical;min-height:72px;padding:12px;
+  font:inherit;font-size:16px;border:1px solid #78998c;border-radius:16px;background:white}
+.pilot-chat :is(textarea,.pilot-history):focus-visible{outline:3px solid #006740;outline-offset:3px}
+.pilot-chat textarea[aria-invalid=true]{border-color:#912419}
+.pilot-chat textarea[aria-invalid=true]+div small{color:#912419;font-weight:700}
+.pilot-compose{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}
+.pilot-compose small{color:#40564c}
+.pilot-compose button{width:auto;margin:0;padding:10px 20px}
+.pilot-compose button:disabled{cursor:default}

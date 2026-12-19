@@ -1,11 +1,9 @@
 const query = new URLSearchParams(location.search);
 const referral = query.get('ref');
-const firstDay = query.get('flow') === 'first-day';
 for (const link of document.querySelectorAll('[data-demo]')) {
-  const opensDemo = link.classList.contains('landing-hero-start') || link.classList.contains('hiling-button');
-  if (!referral && !(firstDay && opensDemo)) continue;
-  const destination = new URL(firstDay && opensDemo ? 'first-day/' : link.href, location.href);
-  if (referral) destination.searchParams.set('ref', referral);
+  if (!referral) continue;
+  const destination = new URL(link.href, location.href);
+  destination.searchParams.set('ref', referral);
   link.href = destination.href;
 }
 

@@ -1,0 +1,111 @@
+model Conversation {
+  id                   String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id              String         @db.Uuid
+  kind                 String
+  link_id              String?        @db.Uuid
+  closed_at            DateTime?      @db.Timestamptz(6)
+  created_at           DateTime       @default(now()) @db.Timestamptz(6)
+  user                 User           @relation("Conversation_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  link                 TrainerClient? @relation("Conversation_link", fields: [link_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  Message_conversation Message[]      @relation("Message_conversation")
+
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@index([link_id, user_id])
+  @@map("conversations")
+  @@schema("comms")
+}
+
+model Message {
+  id                      String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                 String            @db.Uuid
+  conversation_id         String            @db.Uuid
+  sender                  String
+  sealed                  Bytes
+  key_version             String
+  request_id              String            @db.Uuid
+  created_at              DateTime          @default(now()) @db.Timestamptz(6)
+  user                    User              @relation("Message_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  conversation            Conversation      @relation("Message_conversation", fields: [conversation_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  AiMemory_message        AiMemory[]        @relation("AiMemory_message")
+  AssistantAction_message AssistantAction[] @relation("AssistantAction_message")
+  Feedback_message        Feedback[]        @relation("Feedback_message")
+
+  @@unique([user_id, request_id])
+  @@unique([id, user_id])
+  @@index([conversation_id, user_id])
+  @@map("messages")
+  @@schema("comms")
+}
+
+model AiMemory {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
+  message_id String?   @db.Uuid
+  purpose    String
+  sealed     Bytes
+  revision   Int
+  expires_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  user       User      @relation("AiMemory_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  message    Message?  @relation("AiMemory_message", fields: [message_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id])
+  @@index([message_id, user_id])
+  @@map("ai_memory")
+  @@schema("comms")
+}
+
+model AssistantAction {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
+  message_id String    @db.Uuid
+  kind       String
+  revision   Int
+  sealed     Bytes
+  decided_at DateTime? @db.Timestamptz(6)
+  status     String    @default("pending")
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  user       User      @relation("AssistantAction_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  message    Message   @relation("AssistantAction_message", fields: [message_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([message_id, kind])
+  @@index([user_id])
+  @@map("assistant_actions")
+  @@schema("comms")
+}
+
+model Feedback {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  message_id String?  @db.Uuid
+  sealed     Bytes
+  status     String   @default("new")
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  user       User     @relation("Feedback_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  message    Message? @relation("Feedback_message", fields: [message_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id])
+  @@index([message_id, user_id])
+  @@map("feedback")
+  @@schema("comms")
+}
+
+model PushTarget {
+  id              String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id         String     @db.Uuid
+  channel         String
+  sealed          Bytes
+  key_version     String
+  target_hash     String
+  revoked_at      DateTime?  @db.Timestamptz(6)
+  created_at      DateTime   @default(now()) @db.Timestamptz(6)
+  Reminder_target Reminder[] @relation("Reminder_target")
+  user            User       @relation("PushTarget_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([id, user_id])
+  @@unique([channel, target_hash])
+  @@index([user_id])
+  @@map("push_targets")
+  @@schema("comms")
+}

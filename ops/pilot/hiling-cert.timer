@@ -1,0 +1,8 @@
+[Unit]
+Description=Check Hiling IP certificate every 8 hours
+[Timer]
+OnCalendar=*-*-* 00,08,16:30:00
+RandomizedDelaySec=900
+Persistent=true
+[Install]
+WantedBy=timers.target

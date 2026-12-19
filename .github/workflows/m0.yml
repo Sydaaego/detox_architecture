@@ -23,12 +23,17 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: node --test ../plans/contracts.test.mjs
+      - run: node --test ../design-input/*.test.mjs
       - run: npm run generate
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run smoke
+      - run: npm run test:beta
+      - name: Check both safety branches
+        shell: bash
+        run: node ../plans/safety-cases.mjs inputs | node tests/safety-runner.mjs | node ../plans/safety-cases.mjs check
       - run: docker build --target migrate -t hiling-migrate:ci .
       - run: docker build --target runtime -t hiling-web:ci .
       - name: Test container with synthetic database and restore

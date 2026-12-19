@@ -1,0 +1,51 @@
+18.12.2026 · clean source copy · npm ci, generate, typecheck, test, build, smoke, test:beta, audit · exit 0
+added 255 packages in 6s
+> hiling-web@0.1.0 generate
+> hiling-web@0.1.0 typecheck
+> hiling-web@0.1.0 test
+ Test Files  15 passed (15)
+      Tests  211 passed (211)
+> hiling-web@0.1.0 build
+> hiling-web@0.1.0 generate
+✓ Compiled successfully in 3.0s
+  Finished TypeScript in 1968ms ...
+> hiling-web@0.1.0 smoke
+............
+............
+............
+............
+............
+Initial JS (encoded bytes) 135591
+Validated offline fallback and recovery, keyboard, cache and viewports
+> hiling-web@0.1.0 test:beta
+PASS synthetic PDF, manual review, exact inequality and unit, duplicate and return
+PASS synthetic browser flow, 3 random proofs, profile, accepted week, offline recovery, one receipt, CSRF, logout
+found 0 vulnerabilities
+Docker · deploy/check-images.sh · exit 0
+web sha256:d025e4c7832a049b34ccb551492834c5486f01b61159bbd772258b064259b0a4
+migrate sha256:5cede182348e2d2b75bbfc041b18e3b2dd1a03e13270e08cb5a0dc9109028354
+3 migrations found in prisma/migrations
+Applying migration `202612170001_foundation`
+Applying migration `202612180001_domains`
+Applying migration `202612180002_access`
+All migrations have been successfully applied.
+health 200 ready 200
+REVOKE
+health 200 ready 503
+health 200 ready 200
+health 200 ready 503
+health 200 ready 200
+health 200 ready 200
+Verified separate roles, non-root, database outage, restart and restore into a second PostgreSQL 18 cluster
+Core and design · node --test
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 306.757458
+Verified 71 safety decisions
+node plans/beta-access.mjs · exit 0
+PASS I01 race 200/403, expiry, 5 wrong attempts, I02 cross-device retry and 5/hour, I06 unknown owner 422, I08 origin, revoke 401

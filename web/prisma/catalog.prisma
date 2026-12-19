@@ -1,0 +1,141 @@
+model Lab {
+  id                 String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label              String
+  source             String
+  source_key         String
+  revision           Int
+  provenance         String
+  license            String?
+  reviewed_at        DateTime?        @db.Timestamptz(6)
+  withdrawn_at       DateTime?        @db.Timestamptz(6)
+  created_at         DateTime         @default(now()) @db.Timestamptz(6)
+  BiomarkerAlias_lab BiomarkerAlias[] @relation("BiomarkerAlias_lab")
+  LabPackage_lab     LabPackage[]     @relation("LabPackage_lab")
+
+  @@unique([source, source_key, revision])
+  @@map("labs")
+  @@schema("catalog")
+}
+
+model LabPackage {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lab_id           String      @db.Uuid
+  label            String
+  source           String
+  source_key       String
+  revision         Int
+  provenance       String
+  license          String?
+  reviewed_at      DateTime?   @db.Timestamptz(6)
+  withdrawn_at     DateTime?   @db.Timestamptz(6)
+  created_at       DateTime    @default(now()) @db.Timestamptz(6)
+  lab              Lab         @relation("LabPackage_lab", fields: [lab_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  LabPrice_package LabPrice[]  @relation("LabPrice_package")
+  biomarkers       Biomarker[] @relation("PackageBiomarkers")
+
+  @@unique([source, source_key, revision])
+  @@index([lab_id])
+  @@map("lab_packages")
+  @@schema("catalog")
+}
+
+model LabPrice {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  package_id       String       @db.Uuid
+  amount_minor     BigInt
+  currency         String       @default("RUB")
+  valid_from       DateTime     @db.Timestamptz(6)
+  valid_until      DateTime?    @db.Timestamptz(6)
+  source           String
+  source_key       String
+  revision         Int
+  provenance       String
+  license          String?
+  reviewed_at      DateTime?    @db.Timestamptz(6)
+  withdrawn_at     DateTime?    @db.Timestamptz(6)
+  created_at       DateTime     @default(now()) @db.Timestamptz(6)
+  package          LabPackage   @relation("LabPrice_package", fields: [package_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  LabBooking_price LabBooking[] @relation("LabBooking_price")
+
+  @@unique([source, source_key, revision])
+  @@index([package_id])
+  @@map("lab_prices")
+  @@schema("catalog")
+}
+
+model Product {
+  id                  String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label               String
+  category            String
+  source              String
+  source_key          String
+  revision            Int
+  provenance          String
+  license             String?
+  reviewed_at         DateTime?     @db.Timestamptz(6)
+  withdrawn_at        DateTime?     @db.Timestamptz(6)
+  created_at          DateTime      @default(now()) @db.Timestamptz(6)
+  ProductLink_product ProductLink[] @relation("ProductLink_product")
+
+  @@unique([source, source_key, revision])
+  @@map("products")
+  @@schema("catalog")
+}
+
+model ProductLink {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id   String    @db.Uuid
+  marketplace  String
+  url          String
+  source       String
+  source_key   String
+  revision     Int
+  provenance   String
+  license      String?
+  reviewed_at  DateTime? @db.Timestamptz(6)
+  withdrawn_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  product      Product   @relation("ProductLink_product", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([source, source_key, revision])
+  @@index([product_id])
+  @@map("product_links")
+  @@schema("catalog")
+}
+
+model Practice {
+  id                String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label             String
+  instructions      String
+  source            String
+  source_key        String
+  revision          Int
+  provenance        String
+  license           String?
+  reviewed_at       DateTime?  @db.Timestamptz(6)
+  withdrawn_at      DateTime?  @db.Timestamptz(6)
+  created_at        DateTime   @default(now()) @db.Timestamptz(6)
+  PlanItem_practice PlanItem[] @relation("PlanItem_practice")
+
+  @@unique([source, source_key, revision])
+  @@map("practices")
+  @@schema("catalog")
+}
+
+model Method {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label        String
+  instructions String
+  source       String
+  source_key   String
+  revision     Int
+  provenance   String
+  license      String?
+  reviewed_at  DateTime? @db.Timestamptz(6)
+  withdrawn_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@unique([source, source_key, revision])
+  @@map("methods")
+  @@schema("catalog")
+}

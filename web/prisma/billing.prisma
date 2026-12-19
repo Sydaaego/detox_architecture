@@ -1,0 +1,97 @@
+model Subscription {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id              String    @db.Uuid
+  tier                 String
+  starts_at            DateTime  @db.Timestamptz(6)
+  ends_at              DateTime  @db.Timestamptz(6)
+  trial                Boolean   @default(false)
+  auto_renew           Boolean   @default(false)
+  cancelled_at         DateTime? @db.Timestamptz(6)
+  created_at           DateTime  @default(now()) @db.Timestamptz(6)
+  user                 User      @relation("Subscription_user", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  Payment_subscription Payment[] @relation("Payment_subscription")
+
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@map("subscriptions")
+  @@schema("billing")
+}
+
+model Payment {
+  id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id         String        @db.Uuid
+  subscription_id String?       @db.Uuid
+  booking_id      String?       @db.Uuid
+  provider_ref    String
+  amount_minor    BigInt
+  currency        String        @default("RUB")
+  status          String        @default("pending")
+  receipt_ref     String?
+  created_at      DateTime      @default(now()) @db.Timestamptz(6)
+  user            User          @relation("Payment_user", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  subscription    Subscription? @relation("Payment_subscription", fields: [subscription_id, user_id], references: [id, user_id], onDelete: Restrict, onUpdate: NoAction)
+  booking         LabBooking?   @relation("Payment_booking", fields: [booking_id, user_id], references: [id, user_id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([provider_ref])
+  @@index([user_id])
+  @@index([subscription_id, user_id])
+  @@index([booking_id, user_id])
+  @@map("payments")
+  @@schema("billing")
+}
+
+model TrainerAccrual {
+  id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  trainer_id   String        @db.Uuid
+  link_id      String        @db.Uuid
+  period       DateTime      @db.Date
+  amount_minor BigInt
+  reason       String
+  created_at   DateTime      @default(now()) @db.Timestamptz(6)
+  trainer      Trainer       @relation("TrainerAccrual_trainer", fields: [trainer_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  link         TrainerClient @relation("TrainerAccrual_link", fields: [link_id, trainer_id], references: [id, trainer_id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([link_id, period, reason])
+  @@index([trainer_id])
+  @@map("trainer_accruals")
+  @@schema("billing")
+}
+
+model LabBooking {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id         String    @db.Uuid
+  price_id        String    @db.Uuid
+  starts_at       DateTime  @db.Timestamptz(6)
+  sealed_barcode  Bytes?
+  status          String    @default("pending")
+  payment_status  String    @default("unpaid")
+  created_at      DateTime  @default(now()) @db.Timestamptz(6)
+  Payment_booking Payment[] @relation("Payment_booking")
+  user            User      @relation("LabBooking_user", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  price           LabPrice  @relation("LabBooking_price", fields: [price_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@index([price_id])
+  @@map("lab_bookings")
+  @@schema("billing")
+}
+
+model AiUsage {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id       String    @db.Uuid
+  request_id    String    @db.Uuid
+  provider      String
+  model         String
+  input_tokens  Int?
+  output_tokens Int?
+  cost_micros   BigInt?
+  confirmed_at  DateTime? @db.Timestamptz(6)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  user          User      @relation("AiUsage_user", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([request_id])
+  @@index([user_id])
+  @@map("ai_usage")
+  @@schema("billing")
+}

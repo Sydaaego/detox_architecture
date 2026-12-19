@@ -1,0 +1,96 @@
+model Habit {
+  target           Int          @default(1)
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String       @db.Uuid
+  item_id          String?      @db.Uuid
+  sealed           Bytes
+  archived_on      DateTime?    @db.Date
+  created_at       DateTime     @default(now()) @db.Timestamptz(6)
+  user             User         @relation("Habit_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  item             PlanItem?    @relation("Habit_item", fields: [item_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  HabitCheck_habit HabitCheck[] @relation("HabitCheck_habit")
+  Reminder_habit   Reminder[]   @relation("Reminder_habit")
+
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@index([item_id, user_id])
+  @@map("habits")
+  @@schema("activity")
+}
+
+model HabitCheck {
+  occurred_at  DateTime       @db.Timestamptz(6)
+  zone         String
+  version_id   String         @db.Uuid
+  version      PlanVersion    @relation(fields: [version_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  receipts     CheckReceipt[]
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String         @db.Uuid
+  habit_id     String         @db.Uuid
+  local_day    DateTime       @db.Date
+  occurrence   Int            @default(1)
+  value        Decimal?       @db.Decimal(24, 8)
+  revision     Int            @default(1)
+  request_id   String         @db.Uuid
+  cancelled_at DateTime?      @db.Timestamptz(6)
+  created_at   DateTime       @default(now()) @db.Timestamptz(6)
+  user         User           @relation("HabitCheck_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  habit        Habit          @relation("HabitCheck_habit", fields: [habit_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([habit_id, local_day, occurrence])
+  @@unique([id, user_id])
+  @@unique([user_id, request_id])
+  @@map("habit_checks")
+  @@schema("activity")
+}
+
+model CheckReceipt {
+  user_id    String     @db.Uuid
+  request_id String     @db.Uuid
+  check_id   String     @db.Uuid
+  digest     String
+  result     Json
+  created_at DateTime   @default(now()) @db.Timestamptz(6)
+  check      HabitCheck @relation(fields: [check_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([user_id, request_id])
+  @@map("check_receipts")
+  @@schema("activity")
+}
+
+model DailyMetric {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  local_day  DateTime @db.Date
+  kind       String
+  source     String
+  value      Decimal  @db.Decimal(24, 8)
+  unit       String
+  revision   Int      @default(1)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  user       User     @relation("DailyMetric_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([user_id, local_day, kind, source])
+  @@map("daily_metrics")
+  @@schema("activity")
+}
+
+model Reminder {
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id     String     @db.Uuid
+  habit_id    String?    @db.Uuid
+  target_id   String     @db.Uuid
+  local_time  DateTime   @db.Time(0)
+  zone        String
+  disabled_at DateTime?  @db.Timestamptz(6)
+  created_at  DateTime   @default(now()) @db.Timestamptz(6)
+  user        User       @relation("Reminder_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  habit       Habit?     @relation("Reminder_habit", fields: [habit_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  target      PushTarget @relation("Reminder_target", fields: [target_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id])
+  @@index([habit_id, user_id])
+  @@index([target_id, user_id])
+  @@map("reminders")
+  @@schema("activity")
+}

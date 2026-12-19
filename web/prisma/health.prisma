@@ -1,0 +1,240 @@
+model ProfileFact {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String    @db.Uuid
+  fact_key     String
+  revision     Int
+  source       String
+  sealed       Bytes
+  confirmed_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  user         User      @relation("ProfileFact_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([user_id, fact_key, revision])
+  @@map("profile_facts")
+  @@schema("health")
+}
+
+model PsychNote {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String   @db.Uuid
+  period_end     DateTime @db.Date
+  revision       Int
+  sealed_summary Bytes
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  user           User     @relation("PsychNote_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([user_id, period_end, revision])
+  @@map("psych_notes")
+  @@schema("health")
+}
+
+model HealthScore {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String   @db.Uuid
+  scored_on    DateTime @db.Date
+  revision     Int
+  score        Decimal? @db.Decimal(24, 8)
+  sealed_basis Bytes
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  user         User     @relation("HealthScore_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([user_id, scored_on, revision])
+  @@map("health_scores")
+  @@schema("health")
+}
+
+model Biomarker {
+  id                       String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label                    String
+  unit                     String
+  fallback_range           Json?
+  source                   String
+  source_key               String
+  revision                 Int
+  provenance               String
+  license                  String?
+  reviewed_at              DateTime?        @db.Timestamptz(6)
+  withdrawn_at             DateTime?        @db.Timestamptz(6)
+  created_at               DateTime         @default(now()) @db.Timestamptz(6)
+  BiomarkerAlias_biomarker BiomarkerAlias[] @relation("BiomarkerAlias_biomarker")
+  LabResult_biomarker      LabResult[]      @relation("LabResult_biomarker")
+  packages                 LabPackage[]     @relation("PackageBiomarkers")
+
+  @@unique([source, source_key, revision])
+  @@map("biomarkers")
+  @@schema("health")
+}
+
+model BiomarkerAlias {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  biomarker_id String    @db.Uuid
+  lab_id       String?   @db.Uuid
+  alias        String
+  unit         String
+  source       String
+  source_key   String
+  revision     Int
+  provenance   String
+  license      String?
+  reviewed_at  DateTime? @db.Timestamptz(6)
+  withdrawn_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  biomarker    Biomarker @relation("BiomarkerAlias_biomarker", fields: [biomarker_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  lab          Lab?      @relation("BiomarkerAlias_lab", fields: [lab_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([source, source_key, revision])
+  @@index([biomarker_id])
+  @@index([lab_id])
+  @@map("biomarker_aliases")
+  @@schema("health")
+}
+
+model LabUpload {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String      @db.Uuid
+  object_key       String
+  digest           String
+  status           String      @default("pending")
+  revision         Int         @default(1)
+  created_at       DateTime    @default(now()) @db.Timestamptz(6)
+  user             User        @relation("LabUpload_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  LabResult_upload LabResult[] @relation("LabResult_upload")
+  Analysis_upload  Analysis[]  @relation("Analysis_upload")
+
+  @@unique([id, user_id])
+  @@unique([object_key])
+  @@index([user_id])
+  @@map("lab_uploads")
+  @@schema("health")
+}
+
+model LabResult {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String     @db.Uuid
+  upload_id    String     @db.Uuid
+  biomarker_id String?    @db.Uuid
+  line_no      Int
+  revision     Int
+  value        Decimal?   @db.Decimal(24, 8)
+  unit         String?
+  original     Bytes
+  confirmed_at DateTime?  @db.Timestamptz(6)
+  created_at   DateTime   @default(now()) @db.Timestamptz(6)
+  user         User       @relation("LabResult_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  upload       LabUpload  @relation("LabResult_upload", fields: [upload_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  biomarker    Biomarker? @relation("LabResult_biomarker", fields: [biomarker_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([upload_id, line_no, revision])
+  @@index([user_id])
+  @@index([biomarker_id])
+  @@map("lab_results")
+  @@schema("health")
+}
+
+model Analysis {
+  id                   String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id              String        @db.Uuid
+  upload_id            String        @db.Uuid
+  revision             Int
+  sealed               Bytes
+  created_at           DateTime      @default(now()) @db.Timestamptz(6)
+  user                 User          @relation("Analysis_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  upload               LabUpload     @relation("Analysis_upload", fields: [upload_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  PlanVersion_analysis PlanVersion[] @relation("PlanVersion_analysis")
+
+  @@unique([upload_id, revision])
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@map("analyses")
+  @@schema("health")
+}
+
+model Plan {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String        @db.Uuid
+  starts_on        DateTime      @db.Date
+  ends_on          DateTime      @db.Date
+  status           String        @default("draft")
+  created_at       DateTime      @default(now()) @db.Timestamptz(6)
+  user             User          @relation("Plan_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  PlanVersion_plan PlanVersion[] @relation("PlanVersion_plan")
+
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@map("plans")
+  @@schema("health")
+}
+
+model PlanVersion {
+  checks           HabitCheck[]
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String       @db.Uuid
+  plan_id          String       @db.Uuid
+  revision         Int
+  profile_revision Int
+  reason           String
+  author_id        String?      @db.Uuid
+  analysis_id      String?      @db.Uuid
+  status           String       @default("draft")
+  accepted_at      DateTime?    @db.Timestamptz(6)
+  created_at       DateTime     @default(now()) @db.Timestamptz(6)
+  user             User         @relation("PlanVersion_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  plan             Plan         @relation("PlanVersion_plan", fields: [plan_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  author           User?        @relation("PlanVersion_author", fields: [author_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  analysis         Analysis?    @relation("PlanVersion_analysis", fields: [analysis_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  PlanItem_version PlanItem[]   @relation("PlanItem_version")
+
+  @@unique([plan_id, revision])
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@index([author_id])
+  @@index([analysis_id, user_id])
+  @@map("plan_versions")
+  @@schema("health")
+}
+
+model PlanItem {
+  id          String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id     String      @db.Uuid
+  version_id  String      @db.Uuid
+  weekday     Int
+  position    Int
+  section     String
+  exercise_id String?     @db.Uuid
+  practice_id String?     @db.Uuid
+  sealed      Bytes
+  created_at  DateTime    @default(now()) @db.Timestamptz(6)
+  user        User        @relation("PlanItem_user", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  version     PlanVersion @relation("PlanItem_version", fields: [version_id, user_id], references: [id, user_id], onDelete: Cascade, onUpdate: NoAction)
+  exercise    Exercise?   @relation("PlanItem_exercise", fields: [exercise_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  practice    Practice?   @relation("PlanItem_practice", fields: [practice_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  Habit_item  Habit[]     @relation("Habit_item")
+
+  @@unique([version_id, weekday, position])
+  @@unique([id, user_id])
+  @@index([user_id])
+  @@index([exercise_id])
+  @@index([practice_id])
+  @@map("plan_items")
+  @@schema("health")
+}
+
+model Exercise {
+  id                String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  label             String
+  instructions      String
+  source_language   String
+  source            String
+  source_key        String
+  revision          Int
+  provenance        String
+  license           String?
+  reviewed_at       DateTime?  @db.Timestamptz(6)
+  withdrawn_at      DateTime?  @db.Timestamptz(6)
+  created_at        DateTime   @default(now()) @db.Timestamptz(6)
+  PlanItem_exercise PlanItem[] @relation("PlanItem_exercise")
+
+  @@unique([source, source_key, revision])
+  @@map("exercises")
+  @@schema("health")
+}

@@ -1,0 +1,36 @@
+[Unit]
+Description=Hiling weekly pilot
+After=network.target
+StartLimitIntervalSec=180
+StartLimitBurst=5
+[Service]
+Type=simple
+User=hiling
+Group=hiling
+UMask=0077
+WorkingDirectory=/var/lib/hiling-pilot/release/web
+Environment=PATH=/var/lib/hiling-pilot/runtime/bin:/usr/bin:/bin
+Environment=HILING_STATE=/var/lib/hiling-pilot/state
+Environment=HILING_ORIGIN=https://129.101.114.225
+Environment=HILING_POLZA_FILE=/var/lib/hiling-pilot/polza
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/var/lib/hiling-pilot/runtime/bin/node scripts/pilot.mjs serve
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/hiling-pilot/state
+MemoryMax=850M
+TasksMax=150
+[Install]
+WantedBy=multi-user.target

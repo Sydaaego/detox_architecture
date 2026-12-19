@@ -1,0 +1,434 @@
+{
+  "scope": "Макет. Без аккаунтов, реального ИИ, цен и запросов к продавцам.",
+  "started": "2026-12-18T07:42:42.555Z",
+  "files": {
+    "/design-input/2026-12-16/app.html": "a5eadc015fcb52b64ae44a2e118974984824c218abae1b4309a8139eeecab32c",
+    "/design-input/2026-12-16/app.css": "e59aa66e4ec4c57c4048e6d471b489a9259021787882520e195ca60cc58c37ba",
+    "/local-preview/public/vendor/react.production.min.js": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+    "/local-preview/public/vendor/react-dom.production.min.js": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+    "/local-preview/public/september/support.js": "8fe7df74405f3c55f49b7249c74ea1397e65d07dea2b1bd3b4a489bec2e28cbe",
+    "/design-input/img/logo-mark.webp": "68a7401b7f0470daeeafeb7f7b4399ecda0b5a949c91ce19e6883d9c8552a980",
+    "/design-input/2026-12-16/app-assets/overview-meditation.webp": "8ce04007b48a803879cc8c2bb53a715f74e9479237c131fed25572f7dc3c7572",
+    "/design-input/2026-12-16/app-assets/plan-stilllife.webp": "4ef9ae801a6116eba767c9684cfc6cc92133a5b557c6d1a61d8de0d12a053929",
+    "/design-input/2026-12-16/app-assets/calendar-hand.webp": "ac2731bc64efa3a586a6ce5502d4c3d17806afca244fc2ba7e80fe8e9d6dd5ae",
+    "/design-input/2026-12-16/app-assets/onest.woff2": "68e5e01d6265bd68967746d4f5a9d18d0e6cbb5d15583c7082d6384ab1229b27",
+    "/local-preview/public/vendor/624db5e7c2592b82234c.woff2": "cb0aa78eef73dfb083068a56ba321a4a5cc9841721d261ea8ab5f549db8c7e18",
+    "/design-input/2026-12-16/shop.html": "4f43205cb124d87ebfa74369831bf9a61be2039a5bfac3b554fc28ff56abed85",
+    "/design-input/2026-12-16/shop.js": "fb95cf748bb4e76f3c25a03fa4080c2d1d2c935de7b8fda84d11112fbfaa7034",
+    "/design-input/2026-12-16/shop.css": "5e5fe35526f15c26d5e9393ac3949e3798e30ea4023bd7643021009cdfdfc07b",
+    "/design-input/2026-12-16/admin-catalog.js": "0895722a48a1ac90aa5e356e0ee4b65d64f253891610b90c6df913ec0f6ca796",
+    "/design-input/2026-12-16/shop-catalog.js": "936a0d127082697d60453d661e17802dd6fbfacb84a10d2a23e7a5c6bd3b254f",
+    "/local-preview/public/september/img/preview-products/p1.webp": "b18be7248fbccca55f7a0ea83d8505d661f1215ac45cca13332a22392499f312",
+    "/local-preview/public/september/img/preview-products/p2.webp": "b00398c8cb25b6037837e9b8ef7c6e1b5f7b72500c2a1259c39e019d46bb9821",
+    "/local-preview/public/september/img/preview-products/p5.webp": "cff2203b7f6b9b2e7cb74a0d637c0ee57b3b2482d5e84c95067786e7ff02340d",
+    "/local-preview/public/september/img/preview-products/p12.webp": "ded4ce16a85d370c2cc0a6a2ea0c3ff430374a32213a6626fda0cd1798a8d148",
+    "/design-input/2026-12-16/landing-assets/hero-flower.webp": "1edaf06464b719cbe67ff3a22d0d4e3840e13f15686f99eceb801880fd778ad2",
+    "/local-preview/public/september/img/preview-products/p3.webp": "883e97e01c8e23db3ba385863db6e167c9666e4c097d7b359bcbc3acb326159d",
+    "/local-preview/public/september/img/preview-products/p4.webp": "3672e02ff9883f65cfc95c40449b58ed0dd9b9b596f0caf7a61368421de3aad2",
+    "/local-preview/public/september/img/preview-products/p6.webp": "82df69dc00953cfc356fa1077f6471ea74baf2a35019a4396a82200e8a9a9df3",
+    "/local-preview/public/september/img/preview-products/p8.webp": "8549543b844a19dee0319939c59c712be74f109c019b9f993a330bbc3aa7aa1f",
+    "/local-preview/public/september/img/preview-products/p10.webp": "e5d2ae463f5fb54d9682847125c6cbe32e635d928c7aa90358441a5ae5ae775c",
+    "/local-preview/public/september/img/preview-products/p7.webp": "68e30204275779c95e28df6a72291f2ef7c7db479e1e05de02bc82842e115f5b",
+    "/local-preview/public/september/img/preview-products/p9.webp": "698503aa4b34cc4dd3de52550508036da80f208ef1fb2fc68cca2e94f6a65547",
+    "/local-preview/public/september/img/preview-products/p11.webp": "5a3be6697d6c8b0246c5c1021b3397d63925d466674b024efe02535c74f39471"
+  },
+  "runs": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 150,
+          "max": 214,
+          "after": 150,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 0,
+          "max": 0,
+          "after": 0,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 150,
+          "max": 293,
+          "after": 150,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 126,
+          "max": 126,
+          "after": 126,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 6,
+          "max": 6,
+          "after": 6,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "errors": [],
+      "cases": {
+        "МАГ-1": {
+          "p1": "/local-preview/public/september/img/preview-products/p1.webp",
+          "selection": [
+            "p1",
+            "p2",
+            "p5",
+            "p12"
+          ],
+          "p2": "/local-preview/public/september/img/preview-products/p2.webp",
+          "ok": true
+        },
+        "МАГ-1 без плана": {
+          "ok": true
+        },
+        "МАГ-2": {
+          "products": [
+            "p5",
+            "p11"
+          ],
+          "ok": true
+        },
+        "МАГ-3 фильтр": {
+          "filtered": [
+            "p5",
+            "p4",
+            "p8",
+            "p12"
+          ],
+          "before": 64,
+          "max": 64,
+          "after": 64,
+          "cardFocused": true,
+          "ok": true
+        },
+        "МАГ-3 p7": {
+          "links": [
+            "https://www.ozon.ru/product/now-foods-b-100-100-rastitelnyh-kapsul-3284112951/",
+            "https://market.yandex.ru/card/now-b-100-kompleks-vitaminov-gruppy-b-100-kapsul/103257902750"
+          ],
+          "ok": true
+        },
+        "МАГ-3 p12": {
+          "action": "Где купить",
+          "ok": true
+        },
+        "МАГ-4": {
+          "sameOriginSecondTab": [
+            "p1"
+          ],
+          "ok": true
+        },
+        "МАГ-3 демонстрационная устаревшая цена": {
+          "ok": true
+        },
+        "МАГ-3 скрытый товар": {
+          "ok": true
+        }
+      }
+    }
+  ],
+  "browser": "159.0.8154.108"
+}

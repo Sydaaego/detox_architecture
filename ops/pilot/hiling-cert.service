@@ -1,0 +1,6 @@
+[Unit]
+Description=Renew Hiling IP certificate
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/opt/hiling-pilot/cert/bin/certbot renew --config-dir /etc/hiling-acme --work-dir /var/lib/hiling-acme --logs-dir /var/log/hiling-acme --cert-name hiling-ip --no-random-sleep-on-renew --deploy-hook "/usr/bin/systemctl reload apache2"

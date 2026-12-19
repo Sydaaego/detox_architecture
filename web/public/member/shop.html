@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Магазин · Хилинг</title>
+  <link rel="icon" href="/member/logo-mark.webp">
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" type="module"></script>
+</head>
+<body data-module="shop" data-demo>
+  <a class="skip-link" href="#shop-main">К содержанию</a>
+  <header class="shop-header">
+    <div class="shop-header__inner">
+      <a class="wordmark" href="first-day/index.html"><img src="/member/logo-mark.webp" alt="" width="28" height="24">Хилинг</a>
+      <nav class="dock" aria-label="Разделы Хилинга">
+        <a href="first-day/index.html#today" data-icon="overview"><span>Сегодня</span></a>
+        <a href="first-day/index.html#week" data-icon="calendar"><span>План</span></a>
+        <a href="first-day/index.html#assistant" class="dock__main" data-icon="plus" aria-label="Обратиться к ассистенту"></a>
+        <a href="first-day/index.html#assistant" data-icon="chat"><span>Чат</span></a>
+        <a href="shop.html" data-icon="bag" aria-current="page" data-action="catalog"><span>Магазин</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="shop-main" tabindex="-1">
+    <a id="source-return" class="back-button" hidden></a>
+    <div class="shop-title">
+      <h1 id="page-title" tabindex="-1">Магазин</h1>
+      <button class="round-button favorites-link" type="button" data-action="favorites" aria-label="Избранное"></button>
+    </div>
+    <p class="sr-only" role="status" id="announcement"></p>
+    <noscript><p>Для интерактивного просмотра магазина включите JavaScript.</p></noscript>
+    <div id="catalog-view">
+      <form class="shop-search" id="search-form" action="first-day/index.html">
+        <input type="hidden" name="screen" value="chat">
+        <label for="search-input" class="sr-only">Поиск по магазину</label>
+        <input type="search" id="search-input" name="query" maxlength="160" placeholder="Поиск по магазину" autocomplete="off" enterkeyhint="go">
+        <button type="button" class="quiet-icon" data-action="clear-search" aria-label="Очистить поиск" hidden></button>
+        <button type="submit" class="search-submit" data-assistant="Найди товар из введённого запроса" hidden>В ассистент</button>
+      </form>
+      <section id="plan-feature" aria-label="Из вашего плана"></section>
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="catalog__header">
+          <h2 id="catalog-title">Каталог</h2>
+          <button type="button" class="round-button" data-action="filter" aria-label="Фильтры каталога" aria-haspopup="dialog"></button>
+        </div>
+        <div class="category-row" id="categories" aria-label="Разделы плана"></div>
+        <div id="results"></div>
+      </section>
+      <section class="collection-preview" id="collection-preview" aria-labelledby="collection-title">
+        <img src="landing-assets/hero-flower.webp" loading="lazy" decoding="async" alt="">
+        <div>
+          <h2 id="collection-title">Из вашего плана</h2>
+          <p>Посмотрите позиции, связанные с вашим демонстрационным планом.</p>
+          <button class="secondary-button" type="button" data-action="plan">Открыть подборку</button>
+        </div>
+      </section>
+      <p class="shop-footnote">Демонстрационный каталог.</p>
+    </div>
+    <div id="other-view" hidden></div>
+  </main>
+  <dialog id="shop-dialog" class="sheet" aria-labelledby="sheet-title"></dialog>
+</body>
+</html>

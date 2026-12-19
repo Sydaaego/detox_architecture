@@ -1,0 +1,50 @@
+/* Approved first-day/interview thread and review states, scoped inside the beta shell. */
+.beta-interview { color:#10221a; text-align:left; overflow-wrap:anywhere; padding-block:16px 40px; }
+.beta-interview h1 { font-size:clamp(30px,5vw,43px); letter-spacing:-.05em; font-weight:880; line-height:1.04; margin:0 0 10px; outline:none; }
+.beta-interview p { margin:0; color:inherit; font-size:15px; line-height:1.45; text-wrap:pretty; }
+.beta-interview .iv-note { font-size:14px; color:#40564c; }
+.beta-interview .iv-sheet, .beta-interview .iv-error { display:grid; min-width:0; gap:13px; margin:16px 0 0; padding:clamp(15px,4vw,25px);
+  border:1px solid white; border-radius:28px; background:rgb(255 253 250 / 94%); box-shadow:0 24px 50px -38px #123c2966; }
+.beta-interview .iv-error { color:#8a201c; background:#fff3ec; border-color:#c8796e; }
+.beta-interview .iv-history { display:grid; gap:8px; padding-bottom:14px; border-bottom:1px solid #d5e5db; }
+.beta-interview .iv-history p,.beta-interview h2,.beta-interview .iv-history strong {
+  margin:0; border-radius:20px 20px 20px 8px; background:#f0f7f2; padding:11px 15px; width:fit-content; max-width:42ch; }
+.beta-interview .iv-history strong { justify-self:end; border-radius:20px 20px 8px; background:#e2f6ec; color:#006439; font-size:15px; }
+.beta-interview h2 { font-weight:780; font-size:clamp(18px,3vw,22px); line-height:1.24; letter-spacing:-.022em; }
+.beta-interview .iv-step { color:#00683e; font-size:13px; font-weight:750; }
+.beta-interview .iv-choices { display:grid; gap:8px; }
+.beta-interview button { margin:0; min-height:44px; padding:10px 14px; text-align:left; line-height:1.35; font-weight:720; font-size:14px;
+  color:#005d36; border-radius:23px; border:1px solid #c8ded4; background:#fffdfa; justify-self:stretch; }
+.beta-interview button:is(:hover:enabled,[aria-pressed=true]) { color:#00492c; background:#d2f3e1; border-color:#80bf9e; }
+.beta-interview button:focus-visible { outline:3px solid #00643a; outline-offset:2px; }
+.beta-interview button:disabled,.beta-interview fieldset:disabled button { cursor:progress; opacity:.72; }
+.beta-interview .iv-tools { display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; }
+.beta-interview .iv-tools button,.beta-interview .iv-link,.beta-interview li button {
+  background:transparent; color:#38594a; font-weight:650; border-color:transparent; text-decoration:underline; text-underline-offset:3px; padding-inline:7px; }
+.beta-interview .iv-link { justify-self:start; color:#00623c; }
+.beta-interview .iv-primary { text-align:center; font-size:16px; background:#006740; color:white; border-color:#006740; padding:13px; border-radius:30px; }
+.beta-interview .iv-primary:hover:enabled { color:white; background:#004f30; }
+.beta-interview .iv-state { display:grid; gap:10px; padding:16px 18px; border-radius:20px; color:#e4f6ed; background:#133b2d; }
+.beta-interview .iv-state p,.beta-interview li { display:flex; gap:6px 12px; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+.beta-interview .iv-state strong { color:white; }
+.beta-interview ul { margin:0; padding:0; }
+.beta-interview li { border-bottom:1px solid #cfe2d7; padding:11px 0; color:#405348; font-size:13px; }
+.beta-interview li span { flex:1 1 124px; }
+.beta-interview li strong { display:block; font-size:15px; color:#10221a; }
+.beta-interview .iv-sheet li+li::before { content:none; }
+.iv-custom summary{padding:12px 0;cursor:pointer;color:#005638;font-weight:700}
+.iv-custom div,.iv-custom form{display:flex;flex-wrap:wrap;gap:6px;align-items:end}
+.iv-custom input{display:block;width:100%;border:1px solid #799e8e;border-radius:12px;padding:10px;background:white}
+.iv-custom label{flex:1;min-width:125px}
+.iv-custom button{margin:0;padding:10px 14px}
+.iv-custom button[aria-pressed=false]{background:#e2f6ec;color:#005638}
+.iv-custom summary:focus-visible{outline:2px solid #005638}
+.member-brand::before{display:none}
+.member-questionnaire .beta-interview .view-title{margin:0;font-size:clamp(31px,5vw,48px)}
+.member-questionnaire .beta-interview .interview-thread{margin:0}
+.member-questionnaire .beta-interview .interview-turn{display:grid;gap:9px}
+.member-questionnaire .beta-interview .interview-history{padding-bottom:0}
+.member-questionnaire .beta-interview .interview-choices .button{justify-content:flex-start}
+.member-questionnaire :is(h1,h2,p){max-width:none;text-wrap:pretty}
+.member-questionnaire .view-title{text-wrap:balance}
+.member-questionnaire button{margin:0}
